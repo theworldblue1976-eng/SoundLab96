@@ -11,3 +11,6 @@ Agent tasks:
 4. Save curated bank metadata and tests; preserve original provenance. Do not claim source separation or exact preset recovery.
 
 Use the existing PCM reader and Voice implementation in Core/SampleVoice.h. Keep file I/O off the audio thread. No automatic VST integration is claimed.
+
+## Publication package
+Use the prepared minimal archive `SoundLab96_DJKush_Bank_v2.zip` (72,861,443 bytes, SHA-256 `0c4aa2d2fed6efaee8f7593b7c757c91be9c80253d1492b4b6b2048974152dca`). It contains only 310 WAVs, manifest and README, not the original mixes or full research corpus. Publish as a release asset with tag `dj-kush-bank-v2`; extract to a local bank directory and resolve paths relative to its manifest. Verify the archive and each WAV before use. The release asset is **pending upload**, not currently available from GitHub.
