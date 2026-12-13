@@ -1,0 +1,16 @@
+#include "Core.hpp"
+#include "Drums.hpp"
+#include "Effects.hpp"
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <chrono>
+using namespace sl96;
+struct Event{uint64_t frame;int ch,type,a,b;};
+void u16(std::ostream& o,uint16_t v){o.put(v&255);o.put(v>>8);}void u32(std::ostream& o,uint32_t v){u16(o,v&65535);u16(o,v>>16);}
+void header(std::ostream& o,int sr,uint32_t n){o.write("RIFF",4);u32(o,36+n*4);o.write("WAVEfmt ",8);u32(o,16);u16(o,1);u16(o,2);u32(o,sr);u32(o,sr*4);u16(o,4);u16(o,16);o.write("data",4);u32(o,n*4);}
+void frame(std::ostream& o,double l,double r){for(double x:{l,r})u16(o,uint16_t(int16_t(std::lrint(clamp(x,-1.,1.)*32767))));}
+int main(int argc,char** argv){if(argc<5){std::cerr<<"render rate bank.txt events.txt out.wav [stems-prefix]\n";return 1;}int sr=std::stoi(argv[1]);if(sr<22050||sr>192000)return 2;Engine e(sr);Drums drums(sr);std::ifstream bank(argv[2]);for(auto& part:e.parts){auto& p=part.p;int mono;if(!(bank>>p.wave>>p.unison>>p.mode>>p.detune>>p.sub>>p.cut>>p.res>>p.drive>>p.attack>>p.decay>>p.sustain>>p.release>>p.env>>p.width>>p.gain>>p.pw>>mono>>p.glide))return 3;p.mono=mono;if(p.wave<0||p.wave>3||p.unison<1||p.unison>7||p.width<0||p.width>1||p.mode<0||p.mode>3||p.gain<0||p.gain>1||p.cut<25||p.cut>30000||p.sustain<0||p.sustain>1||p.release<0||p.release>10||p.attack<0||p.decay<0||p.drive<0||p.drive>10||p.sub<0||p.sub>1)return 3;}
+ bool drumMode=false;std::vector<Effects> fx;for(int i=0;i<8;++i)fx.emplace_back(sr);std::string option;while(bank>>option){if(option=="drums")drumMode=true;else if(option=="fx"){for(auto& f:fx){if(!(bank>>f.chorus>>f.delay)||f.chorus<0||f.chorus>1||f.delay<0||f.delay>1)return 3;}}else return 3;}
+ std::ifstream ev(argv[3]);std::vector<Event> events;Event x;while(ev>>x.frame>>x.ch>>x.type>>x.a>>x.b){if(x.ch<0||x.ch>15||x.a<0||x.a>127||x.b<0||x.b>127||x.frame>uint64_t(sr)*1800||(!events.empty()&&x.frame<events.back().frame))return 4;events.push_back(x);}if(!ev.eof()||events.empty())return 4;uint64_t n=events.back().frame+sr*3;std::ofstream out(argv[4],std::ios::binary);if(!out)return 5;header(out,sr,n);std::array<std::ofstream,8> stems;if(argc>5)for(int i=0;i<8;++i){stems[i].open(std::string(argv[5])+std::to_string(i+1)+".wav",std::ios::binary);if(!stems[i])return 5;header(stems[i],sr,n);}size_t j=0;double peak=0,sum=0,dc=0;uint64_t clips=0;auto begin=std::chrono::steady_clock::now();for(uint64_t i=0;i<n;++i){while(j<events.size()&&events[j].frame==i){auto a=events[j++];if(drumMode&&a.ch==7&&a.type==9&&a.b)drums.on(a.a,a.b);else e.event(a.ch,a.type,a.a,a.b);}double l=0,r=0;for(int k=0;k<8;++k){double a=0,b=0;if(drumMode&&k==7)drums.sample(a,b);else e.parts[k].sample(a,b);fx[k].sample(a,b);a*=.5;b*=.5;l+=a;r+=b;if(argc>5)frame(stems[k],a,b);}if(!std::isfinite(l)||!std::isfinite(r))return 6;peak=std::max({peak,std::abs(l),std::abs(r)});clips+=(std::abs(l)>1)+(std::abs(r)>1);sum+=l*l+r*r;dc+=l+r;frame(out,l,r);}double sec=std::chrono::duration<double>(std::chrono::steady_clock::now()-begin).count();std::cout<<"frames="<<n<<" peak="<<peak<<" rms="<<std::sqrt(sum/(2*n))<<" dc="<<dc/(2*n)<<" clips="<<clips<<" seconds="<<sec<<" realtime_factor="<<(n/double(sr))/sec<<"\n";return clips?7:0;}
