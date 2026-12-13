@@ -28,3 +28,11 @@ add_test(NAME drum_sample COMMAND sl96-drum-sample-test)
 add_executable(sl96-layer-test Tests/layers.cpp)
 target_link_libraries(sl96-layer-test PRIVATE soundlab)
 add_test(NAME layers COMMAND sl96-layer-test)
+
+add_executable(sl96-transitions-test Tests/transitions.cpp)
+target_link_libraries(sl96-transitions-test PRIVATE soundlab)
+add_test(NAME transitions COMMAND sl96-transitions-test)
+
+add_executable(sl96-automation-test Tests/automation.cpp)
+target_link_libraries(sl96-automation-test PRIVATE soundlab)
+add_test(NAME automation COMMAND sl96-automation-test)

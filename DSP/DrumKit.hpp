@@ -3,9 +3,10 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include "Transitions.hpp"
 namespace sl96::drum {
 constexpr double pi=3.14159265358979323846;
-enum class Kind { Kick, Snare, Clap, ClosedHat, OpenHat, Cymbal, Tom, Conga, Rim, Shaker, Cowbell, Perc };
+enum class Kind { Kick, Snare, Clap, ClosedHat, OpenHat, Cymbal, Tom, Conga, Rim, Shaker, Cowbell, Perc, Crash, ReverseCrash, ReverseNoise, ReverseSnare };
 enum class Source { Synth, Sample, Hybrid };
 struct Patch {
  Kind kind=Kind::Kick; double hz=52, sweep=120, pitchDecay=.018, decay=.18, noise=.10, tone=.85, click=.12, drive=1.2, gain=.45, pan=0, blend=.5; int choke=0; Source source=Source::Synth;
@@ -25,12 +26,15 @@ inline Patch factory(Kind k) {
  case Kind::Shaker:p={k,400,0,.01,.12,.98,.70,.04,1,.20};break;
  case Kind::Cowbell:p={k,540,0,.01,.17,.05,.6,.05,1.4,.24};break;
  case Kind::Perc:p={k,330,210,.025,.18,.32,.72,.18,1.5,.28};break;
+ case Kind::Crash:case Kind::ReverseCrash:p={k,510,0,.01,1.644,.78,.85,.14,1.3,.28};break;
+ case Kind::ReverseNoise:p={k,400,0,.01,1.644,1,.65,0,1.2,.26};break;
+ case Kind::ReverseSnare:p={k,185,0,.01,.822,.78,.66,.08,1.2,.30};break;
  }
  return p;
 }
 inline bool valid(const Patch& p) {
  auto in=[](double x,double a,double b){return std::isfinite(x)&&x>=a&&x<=b;};
- return int(p.kind)>=0&&int(p.kind)<=11&&int(p.source)>=0&&int(p.source)<=2&&in(p.hz,25,2000)&&in(p.sweep,0,3000)&&in(p.pitchDecay,.001,1)&&in(p.decay,.008,3)&&in(p.noise,0,1)&&in(p.tone,0,1)&&in(p.click,0,1)&&in(p.drive,.1,4)&&in(p.gain,0,1)&&in(p.pan,-1,1)&&in(p.blend,0,1)&&p.choke>=0&&p.choke<=16;
+ return int(p.kind)>=0&&int(p.kind)<=15&&int(p.source)>=0&&int(p.source)<=2&&in(p.hz,25,2000)&&in(p.sweep,0,3000)&&in(p.pitchDecay,.001,1)&&in(p.decay,.008,int(p.kind)>=12?12:3)&&in(p.noise,0,1)&&in(p.tone,0,1)&&in(p.click,0,1)&&in(p.drive,.1,4)&&in(p.gain,0,1)&&in(p.pan,-1,1)&&in(p.blend,0,1)&&p.choke>=0&&p.choke<=16;
 }
 // SampleVoice adapter policy: start(pad, midi, rate, velocity), render(L,R),
 // stop(), active(). It must not allocate or access files in these methods.
@@ -68,7 +72,13 @@ template<class SampleVoice=NoSample> struct Kit {
    if(v.choking)v.fade=std::max(0.,v.fade-1/(.003*rate));
    if(v.fade==0){v.active=false;v.sample.stop();continue;}
    double a=0,b=0;
-   if(v.synth){
+   if(v.synth&&int(p.kind)>=12){
+    const auto count=uint64_t(std::llround(p.decay*rate));const auto frame=v.age-1;
+    if(frame>=count)v.synth=false;
+    else{double mix=p.source==Source::Hybrid?1-p.blend:1;
+     a=transitionSignal(int(p.kind),frame,count,rate,v.rng,p.hz,p.tone,p.noise,p.drive,p.click)*v.level*mix;
+     b=transitionSignal(int(p.kind),frame,count,rate,v.rng,p.hz,p.tone,p.noise,p.drive,p.click)*v.level*mix;}
+   }else if(v.synth){
     v.rng^=v.rng<<13;v.rng^=v.rng>>17;v.rng^=v.rng<<5;double n=double(v.rng)/2147483648.-1;
     bool metal=p.kind==Kind::ClosedHat||p.kind==Kind::OpenHat||p.kind==Kind::Cymbal||p.kind==Kind::Shaker;
     double f=std::min(rate*.16,metal?p.hz*9:p.hz+p.sweep*std::exp(-t/p.pitchDecay));
@@ -84,6 +94,7 @@ template<class SampleVoice=NoSample> struct Kit {
      case Kind::ClosedHat: case Kind::OpenHat: case Kind::Cymbal: case Kind::Shaker:
       body=.5*sine+.25*sine2+.25*std::sin(2*pi*(v.phase+v.phase2));texture=high;break;
      case Kind::Tom: case Kind::Conga: case Kind::Rim: case Kind::Cowbell: case Kind::Perc: body=.7*sine+.3*sine2;break;
+     case Kind::Crash:case Kind::ReverseCrash:case Kind::ReverseNoise:case Kind::ReverseSnare:break;
     }
     double onset=std::min(1.,t/.0007),click=p.click*n*std::exp(-t*420);
     double x=std::tanh(p.drive*((1-p.noise)*body+p.noise*texture+click))*env*onset*v.level;
