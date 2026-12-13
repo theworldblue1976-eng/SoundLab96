@@ -24,3 +24,7 @@ add_test(NAME drumkit COMMAND sl96-drumtest)
 add_executable(sl96-drum-sample-test Tests/DrumSampleTest.cpp)
 target_link_libraries(sl96-drum-sample-test PRIVATE soundlab)
 add_test(NAME drum_sample COMMAND sl96-drum-sample-test)
+
+add_executable(sl96-layer-test Tests/layers.cpp)
+target_link_libraries(sl96-layer-test PRIVATE soundlab)
+add_test(NAME layers COMMAND sl96-layer-test)
