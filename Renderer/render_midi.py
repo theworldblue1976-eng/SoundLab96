@@ -1,0 +1,114 @@
+"""SoundLab96 offline integration: SMF -> eight-role WAV/stems.
+No network, no dependencies. Sample candidates require explicit local approval.
+"""
+import argparse, hashlib, json, math, subprocess, tempfile
+from pathlib import Path
+from midi import parse
+
+ROOT=Path(__file__).resolve().parents[1]
+ROLES=("bass","chords","lead","arpeggio","pad","acid","details")
+DEFAULT_DRUMS={36:"kick-club-96",38:"snare-dry-96",39:"clap-classic-club",42:"hat_closed-tight-metal",46:"hat_open-offbeat-silver",49:"cymbal-long-crash-sketch",45:"tom-low-rave-tom",64:"conga-low-tribal",37:"rim-dry-rim",70:"shaker-soft-sand",56:"cowbell-analog-bell",75:"perc-laser-tom",51:"cymbal-short-ride-sketch",50:"tom-high-fill-tom",63:"conga-high-tribal",69:"shaker-tight-sand",76:"perc-metal-knock"}
+def catalog():
+    out={}
+    for filename,typ in (("trance100_melodic.tsv","melodic"),("trance100_drums.tsv","drum")):
+        for line in (ROOT/"Presets"/filename).read_text().splitlines():
+            role,name,params,extra=line.split("|")
+            ident=role+"-"+name.lower().replace(" ","-")
+            nums=[float(x) for x in params.split()]
+            if typ=="melodic":
+                if len(nums)!=18: raise ValueError(ident)
+                for i in (0,1,2,16): nums[i]=int(nums[i])
+                extra=[float(x) for x in extra.split()]
+                candidate="tonal_bass" if role=="bass" else "tonal_mid"
+            else:
+                if len(nums)!=14: raise ValueError(ident)
+                for i in (0,1,13): nums[i]=int(nums[i])
+                candidate=extra if extra!="-" else None
+            if ident in out: raise ValueError("duplicate "+ident)
+            out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate"}
+    if len(out)!=100: raise ValueError("expected 100 presets")
+    return out
+def load_assets(manifest,approvals):
+    if not manifest or not approvals: return {}
+    manifest=Path(manifest).resolve(); bank=json.loads(manifest.read_text())
+    if bank.get("schema")!="lab96.sample_bank.v1":raise ValueError("unsupported manifest")
+    approved=json.loads(Path(approvals).read_text())
+    out={}
+    for s in bank["samples"]:
+        digest=s["sha256"]; a=approved.get(digest,{})
+        if not isinstance(a,dict) or a.get("approved") is not True:continue
+        if s.get("source_id")==9 or s["role_candidate"] not in ("tonal_bass","tonal_mid","kick_body","hat_open","hat_closed","clap_snare"):continue
+        p=(manifest.parent/s["file"]).resolve()
+        if not p.is_relative_to(manifest.parent):raise ValueError("path escape")
+        if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:raise ValueError("missing/changed approved asset: "+str(p))
+        root=a.get("root",s.get("metrics",{}).get("midi_pitch_est"))
+        if s["role_candidate"].startswith("tonal") and (not isinstance(root,int) or not 0<=root<=127):raise ValueError("approved tonal asset needs MIDI root")
+        out[digest]={"path":p,"role":s["role_candidate"],"root":root,"loop":a.get("loop"),"sha256":digest}
+    return out
+def make_bank(config,assets,profile=None):
+    profile=profile or {}
+    c=catalog(); lines=[]; opts=[]; fxs=[]; used=[]
+    def chosen(spec,typ,role=None):
+        ident=spec["preset"] if isinstance(spec,dict) else spec
+        p=c[ident]
+        if isinstance(spec,str) and ident in profile: spec=profile[ident]
+        if p["type"]!=typ or (role and p["role"]!=role):raise ValueError("wrong role: "+ident)
+        return p, spec if isinstance(spec,dict) else {}
+    def asset(digest,role):
+        if digest not in assets or assets[digest]["role"]!=role:raise ValueError("sample not approved or role mismatch: "+str(digest))
+        return assets[digest]
+    parts=config.get("parts",{})
+    for i,role in enumerate(ROLES,1):
+        p,spec=chosen(parts.get(role,next(k for k,v in c.items() if v["role"]==role)),"melodic",role)
+        lines.append(" ".join(map(str,p["parameters"])))
+        fxs.append(" ".join(map(str,p["fx"])))
+        gain=spec.get("synth_gain",.7 if spec.get("layers") else 1)
+        if not isinstance(gain,(int,float)) or not 0<=gain<=1:raise ValueError("invalid synth_gain")
+        if gain!=1:opts.append(f"synthgain {i} {gain}")
+        layers=spec.get("layers",[])
+        if len(layers)>2:raise ValueError("two layers maximum")
+        for slot,l in enumerate(layers,1):
+            a=asset(l["sha256"],p["sample_role"]);root=a["root"]
+            low,high=l.get("range",[max(0,root-12),min(127,root+12)])
+            vl,vh=l.get("velocity",[1,127])
+            opts.append(f"layer {i} {slot} {root} {low} {high} {vl} {vh} {l.get('gain',.35)} {l.get('cents',0)} {l.get('pan',0)} {json.dumps(str(a['path']),ensure_ascii=False)}")
+            if a["loop"]:
+                start,end,fade=a["loop"];opts.append(f"layerloop {i} {slot} {start} {end} {fade}")
+            used.append(a["sha256"])
+    lines.append(" ".join(map(str,[0,1,0,0,0,1000,0,1,.005,.1,0,.1,0,0,0,.5,0,.02])))
+    fxs.append("0 0")
+    opts+=["fx "+" ".join(fxs),"kit"]
+    for note,spec in {**DEFAULT_DRUMS,**{int(k):v for k,v in config.get("drums",{}).items()}}.items():
+        p,spec=chosen(spec,"drum")
+        kind,default_note,*params=p["parameters"];mode=0
+        if spec.get("sha256"):
+            a=asset(spec["sha256"],p["sample_role"]);mode=1 if spec.get("sample_only") else 2
+            opts.append(f"drumsample {note} {json.dumps(str(a['path']),ensure_ascii=False)}")
+            used.append(a["sha256"])
+        opts.append(" ".join(map(str,["pad",note,kind,*params,mode])))
+    return "\n".join(lines+opts)+"\n",used
+def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=None,channel_map=None,profile=None):
+    if rate not in (44100,48000,96000):raise ValueError("tested rates only")
+    if bool(manifest)!=bool(approvals):raise ValueError("manifest and approvals required together")
+    bank,used=make_bank(config,load_assets(manifest,approvals),profile)
+    events=parse(midi,rate)
+    mapping={i:i for i in range(8)};mapping[9]=7
+    if channel_map:mapping.update({int(k):int(v) for k,v in channel_map.items()})
+    events=[(t,mapping[ch],typ,a,b) for t,ch,typ,a,b in events if ch in mapping]
+    if not events:raise ValueError("no mapped events")
+    with tempfile.TemporaryDirectory() as td:
+        p=Path(td);(p/"bank.txt").write_text(bank,encoding="utf-8");(p/"events.txt").write_text("\n".join(" ".join(map(str,e)) for e in events)+"\n")
+        cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt"),str(Path(out).resolve())]
+        if stems:cmd.append(str(Path(stems).resolve()))
+        r=subprocess.run(cmd,capture_output=True,text=True,check=True)
+    return {"render":r.stdout.strip(),"used_samples":used,"output":str(out)}
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
+    a=p.parse_args()
+    if a.list:print(json.dumps(list(catalog().values()),indent=2));return
+    if not all((a.binary,a.midi,a.out)):p.error("--binary --midi --out required")
+    if a.bundle:
+        if a.manifest or a.approvals or a.profile:p.error("--bundle cannot be combined with --manifest, --approvals or --profile")
+        bundle=Path(a.bundle);a.manifest=bundle/"Bank"/"sample_bank.json";a.approvals=bundle/"approvals.json";a.profile=bundle/"hybrid100.json"
+    print(json.dumps(render(a.binary,a.midi,json.loads(Path(a.config).read_text()) if a.config else {},a.out,a.rate,a.manifest,a.approvals,a.stems,json.loads(a.channel_map) if a.channel_map else None,json.loads(Path(a.profile).read_text()) if a.profile else None),indent=2))
+if __name__=="__main__":main()

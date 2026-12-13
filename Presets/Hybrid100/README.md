@@ -1,0 +1,2 @@
+# Local bank profile
+These are SHA-256 references to candidates in the already-published DJKush v2 manifest, not audio assets. Approval here means owner-authorized experimental rendering only, not verified listening or permission to redistribute source samples. Copy the two JSON files alongside the private Bank/ directory, then pass --bundle to the renderer. The exact WAV archive must be available locally; no network downloading or silent fallbacks.

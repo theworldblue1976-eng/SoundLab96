@@ -1,0 +1,32 @@
+kick|Club 96|0 36 52 140 .016 .21 .06 .72 .15 1.4 .55 0 .45 0|kick_body
+kick|Deep Warehouse|0 36 45 100 .025 .28 .035 .55 .08 1.4 .55 0 .45 0|kick_body
+kick|Hard Attack|0 36 59 210 .009 .16 .09 .9 .30 2.2 .46 0 .35 0|kick_body
+kick|Short Vinyl|0 36 56 90 .014 .13 .04 .65 .10 1.25 .55 0 .40 0|kick_body
+kick|Round Sub|0 36 48 65 .032 .30 .025 .5 .05 1.2 .54 0 .45 0|kick_body
+kick|Dutch Punch|0 36 54 180 .013 .19 .07 .8 .18 1.8 .50 0 .38 0|kick_body
+kick|Tight Hardtrance|0 36 64 260 .008 .14 .11 .8 .23 2.5 .48 0 .32 0|kick_body
+kick|Warm Long Tail|0 36 49 130 .020 .33 .04 .65 .09 1.6 .52 0 .40 0|kick_body
+snare|Dry 96|1 38 186 80 .012 .14 .76 .62 .18 1.3 .32 0 .40 0|clap_snare
+snare|Bright Roll|1 38 210 110 .009 .10 .83 .86 .25 1.5 .29 0 .35 0|clap_snare
+snare|Deep Snare|1 38 145 70 .018 .22 .60 .42 .12 1.5 .32 0 .38 0|clap_snare
+clap|Classic Club|2 39 170 0 .01 .15 .97 .55 .07 1.2 .33 0 .40 0|clap_snare
+clap|Short Snap|2 39 180 0 .01 .08 .99 .82 .11 1.55 .31 0 .35 0|clap_snare
+clap|Wide Soft|2 39 160 0 .01 .22 .95 .37 .03 1.0 .34 0 .50 0|clap_snare
+hat_closed|Tight Metal|3 42 430 0 .01 .043 .66 .86 .1 1.15 .22 -.12 .4 1|hat_closed
+hat_closed|Dry Tick|3 42 550 0 .01 .025 .52 .8 .18 1.2 .20 .15 .35 1|hat_closed
+hat_closed|Soft Shuffle|3 42 310 0 .01 .065 .84 .67 .04 1 .20 -.20 .45 1|hat_closed
+hat_open|Offbeat Silver|4 46 380 0 .01 .28 .70 .82 .08 1.15 .22 .1 .45 1|hat_open
+hat_open|Short Open|4 46 490 0 .01 .15 .58 .9 .10 1.2 .20 .14 .40 1|hat_open
+hat_open|Dark Sizzle|4 46 270 0 .01 .36 .80 .49 .05 1 .23 -.1 .40 1|hat_open
+cymbal|Long Crash Sketch|5 49 330 0 .01 1.25 .85 .72 .09 1.2 .25 .18 0 0|-
+cymbal|Short Ride Sketch|5 51 630 0 .01 .5 .55 .8 .15 1.2 .20 .25 0 0|-
+tom|Low Rave Tom|6 45 92 130 .035 .26 .12 .62 .11 1.4 .34 -.15 0 0|-
+tom|High Fill Tom|6 50 180 145 .024 .16 .16 .72 .15 1.5 .30 .20 0 0|-
+conga|Low Tribal|7 64 185 70 .024 .24 .14 .62 .16 1.45 .30 -.22 0 0|-
+conga|High Tribal|7 63 290 90 .018 .13 .22 .78 .22 1.5 .27 .22 0 0|-
+rim|Dry Rim|8 37 840 120 .008 .045 .28 .8 .25 1.4 .25 -.12 0 0|-
+shaker|Soft Sand|9 70 400 0 .01 .12 .98 .70 .04 1 .23 .3 0 0|-
+shaker|Tight Sand|9 69 520 0 .01 .06 .94 .87 .07 1.2 .20 -.3 0 0|-
+cowbell|Analog Bell|10 56 540 0 .01 .17 .05 .6 .05 1.4 .24 .1 0 0|-
+perc|Laser Tom|11 75 330 210 .025 .18 .32 .72 .18 1.5 .28 -.15 0 0|-
+perc|Metal Knock|11 76 730 180 .012 .085 .40 .8 .18 1.8 .25 .15 0 0|-

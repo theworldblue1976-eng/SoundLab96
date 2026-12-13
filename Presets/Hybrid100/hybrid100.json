@@ -1,0 +1,1138 @@
+{
+  "bass-offbeat-96": {
+    "preset": "bass-offbeat-96",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "57e1392e1f0de1f9a4b76a71f48c36a9361029b8d4b17dd50117e4a2c1cd6c50",
+        "gain": 0.318,
+        "cents": 31.57,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-rubber-pulse": {
+    "preset": "bass-rubber-pulse",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "7b320126cf9fadb1afe49eaf29e08993cc9d496eb84b24a0464504f93f93fbc0",
+        "gain": 0.26,
+        "cents": -30.94,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-rolling-dutch": {
+    "preset": "bass-rolling-dutch",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "bdfbcf46fd2849d832d2fc542b27f38f7967168300787ad6aca3ce807e050ca1",
+        "gain": 0.472,
+        "cents": -0.1,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-deep-club-sub": {
+    "preset": "bass-deep-club-sub",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "e68e93c994e6546ee2cd1ff3075c84b89f7f255ee53dc3b0fcea319506591d41",
+        "gain": 0.33,
+        "cents": 31.57,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-warm-wood": {
+    "preset": "bass-warm-wood",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "f0a16f648435e8e54b5b5ef540143608221ea230b7ba7f41802d5494ebe2622e",
+        "gain": 0.261,
+        "cents": -30.85,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-dark-tunnel": {
+    "preset": "bass-dark-tunnel",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "d8cfdd940a2a1827efe708baa8aeb3942d2477d995989f9823c01592f9700e01",
+        "gain": 0.26,
+        "cents": 31.48,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-rolling-saw-ii": {
+    "preset": "bass-rolling-saw-ii",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "6cb7a96a79460a262cc29acb49502ce86dede7bfc6484a79a458d31ce20234c5",
+        "gain": 0.436,
+        "cents": -0.1,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-short-rubber": {
+    "preset": "bass-short-rubber",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "b88809221e9ecf1ed109f6458336f10def0a2ad9f8cd54016750026b92dd1f4d",
+        "gain": 0.334,
+        "cents": 31.57,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-liquid-glide": {
+    "preset": "bass-liquid-glide",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "4cdf396ccd699225d240e58ba3f090f18564aa3839eceeccf0de0230d3c83f2b",
+        "gain": 0.307,
+        "cents": 31.42,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-low-octave-pulse": {
+    "preset": "bass-low-octave-pulse",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "c5a6e84b0551adc8ecca04e76853a476f7b79b52103b8df16340bf59575fe30e",
+        "gain": 0.26,
+        "cents": 31.48,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-progressive-round": {
+    "preset": "bass-progressive-round",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "72ef561c67eb88514e2e20d6c65446fcf7dc5b6b48247f58b08afbd1c0734318",
+        "gain": 0.277,
+        "cents": 31.42,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-hardtrance-drive": {
+    "preset": "bass-hardtrance-drive",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "bdfbcf46fd2849d832d2fc542b27f38f7967168300787ad6aca3ce807e050ca1",
+        "gain": 0.472,
+        "cents": -0.1,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-dry-staccato": {
+    "preset": "bass-dry-staccato",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "6cb7a96a79460a262cc29acb49502ce86dede7bfc6484a79a458d31ce20234c5",
+        "gain": 0.436,
+        "cents": -0.1,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-midnight-roller": {
+    "preset": "bass-midnight-roller",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "e02cdc748a3350abc0894914f4081af82b3c697dbbd7843586908679fdc743c7",
+        "gain": 0.262,
+        "cents": 31.42,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-solid-triangle": {
+    "preset": "bass-solid-triangle",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "b6fd821b9a3b265db90772ccf6199964fe8ab21cb57f7a066804f63975e53655",
+        "gain": 0.34,
+        "cents": -30.97,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "bass-pulsing-low-end": {
+    "preset": "bass-pulsing-low-end",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "083c5d6bcbeaab91d3ba0bf7c0b70461c362173732858e13c70511e18f5d2fa2",
+        "gain": 0.323,
+        "cents": -30.97,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-dutch-anthem": {
+    "preset": "lead-dutch-anthem",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "f90d2a918a684803c923759efbf80410e3e7252592fc21ec44b496695344b24b",
+        "gain": 0.483,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-classic-single-saw": {
+    "preset": "lead-classic-single-saw",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "83f1d9c8481810dd8b53375593932ff154d888ed161401126cd3e5a758e66c30",
+        "gain": 0.343,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-warm-dual-saw": {
+    "preset": "lead-warm-dual-saw",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "239107c14690647c0aac12e498bfba8e6e33bb1a474484d17c1a3d64b556b8e9",
+        "gain": 0.307,
+        "cents": -0.02,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-wide-1998": {
+    "preset": "lead-wide-1998",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "bf1d22ef53e53b0d63d3dbbe87b858f3b2c6589337a3e2a412bf424f0f2b38bf",
+        "gain": 0.465,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-silver-pulse": {
+    "preset": "lead-silver-pulse",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "facc6a64f6edf2c36bc10bf5387a87226797a321b491eda239d0c9a8457f9abf",
+        "gain": 0.417,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-hollow-signal": {
+    "preset": "lead-hollow-signal",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "9ad0509fa14173a520ed40e0c5c5ac735d651e10c6e17e8ed41ffb1e49709081",
+        "gain": 0.45,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-nightflight": {
+    "preset": "lead-nightflight",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "6272beae854374196d9b543621f71c4ced36af6ca4b2538319e8fde28bb98fad",
+        "gain": 0.371,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-liquid-solo": {
+    "preset": "lead-liquid-solo",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "9a97931ba7154912bc47784dd50541e2d3f897623bb8c3ae8dc7f11b29ee90aa",
+        "gain": 0.476,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-dream-triangle": {
+    "preset": "lead-dream-triangle",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "94c2c324852d8daee8467d8a4d683c67450b2a7abe10cda86a57b44421a17db8",
+        "gain": 0.275,
+        "cents": 31.47,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-hard-trance-blade": {
+    "preset": "lead-hard-trance-blade",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "f90d2a918a684803c923759efbf80410e3e7252592fc21ec44b496695344b24b",
+        "gain": 0.483,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-blue-horizon": {
+    "preset": "lead-blue-horizon",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "c5b8fdd945943420d8b213166990a4c3d9b03724381330549992761d749179eb",
+        "gain": 0.349,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-narrow-rave": {
+    "preset": "lead-narrow-rave",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "83f1d9c8481810dd8b53375593932ff154d888ed161401126cd3e5a758e66c30",
+        "gain": 0.343,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-glass-sine": {
+    "preset": "lead-glass-sine",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "c8427defa7e51a485a74dc865e28b92bd4de0da640cb0293d99ecaae8700f06a",
+        "gain": 0.327,
+        "cents": 31.47,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-muted-analog": {
+    "preset": "lead-muted-analog",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "568332a2b7a7f1989216b62c7e2d274d0cca04eb8e8b6ff89c5230ecbde7195d",
+        "gain": 0.329,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-euphoric-octaves": {
+    "preset": "lead-euphoric-octaves",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "66f98ae1fdb6c189e11eb49a7afe0456e82d6ba09fcb04349ec0c051eab5912e",
+        "gain": 0.338,
+        "cents": -0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "lead-melancholy-pulse": {
+    "preset": "lead-melancholy-pulse",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "239107c14690647c0aac12e498bfba8e6e33bb1a474484d17c1a3d64b556b8e9",
+        "gain": 0.307,
+        "cents": -0.02,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "chords-warm-poly-stab": {
+    "preset": "chords-warm-poly-stab",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "ee42877a2734452edbb10065df399829570c43b9c73653adefdca80232f72e94",
+        "gain": 0.254,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "chords-rave-chord": {
+    "preset": "chords-rave-chord",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "facc6a64f6edf2c36bc10bf5387a87226797a321b491eda239d0c9a8457f9abf",
+        "gain": 0.317,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "chords-deep-minor-stab": {
+    "preset": "chords-deep-minor-stab",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "9ad0509fa14173a520ed40e0c5c5ac735d651e10c6e17e8ed41ffb1e49709081",
+        "gain": 0.343,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "chords-wide-analog-poly": {
+    "preset": "chords-wide-analog-poly",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "16f4e57a042d4c7d7f261d99bac7b56a14863b83979a02fb62f30ee35ad9d470",
+        "gain": 0.289,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "chords-soft-organ-pulse": {
+    "preset": "chords-soft-organ-pulse",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "c5b8fdd945943420d8b213166990a4c3d9b03724381330549992761d749179eb",
+        "gain": 0.266,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "chords-trance-piano-pluck": {
+    "preset": "chords-trance-piano-pluck",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "33ac885bb0b83951dd375f030ecd04211b0b64882cce43ebd47c60d42e4f97dd",
+        "gain": 0.414,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "chords-air-stab": {
+    "preset": "chords-air-stab",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "568332a2b7a7f1989216b62c7e2d274d0cca04eb8e8b6ff89c5230ecbde7195d",
+        "gain": 0.251,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "chords-dark-poly-swell": {
+    "preset": "chords-dark-poly-swell",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "ee42877a2734452edbb10065df399829570c43b9c73653adefdca80232f72e94",
+        "gain": 0.254,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "arpeggio-clockwork-saw": {
+    "preset": "arpeggio-clockwork-saw",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "bf1d22ef53e53b0d63d3dbbe87b858f3b2c6589337a3e2a412bf424f0f2b38bf",
+        "gain": 0.399,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "arpeggio-echo-pulse": {
+    "preset": "arpeggio-echo-pulse",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "eebcc1366e305a832b811d79a2fa3c77a05d1e7768f04601338d564e9cb24563",
+        "gain": 0.276,
+        "cents": -0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "arpeggio-crystal-steps": {
+    "preset": "arpeggio-crystal-steps",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "6272beae854374196d9b543621f71c4ced36af6ca4b2538319e8fde28bb98fad",
+        "gain": 0.318,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "arpeggio-rolling-resonance": {
+    "preset": "arpeggio-rolling-resonance",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "9a97931ba7154912bc47784dd50541e2d3f897623bb8c3ae8dc7f11b29ee90aa",
+        "gain": 0.408,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "arpeggio-soft-sequence": {
+    "preset": "arpeggio-soft-sequence",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "94c2c324852d8daee8467d8a4d683c67450b2a7abe10cda86a57b44421a17db8",
+        "gain": 0.235,
+        "cents": 31.47,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "arpeggio-bright-16ths": {
+    "preset": "arpeggio-bright-16ths",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "f90d2a918a684803c923759efbf80410e3e7252592fc21ec44b496695344b24b",
+        "gain": 0.414,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "arpeggio-filtered-octaves": {
+    "preset": "arpeggio-filtered-octaves",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "87a1ae1eb3df07fd1a94016b6d8180dabe2e03f777d1e2b3b6167d0ede5fa75b",
+        "gain": 0.389,
+        "cents": 0.0,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "arpeggio-dream-clock": {
+    "preset": "arpeggio-dream-clock",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "83f1d9c8481810dd8b53375593932ff154d888ed161401126cd3e5a758e66c30",
+        "gain": 0.294,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "pad-analog-strings": {
+    "preset": "pad-analog-strings",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "facc6a64f6edf2c36bc10bf5387a87226797a321b491eda239d0c9a8457f9abf",
+        "gain": 0.437,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "pad-dark-atmosphere": {
+    "preset": "pad-dark-atmosphere",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "9ad0509fa14173a520ed40e0c5c5ac735d651e10c6e17e8ed41ffb1e49709081",
+        "gain": 0.471,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "pad-warm-horizon": {
+    "preset": "pad-warm-horizon",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "c5b8fdd945943420d8b213166990a4c3d9b03724381330549992761d749179eb",
+        "gain": 0.366,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "pad-ice-choir-texture": {
+    "preset": "pad-ice-choir-texture",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "5509d25c2404d43be7978329f23e7e52c9713723ce684705654f68e6f0f95514",
+        "gain": 0.352,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "pad-air-bed": {
+    "preset": "pad-air-bed",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "facc6a64f6edf2c36bc10bf5387a87226797a321b491eda239d0c9a8457f9abf",
+        "gain": 0.437,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "pad-soft-sine-cloud": {
+    "preset": "pad-soft-sine-cloud",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "239107c14690647c0aac12e498bfba8e6e33bb1a474484d17c1a3d64b556b8e9",
+        "gain": 0.321,
+        "cents": -0.02,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "pad-classic-poly-fade": {
+    "preset": "pad-classic-poly-fade",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "568332a2b7a7f1989216b62c7e2d274d0cca04eb8e8b6ff89c5230ecbde7195d",
+        "gain": 0.345,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "pad-distant-pulse": {
+    "preset": "pad-distant-pulse",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "783ecb6f6338fe68c7358bb8ffaf4d3b0bb2dfc250b3d05403450083ef6ee1c9",
+        "gain": 0.594,
+        "cents": -0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "acid-classic-saw-acid": {
+    "preset": "acid-classic-saw-acid",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "3181f591f3806dd84314cd9656e40b29e60f47768e39e7dd921e6eb1ad81ef71",
+        "gain": 0.378,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "acid-square-acid": {
+    "preset": "acid-square-acid",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "24c7b38a44ae01550a91dcac0e19d6fabda8cc92503d353fcbf4396b79265b3e",
+        "gain": 0.289,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "acid-deep-hypnosis": {
+    "preset": "acid-deep-hypnosis",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "ee42877a2734452edbb10065df399829570c43b9c73653adefdca80232f72e94",
+        "gain": 0.222,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "acid-acid-peak": {
+    "preset": "acid-acid-peak",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "b75fb2e202c5dcc1b800a46591be372e4fc34e87424b163bb160722a45ce794f",
+        "gain": 0.256,
+        "cents": 31.42,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "acid-rubber-acid": {
+    "preset": "acid-rubber-acid",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "ef0f585eee11762df3e19597bbe03804fac11942b03972531a68a66c3262761d",
+        "gain": 0.378,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "acid-dry-resonant": {
+    "preset": "acid-dry-resonant",
+    "synth_gain": 0.72,
+    "layers": [
+      {
+        "sha256": "256ff7c3b825cb5c7672c86267d39362fde205ba8a6a986f368ccfdbf7710ca2",
+        "gain": 0.293,
+        "cents": 0.03,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "details-space-ping": {
+    "preset": "details-space-ping",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "ba57eb187b1c91e8b2f11f027ca143de1b02a139020d8fc53e112e6254b6ec68",
+        "gain": 0.251,
+        "cents": 0.0,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "details-metal-pulse": {
+    "preset": "details-metal-pulse",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "bf1d22ef53e53b0d63d3dbbe87b858f3b2c6589337a3e2a412bf424f0f2b38bf",
+        "gain": 0.332,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "details-dream-bell": {
+    "preset": "details-dream-bell",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "9a97931ba7154912bc47784dd50541e2d3f897623bb8c3ae8dc7f11b29ee90aa",
+        "gain": 0.34,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "details-rave-hoover-sketch": {
+    "preset": "details-rave-hoover-sketch",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "f90d2a918a684803c923759efbf80410e3e7252592fc21ec44b496695344b24b",
+        "gain": 0.345,
+        "cents": 0.01,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "details-filter-rise": {
+    "preset": "details-filter-rise",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "87a1ae1eb3df07fd1a94016b6d8180dabe2e03f777d1e2b3b6167d0ede5fa75b",
+        "gain": 0.324,
+        "cents": 0.0,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "details-thin-digital-pluck": {
+    "preset": "details-thin-digital-pluck",
+    "synth_gain": 0.68,
+    "layers": [
+      {
+        "sha256": "c8427defa7e51a485a74dc865e28b92bd4de0da640cb0293d99ecaae8700f06a",
+        "gain": 0.234,
+        "cents": 31.47,
+        "range": [
+          0,
+          127
+        ]
+      }
+    ]
+  },
+  "kick-club-96": {
+    "preset": "kick-club-96",
+    "sha256": "aca4fc9792769a45a5c094f37bcae7a99a0935068c0e7fc4130659802f4a66cc"
+  },
+  "kick-deep-warehouse": {
+    "preset": "kick-deep-warehouse",
+    "sha256": "abd0653c23b2d6a2dc7bc9df806a738af482bec09953dd0c7cd57354e126a744"
+  },
+  "kick-hard-attack": {
+    "preset": "kick-hard-attack",
+    "sha256": "fb66b1ea3766c38be4c9aed0ce4b577286ed2177496222b0a2d4d9704ac618ce"
+  },
+  "kick-short-vinyl": {
+    "preset": "kick-short-vinyl",
+    "sha256": "dc295df6d14ea04bc28b8614b3312089d1c5cf5f9af0afe9b76fcd6b537aa020"
+  },
+  "kick-round-sub": {
+    "preset": "kick-round-sub",
+    "sha256": "c7fab3857a974bf93eacb5b102cc685546fc40b4e01ba1eda29797ca165ff9e7"
+  },
+  "kick-dutch-punch": {
+    "preset": "kick-dutch-punch",
+    "sha256": "4331df0ea4efe75da8b924b9561efff8347a3088356d92921113917b091eab52"
+  },
+  "kick-tight-hardtrance": {
+    "preset": "kick-tight-hardtrance",
+    "sha256": "dc295df6d14ea04bc28b8614b3312089d1c5cf5f9af0afe9b76fcd6b537aa020"
+  },
+  "kick-warm-long-tail": {
+    "preset": "kick-warm-long-tail",
+    "sha256": "aedb29b328a025eb8d8e0c64e1c8ef4c7aee29fecec45e2ece668304e49d71ea"
+  },
+  "snare-dry-96": {
+    "preset": "snare-dry-96",
+    "sha256": "c9a739dced9640116502ea03a323ca0dbd9811cf08439a290de87fb06056e4d9"
+  },
+  "snare-bright-roll": {
+    "preset": "snare-bright-roll",
+    "sha256": "1a21beeaeb8ead022df469603057729becfbb4369431bda8816bfdaa5f1d853f"
+  },
+  "snare-deep-snare": {
+    "preset": "snare-deep-snare",
+    "sha256": "8117d5b0c3bedcf4beb7092415f201b95fe923c23adf2612c6b5f7335a196c90"
+  },
+  "clap-classic-club": {
+    "preset": "clap-classic-club",
+    "sha256": "7266c045277520f62ca76027c536f1820b67154cbb9b7f158a2a51aafabcc14c"
+  },
+  "clap-short-snap": {
+    "preset": "clap-short-snap",
+    "sha256": "1fdbbc2b7d49cf3beabb2663371bf1efecfdf1410fd8ea0aae73f4dcc7e9655a"
+  },
+  "clap-wide-soft": {
+    "preset": "clap-wide-soft",
+    "sha256": "0b29137930b8a3164b62ce68d33ecb201ce357cd73d3a8287978a2272d012376"
+  },
+  "hat_closed-tight-metal": {
+    "preset": "hat_closed-tight-metal",
+    "sha256": "5e72ea75188b052deb2b48daee328775533cb7b838f3362b70a8c293a407b40f"
+  },
+  "hat_closed-dry-tick": {
+    "preset": "hat_closed-dry-tick",
+    "sha256": "7e49e7b6d5d909f767ae761b31d3df4111775e9c55f5fe1d672334abfb742db6"
+  },
+  "hat_closed-soft-shuffle": {
+    "preset": "hat_closed-soft-shuffle",
+    "sha256": "0ac725d95b16303868827a0b9ce25ac0d4d59bdcbc800f25708fffec1c0469bb"
+  },
+  "hat_open-offbeat-silver": {
+    "preset": "hat_open-offbeat-silver",
+    "sha256": "02fae0bcff0fc9457ea7d7ab0fb5c92d7f9a095e7041242d450b9668ed4da504"
+  },
+  "hat_open-short-open": {
+    "preset": "hat_open-short-open",
+    "sha256": "5834f770a50bb740d3d435a8d52fc257693eb3f52b988b1114a6a6371e2fbd05"
+  },
+  "hat_open-dark-sizzle": {
+    "preset": "hat_open-dark-sizzle",
+    "sha256": "9e6c3117266287d625218dc7d7493a1e86fab71c820f877b445d7663b10d1580"
+  },
+  "cymbal-long-crash-sketch": {
+    "preset": "cymbal-long-crash-sketch"
+  },
+  "cymbal-short-ride-sketch": {
+    "preset": "cymbal-short-ride-sketch"
+  },
+  "tom-low-rave-tom": {
+    "preset": "tom-low-rave-tom"
+  },
+  "tom-high-fill-tom": {
+    "preset": "tom-high-fill-tom"
+  },
+  "conga-low-tribal": {
+    "preset": "conga-low-tribal"
+  },
+  "conga-high-tribal": {
+    "preset": "conga-high-tribal"
+  },
+  "rim-dry-rim": {
+    "preset": "rim-dry-rim"
+  },
+  "shaker-soft-sand": {
+    "preset": "shaker-soft-sand"
+  },
+  "shaker-tight-sand": {
+    "preset": "shaker-tight-sand"
+  },
+  "cowbell-analog-bell": {
+    "preset": "cowbell-analog-bell"
+  },
+  "perc-laser-tom": {
+    "preset": "perc-laser-tom"
+  },
+  "perc-metal-knock": {
+    "preset": "perc-metal-knock"
+  }
+}
