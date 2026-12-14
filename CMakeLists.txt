@@ -84,3 +84,7 @@ add_test(NAME audition_p0_drive COMMAND sl96-audition-p0-drive)
 
 add_executable(sl96-audition-p0-dynamic Tests/audition_p0_dynamic.cpp)
 target_link_libraries(sl96-audition-p0-dynamic PRIVATE soundlab)
+
+add_executable(sl96-kick-rumble-test Tests/kick_rumble.cpp)
+target_link_libraries(sl96-kick-rumble-test PRIVATE soundlab)
+add_test(NAME kick_rumble COMMAND sl96-kick-rumble-test)

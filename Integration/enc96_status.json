@@ -45,8 +45,9 @@
     {
       "id": "ENC96-B02",
       "state": "requires-dsp",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Wet-only kick-derived return and detector-controlled ducking absent"
+      "coverage": "isolated wet-only component implemented and locally tested; not integrated or covered as a production patch",
+      "reason": "Isolated kick stem routing, explicit return contract, real kick/bass phase and full renderer integration pending",
+      "component_validation": "Tests/kick_rumble_metrics.csv"
     },
     {
       "id": "ENC96-B03",
