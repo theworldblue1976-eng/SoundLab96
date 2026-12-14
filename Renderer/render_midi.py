@@ -8,7 +8,7 @@ from midi import parse
 ROOT=Path(__file__).resolve().parents[1]
 ROLES=("bass","chords","lead","arpeggio","pad","acid","details")
 DEFAULT_DRUMS={36:"kick-club-96",38:"snare-dry-96",39:"clap-classic-club",42:"hat_closed-tight-metal",46:"hat_open-offbeat-silver",49:"crash-classic-96",57:"crash-bright-club",55:"reverse_crash-one-bar",52:"crash-dark-long",54:"crash-short-splash",80:"reverse_crash-one-beat",81:"reverse_crash-one-bar",82:"reverse_crash-two-bars",83:"reverse_crash-four-bars",84:"reverse_noise-silver-sweep",85:"reverse_noise-dark-vacuum",86:"reverse_snare-short-suck",87:"reverse_snare-long-suck",45:"tom-low-rave-tom",64:"conga-low-tribal",37:"rim-dry-rim",70:"shaker-soft-sand",56:"cowbell-analog-bell",75:"perc-laser-tom",51:"cymbal-short-ride-sketch",50:"tom-high-fill-tom",63:"conga-high-tribal",69:"shaker-tight-sand",76:"perc-metal-knock"}
-def catalog():
+def catalog(include_enc96=False):
     out={}
     for filename,typ in (("trance100_melodic.tsv","melodic"),("trance100_drums.tsv","drum"),("trance_transitions.tsv","drum"),("clean_melodic.tsv","melodic"),("clean_drums.tsv","drum")):
         for line in (ROOT/"Presets"/filename).read_text().splitlines():
@@ -27,6 +27,13 @@ def catalog():
             if ident in out: raise ValueError("duplicate "+ident)
             out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate","clean":filename.startswith("clean_")}
     if len(out)!=124: raise ValueError("expected 124 presets")
+    if include_enc96:
+        enc=json.loads((ROOT/"Presets"/"ENC96"/"candidates.json").read_text())
+        if enc.get("schema")!="soundlab96.enc96.candidates.v1":raise ValueError("unsupported ENC96 catalog")
+        for p in enc["presets"]:
+            if p["id"] in out or p["type"]!="melodic" or len(p["parameters"])!=18 or len(p["voice_extension"])!=22:raise ValueError("invalid ENC96 candidate")
+            if not all(type(v) in (int,float) and math.isfinite(v) for v in p["parameters"]+p["voice_extension"]+p["fx"]):raise ValueError("nonfinite ENC96 candidate")
+            out[p["id"]]=p
     return out
 def gate_catalog():
     out=[]
@@ -56,7 +63,7 @@ def load_assets(manifest,approvals):
     return out
 def make_bank(config,assets,profile=None):
     profile=profile or {}
-    c=catalog(); lines=[]; opts=[]; fxs=[]; used=[]
+    c=catalog(True); lines=[]; opts=[]; fxs=[]; used=[]
     def chosen(spec,typ,role=None):
         ident=spec["preset"] if isinstance(spec,dict) else spec
         p=c[ident]
@@ -100,6 +107,7 @@ def make_bank(config,assets,profile=None):
         p,spec=chosen(parts.get(role,next(k for k,v in c.items() if v["role"]==role)),"melodic",role)
         lines.append(" ".join(map(str,p["parameters"])))
         fxs.append(" ".join(map(str,p["fx"])))
+        if p.get("voice_extension") is not None:opts.append(" ".join(map(str,["voiceext",i,*p["voice_extension"]])))
         if p["clean"]:opts.append(f"quality {i} 1")
         vintage=config.get("vintage",{}).get(role,{})
         if vintage:
@@ -164,10 +172,11 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
             key=f"{ch+1}:{a}";unsupported[key]=unsupported.get(key,0)+1
     return {"render":r.stdout.strip(),"used_samples":used,"output":str(out),"automation_counts":counts,"unsupported_automation":unsupported}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
+    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
     a=p.parse_args()
     if a.list_gates:print(json.dumps(gate_catalog(),indent=2));return
     if a.list:print(json.dumps(list(catalog().values()),indent=2));return
+    if a.list_enc96:print(json.dumps([p for p in catalog(True).values() if p["id"].startswith("ENC96-")],indent=2));return
     if not all((a.binary,a.midi,a.out)):p.error("--binary --midi --out required")
     if a.bundle:
         if a.manifest or a.approvals or a.profile:p.error("--bundle cannot be combined with --manifest, --approvals or --profile")

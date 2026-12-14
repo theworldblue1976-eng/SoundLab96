@@ -1,0 +1,381 @@
+{
+  "schema": "soundlab96.enc96.audit.v1",
+  "base_commit": "4d5e1c784ee93ca38b2e8d28ada66a8d9f84387e",
+  "contract": "0.6.0 unchanged; extension not negotiated for hosts",
+  "candidate_count": 20,
+  "owner_approved_count": 0,
+  "rows": [
+    {
+      "id": "ENC96-K01",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "DrumKit sweep and fixed phase exist; independent filtered click and phase/context testing pending"
+    },
+    {
+      "id": "ENC96-K02",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "DrumKit can make short kick; residual and kick/bass phase tests pending"
+    },
+    {
+      "id": "ENC96-K03",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Synth or authorized sample; transient balancing pending"
+    },
+    {
+      "id": "ENC96-K04",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "DrumKit sweep and click exist; independent transient layer calibration pending"
+    },
+    {
+      "id": "ENC96-B01",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "bass",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-B02",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Wet-only kick-derived return and detector-controlled ducking absent"
+    },
+    {
+      "id": "ENC96-B03",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "bass",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-B04",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "bass",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-B05",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "bass",
+      "limitations": [
+        "No integrated render or owner audition yet",
+        "Kick interaction and phase sweep pending"
+      ]
+    },
+    {
+      "id": "ENC96-B06",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "bass",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-B07",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "bass",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-B08",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "bass",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-B09",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Independent crossover and isolated sub processing absent"
+    },
+    {
+      "id": "ENC96-B10",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "bass",
+      "limitations": [
+        "No integrated render or owner audition yet",
+        "Two sine operators only; sideband and alias measurement pending"
+      ]
+    },
+    {
+      "id": "ENC96-A01",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Mono glide/resonance exist; true accent/slide semantics and acid filter pending"
+    },
+    {
+      "id": "ENC96-A02",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Pulse and mono glide exist; dedicated accent and filtered delay return pending"
+    },
+    {
+      "id": "ENC96-A03",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Post-filter drive ordering and gain/alias validation pending"
+    },
+    {
+      "id": "ENC96-A04",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Glide and LP/BP exist; filtered feedback and accent pending"
+    },
+    {
+      "id": "ENC96-L01",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "chords",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-L02",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "lead",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-L03",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "arpeggio",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-L04",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "arpeggio",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-L05",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "lead",
+      "limitations": [
+        "No integrated render or owner audition yet",
+        "Single shared unison bank with center voice; separate wide layer unavailable"
+      ]
+    },
+    {
+      "id": "ENC96-L06",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "lead",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-L07",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "lead",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-L08",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Two-operator PM available in source; further operator/formant and tests pending"
+    },
+    {
+      "id": "ENC96-L09",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Parallel formant filtering absent"
+    },
+    {
+      "id": "ENC96-L10",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Ring and additional inharmonic operator unavailable"
+    },
+    {
+      "id": "ENC96-L11",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "arpeggio",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-L12",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "lead",
+      "limitations": [
+        "No integrated render or owner audition yet"
+      ]
+    },
+    {
+      "id": "ENC96-L13",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Four independently weighted partials unavailable"
+    },
+    {
+      "id": "ENC96-L14",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Pulse and second oscillator available; candidate not yet tuned"
+    },
+    {
+      "id": "ENC96-P01",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "pad",
+      "limitations": [
+        "No integrated render or owner audition yet",
+        "Short word hits need a faster sibling"
+      ]
+    },
+    {
+      "id": "ENC96-P02",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "chords",
+      "limitations": [
+        "No integrated render or owner audition yet",
+        "Gate is optional; no pattern forced"
+      ]
+    },
+    {
+      "id": "ENC96-P03",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Slow oscillator pair available; candidate not tuned"
+    },
+    {
+      "id": "ENC96-P04",
+      "state": "candidate-source",
+      "coverage": "partial; no integrated render",
+      "role": "pad",
+      "limitations": [
+        "No integrated render or owner audition yet",
+        "Short word hits need a faster sibling"
+      ]
+    },
+    {
+      "id": "ENC96-P05",
+      "state": "requires-dsp-and-asset",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Granular processor and authorized texture or explicit fallback pending"
+    },
+    {
+      "id": "ENC96-D01",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Kit metal/noise and choke; dedicated BP/HP control and tuning pending"
+    },
+    {
+      "id": "ENC96-D02",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Kit open hat/cymbal and choke; independent spectral shaping pending"
+    },
+    {
+      "id": "ENC96-D03",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Kit multiple impulses; timing/spectrum calibration pending"
+    },
+    {
+      "id": "ENC96-D04",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Kit body sweep/noise; repeated-hit test pending"
+    },
+    {
+      "id": "ENC96-D05",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Kit tom sweep; tuning and bass context pending"
+    },
+    {
+      "id": "ENC96-D06",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Kit shaker/noise; filtered spectrum and envelope pending"
+    },
+    {
+      "id": "ENC96-D07",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Independent PM drum voice and bandpass not implemented in kit"
+    },
+    {
+      "id": "ENC96-F01",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Long sweep and time-varying filter beyond current transition format pending"
+    },
+    {
+      "id": "ENC96-F02",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Synthetic transition possible; independent swept filter pending"
+    },
+    {
+      "id": "ENC96-F03",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Pitch envelope candidate path exists; trigger/range calibration pending"
+    },
+    {
+      "id": "ENC96-F04",
+      "state": "approximate",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Phaser and noise exist; dedicated transition tuning pending"
+    },
+    {
+      "id": "ENC96-F05",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Filtered wet-only delay throw with independent feedback and return absent"
+    },
+    {
+      "id": "ENC96-F06",
+      "state": "requires-asset",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Authorized source or explicitly original replacement; no silent substitution"
+    },
+    {
+      "id": "ENC96-F07",
+      "state": "requires-dsp",
+      "coverage": "not implemented as ENC96 patch",
+      "reason": "Independent multitap filtered returns absent"
+    }
+  ]
+}

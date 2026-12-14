@@ -137,5 +137,22 @@
     "tapeInspired": true,
     "tranceGatePatterns": 48,
     "tranceGatePrePost": true
+  },
+  "enc96": {
+    "status": "source-candidate-unverified-integration",
+    "schema": "soundlab96.enc96.candidates.v1",
+    "candidateCount": 20,
+    "recipeAuditCount": 51,
+    "ownerApproved": 0,
+    "legacyFactoryUnchanged": true,
+    "offlineBankOption": "voiceext",
+    "hostRecall": false,
+    "negotiatedCCs": [],
+    "componentTest": "Tests/voice_extension.cpp",
+    "limitations": [
+      "No full renderer build in this session",
+      "No new host parameters or claim of VST3 support",
+      "No audio-quality or alias certification"
+    ]
   }
 }

@@ -52,3 +52,7 @@ add_test(NAME tape COMMAND sl96-tape-test)
 add_executable(sl96-gate-test Tests/gate.cpp)
 target_link_libraries(sl96-gate-test PRIVATE soundlab)
 add_test(NAME gate COMMAND sl96-gate-test)
+
+add_executable(sl96-voice-extension-test Tests/voice_extension.cpp)
+target_link_libraries(sl96-voice-extension-test PRIVATE soundlab)
+add_test(NAME voice_extension COMMAND sl96-voice-extension-test)
