@@ -36,15 +36,19 @@ struct ExtensionState {
   if(!held){attack=false;env*=std::exp(-5/(p.fr*sr));}
   else if(attack){env=p.fa==0?1:std::min(1.,env+1/(p.fa*sr));if(env>=1)attack=false;}
   else env=p.fs+(env-p.fs)*std::exp(-5/(p.fd*sr));
-  double vibratoFade=std::clamp((elapsed-p.vibratoDelay)/.05,0.,1.);
-  pitchScale=std::exp2((p.pitch*std::exp(-5*elapsed/p.pd)+p.vibrato*.01*vibratoFade*std::sin(tau*p.vibratoHz*elapsed))/12.);
-  pwOffset=p.pwm*std::sin(tau*p.pwmHz*elapsed);
-  double carrier=fundamental*pitchScale*std::exp2(p.tune1/12.);
-  double dt=carrier*p.ratio/sr;
-  // Conservative PM bandwidth fade, not a proof of alias-free modulation.
-  double depth=p.pm*std::exp(-5*elapsed/p.md)*(.5+.5*velocity);
-  pmOffset=depth*guard(carrier*(1+(depth+4)*p.ratio)/sr)*std::sin(tau*modPhase);
-  modPhase+=std::min(dt,.45);modPhase-=std::floor(modPhase);
+  double semis=p.pitch!=0?p.pitch*std::exp(-5*elapsed/p.pd):0.;
+  if(p.vibrato>0){double fade=std::clamp((elapsed-p.vibratoDelay)/.05,0.,1.);semis+=p.vibrato*.01*fade*std::sin(tau*p.vibratoHz*elapsed);}
+  pitchScale=semis==0?1:std::exp2(semis/12.);
+  pwOffset=p.pwm==0?0:p.pwm*std::sin(tau*p.pwmHz*elapsed);
+  pmOffset=0;
+  if(p.pm>0){
+   double carrier=fundamental*pitchScale*std::exp2(p.tune1/12.);
+   double dt=carrier*p.ratio/sr;
+   // Conservative PM bandwidth fade, not a proof of alias-free modulation.
+   double depth=p.pm*std::exp(-5*elapsed/p.md)*(.5+.5*velocity);
+   pmOffset=depth*guard(carrier*(1+(depth+4)*p.ratio)/sr)*std::sin(tau*modPhase);
+   modPhase+=std::min(dt,.45);modPhase-=std::floor(modPhase);
+  }
   elapsed+=1/sr;
  }
  template<class Wave> double second(const VoiceExtension& p,double frequency,double sr,double pw,Wave wave) noexcept {

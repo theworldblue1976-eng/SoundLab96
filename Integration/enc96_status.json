@@ -31,11 +31,11 @@
     },
     {
       "id": "ENC96-B01",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "bass",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
@@ -46,57 +46,57 @@
     },
     {
       "id": "ENC96-B03",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "bass",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-B04",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "bass",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-B05",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "bass",
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Kick interaction and phase sweep pending"
       ]
     },
     {
       "id": "ENC96-B06",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "bass",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-B07",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "bass",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-B08",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "bass",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
@@ -107,11 +107,11 @@
     },
     {
       "id": "ENC96-B10",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "bass",
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Two sine operators only; sideband and alias measurement pending"
       ]
     },
@@ -141,66 +141,66 @@
     },
     {
       "id": "ENC96-L01",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "chords",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-L02",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "lead",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-L03",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "arpeggio",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-L04",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "arpeggio",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-L05",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "lead",
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Single shared unison bank with center voice; separate wide layer unavailable"
       ]
     },
     {
       "id": "ENC96-L06",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "lead",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-L07",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "lead",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
@@ -223,20 +223,20 @@
     },
     {
       "id": "ENC96-L11",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "arpeggio",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
       "id": "ENC96-L12",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "lead",
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ]
     },
     {
@@ -253,21 +253,21 @@
     },
     {
       "id": "ENC96-P01",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "pad",
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Short word hits need a faster sibling"
       ]
     },
     {
       "id": "ENC96-P02",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "chords",
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Gate is optional; no pattern forced"
       ]
     },
@@ -279,11 +279,11 @@
     },
     {
       "id": "ENC96-P04",
-      "state": "candidate-source",
-      "coverage": "partial; no integrated render",
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
       "role": "pad",
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Short word hits need a faster sibling"
       ]
     },
@@ -377,5 +377,6 @@
       "coverage": "not implemented as ENC96 patch",
       "reason": "Independent multitap filtered returns absent"
     }
-  ]
+  ],
+  "validation": "Integration/enc96_validation.json"
 }

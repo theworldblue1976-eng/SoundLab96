@@ -1,6 +1,6 @@
 {
   "schema": "soundlab96.enc96.candidates.v1",
-  "engine": "voiceext-v1 source candidate",
+  "engine": "voiceext-v1 mipmapped core-tested candidate",
   "parameter_order": [
     "wave",
     "u",
@@ -102,7 +102,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         28,
         40
@@ -137,9 +137,10 @@
         "gate_beats": 0.29
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-B03",
@@ -197,7 +198,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         33,
         45
@@ -232,9 +233,10 @@
         "gate_beats": 0.29
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-B04",
@@ -292,7 +294,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         33,
         45
@@ -327,9 +329,10 @@
         "gate_beats": 0.29
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-B05",
@@ -387,7 +390,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         31,
         43
@@ -422,10 +425,11 @@
         "gate_beats": 0.29
       },
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Kick interaction and phase sweep pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-B06",
@@ -483,7 +487,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         33,
         45
@@ -518,9 +522,10 @@
         "gate_beats": 0.29
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-B07",
@@ -578,7 +583,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         33,
         45
@@ -613,9 +618,10 @@
         "gate_beats": 0.29
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-B08",
@@ -673,7 +679,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         33,
         45
@@ -708,9 +714,10 @@
         "gate_beats": 0.29
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-B10",
@@ -768,7 +775,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         33,
         48
@@ -803,10 +810,11 @@
         "gate_beats": 0.29
       },
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Two sine operators only; sideband and alias measurement pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L01",
@@ -864,7 +872,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         48,
         64
@@ -899,9 +907,10 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L02",
@@ -959,7 +968,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         55,
         71
@@ -994,9 +1003,10 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L03",
@@ -1054,7 +1064,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         48,
         67
@@ -1089,9 +1099,10 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L04",
@@ -1149,7 +1160,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         48,
         71
@@ -1184,9 +1195,10 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L05",
@@ -1244,7 +1256,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         55,
         71
@@ -1279,10 +1291,11 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Single shared unison bank with center voice; separate wide layer unavailable"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L06",
@@ -1340,7 +1353,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         55,
         71
@@ -1375,9 +1388,10 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L07",
@@ -1435,7 +1449,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         48,
         67
@@ -1470,9 +1484,10 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L11",
@@ -1530,7 +1545,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         48,
         67
@@ -1565,9 +1580,10 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-L12",
@@ -1625,7 +1641,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         55,
         71
@@ -1660,9 +1676,10 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet"
+        "Full renderer, musical context and owner audition pending"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-P01",
@@ -1720,7 +1737,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         45,
         64
@@ -1755,10 +1772,11 @@
         "gate_beats": 2
       },
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Short word hits need a faster sibling"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-P02",
@@ -1816,7 +1834,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         45,
         64
@@ -1851,10 +1869,11 @@
         "gate_beats": 0.5
       },
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Gate is optional; no pattern forced"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     },
     {
       "id": "ENC96-P04",
@@ -1912,7 +1931,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-unrendered",
+      "status": "candidate-core-tested",
       "register_midi": [
         45,
         64
@@ -1947,10 +1966,11 @@
         "gate_beats": 2
       },
       "limitations": [
-        "No integrated render or owner audition yet",
+        "Full renderer, musical context and owner audition pending",
         "Short word hits need a faster sibling"
       ],
-      "origin": "Original parameter candidate; no external assets"
+      "origin": "Original parameter candidate; no external assets",
+      "validation_ref": "Integration/enc96_validation.json"
     }
   ]
 }

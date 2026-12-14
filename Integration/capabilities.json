@@ -139,7 +139,7 @@
     "tranceGatePrePost": true
   },
   "enc96": {
-    "status": "source-candidate-unverified-integration",
+    "status": "isolated-core-tested",
     "schema": "soundlab96.enc96.candidates.v1",
     "candidateCount": 20,
     "recipeAuditCount": 51,
@@ -153,6 +153,11 @@
       "No full renderer build in this session",
       "No new host parameters or claim of VST3 support",
       "No audio-quality or alias certification"
-    ]
+    ],
+    "ownerApprovedCount": 0,
+    "bandlimitedWavetable": true,
+    "fullRendererValidated": false,
+    "hostValidated": false,
+    "validation": "Integration/enc96_validation.json"
   }
 }
