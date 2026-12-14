@@ -3,6 +3,7 @@ No network, no dependencies. Sample candidates require explicit local approval.
 """
 import argparse, hashlib, json, math, subprocess, tempfile
 from pcm_publish import render_and_publish
+from audition_trace import build_trace, finish_trace, validate_context
 from pathlib import Path
 from midi import parse
 from preset_policy import active_catalog, choose_default, curated_drums, CURATED, LEGACY
@@ -103,10 +104,11 @@ def load_assets(manifest,approvals):
         if s["role_candidate"].startswith("tonal") and (not isinstance(root,int) or not 0<=root<=127):raise ValueError("approved tonal asset needs MIDI root")
         out[digest]={"path":p,"role":s["role_candidate"],"root":root,"loop":a.get("loop"),"sha256":digest}
     return out
-def make_bank(config,assets,profile=None):
+def make_bank(config,assets,profile=None,audit=None):
     profile=profile or {}
     c=catalog(True); lines=[]; opts=[]; fxs=[]; used=[]
     policy=config.get("preset_policy",CURATED)
+    if audit is not None:audit.update(parts={},drums={},kit_profile=config.get('kit_profile'),policy=policy)
     if policy not in (CURATED,LEGACY):raise ValueError("unknown preset_policy")
     def chosen(spec,typ,role=None):
         ident=spec["preset"] if isinstance(spec,dict) else spec
@@ -155,6 +157,7 @@ def make_bank(config,assets,profile=None):
     parts=config.get("parts",{})
     for i,role in enumerate(ROLES,1):
         p,spec=chosen(parts.get(role,choose_default(c,role,policy)),"melodic",role)
+        start=len(opts);asset_start=len(used)
         lines.append(" ".join(map(str,p["parameters"])))
         fxs.append(" ".join(map(str,p["fx"])))
         if p.get("voice_extension") is not None:opts.append(" ".join(map(str,["voiceext",i,*p["voice_extension"]])))
@@ -182,6 +185,7 @@ def make_bank(config,assets,profile=None):
             if a["loop"]:
                 start,end,fade=a["loop"];opts.append(f"layerloop {i} {slot} {start} {end} {fade}")
             used.append(a["sha256"])
+        if audit is not None:audit["parts"][str(i-1)]={"presetId":p["id"],"role":p["role"],"sourceRecord":p,"resolvedSpec":spec,"nativeParameters":lines[-1],"nativeFX":fxs[-1],"nativeOptions":opts[start:],"assetHashes":used[asset_start:]}
     lines.append(" ".join(map(str,[0,1,0,0,0,1000,0,1,.005,.1,0,.1,0,0,0,.5,0,.02])))
     fxs.append("0 0")
     opts+=["fx "+" ".join(fxs),"kit"]
@@ -193,6 +197,7 @@ def make_bank(config,assets,profile=None):
         kit_overrides={int(k):v for k,v in kits[ident]["drums"].items()}
     for note,spec in {**curated_drums(c,DEFAULT_DRUMS,policy),**kit_overrides,**{int(k):v for k,v in config.get("drums",{}).items()}}.items():
         p,spec=chosen(spec,"drum")
+        start=len(opts);asset_start=len(used)
         kind,default_note,*params=p["parameters"];mode=0
         if "duration_seconds" in spec:
             duration=spec["duration_seconds"]
@@ -207,21 +212,33 @@ def make_bank(config,assets,profile=None):
         if p.get("drum_calibration"):
             if mode!=0:raise ValueError("calibrated drum is synth only")
             opts.append(" ".join(map(str,["drumcal",note,*p["drum_calibration"]])))
+        if audit is not None:audit["drums"][str(note)]={"presetId":p["id"],"role":p["role"],"sourceRecord":p,"resolvedSpec":spec,"nativeOptions":opts[start:],"assetHashes":used[asset_start:]}
     return "\n".join(lines+opts)+"\n",used
-def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=None,channel_map=None,profile=None):
+def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=None,channel_map=None,profile=None,trace_context=None,trace_out=None):
     if rate not in (44100,48000,96000):raise ValueError("tested rates only")
     if bool(manifest)!=bool(approvals):raise ValueError("manifest and approvals required together")
-    bank,used=make_bank(config,load_assets(manifest,approvals),profile)
-    events=parse(midi,rate,include_tempo=bool(config.get("delay_beats") or config.get("gate")))
-    if not config.get("delay_beats") and not config.get("gate") and any(t==11 and a in (28,29) for _,_,t,a,_ in events):events=parse(midi,rate,include_tempo=True)
+    if (trace_context is None)!=(trace_out is None):raise ValueError("trace_context and trace_out required together")
+    audit=None;metadata=None
+    if trace_context is not None:
+        validate_context(trace_context)
+        targets=[Path(out).resolve(),Path(midi).resolve(),Path(binary).resolve()]
+        if stems:targets.extend(Path(str(Path(stems).resolve())+str(i)+".wav") for i in range(1,9))
+        if Path(trace_out).resolve() in targets:raise ValueError("trace output path collision")
+        audit={};metadata={}
+    bank,used=make_bank(config,load_assets(manifest,approvals),profile,audit)
+    events=parse(midi,rate,include_tempo=bool(config.get("delay_beats") or config.get("gate")),metadata=metadata)
+    if not config.get("delay_beats") and not config.get("gate") and any(t==11 and a in (28,29) for _,_,t,a,_ in events):events=parse(midi,rate,include_tempo=True,metadata=metadata)
     mapping={i:i for i in range(8)};mapping[9]=7
     if channel_map:mapping.update({int(k):int(v) for k,v in channel_map.items()})
+    if audit is not None:
+        trace=build_trace(trace_context,audit,events,metadata,mapping,rate,bank,set(active_catalog(catalog(True))),config,binary,midi,profile)
     events=[(t,0 if typ==15 else mapping[ch],typ,a,b) for t,ch,typ,a,b in events if typ==15 or ch in mapping]
     if not events:raise ValueError("no mapped events")
     with tempfile.TemporaryDirectory() as td:
         p=Path(td);(p/"bank.txt").write_text(bank,encoding="utf-8");(p/"events.txt").write_text("\n".join(" ".join(map(str,e)) for e in events)+"\n")
         cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt")]
         r=render_and_publish(cmd,out,stems)
+    if audit is not None:finish_trace(trace,trace_out,out,stems,r.stdout)
     melodic_cc={1,7,10,12,13,*range(20,30),70,71,72,73,74,75,76,77,80,91,93,94,123}
     drum_cc={12,13,20,21,23,24,25,27,28,29,71,74,80,91,93,94}
     supported=lambda ch,a: a in (drum_cc if ch==7 else melodic_cc)
@@ -233,6 +250,8 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
     return {"render":r.stdout.splitlines()[0].strip(),"used_samples":used,"output":str(out),"automation_counts":counts,"unsupported_automation":unsupported}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-percussion",action="store_true");p.add_argument("--list-active",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--list-v2-kits",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
+    p.add_argument("--trace-context",help="private JSON: trackId, style, seed, optional derived seeds")
+    p.add_argument("--trace-out",help="private effective bank and exact usage trace JSON")
     a=p.parse_args()
     if a.list_gates:print(json.dumps(gate_catalog(),indent=2));return
     if a.list_v2_kits:print(json.dumps(list(v2_kit_catalog().values()),indent=2));return
@@ -244,5 +263,5 @@ def main():
     if a.bundle:
         if a.manifest or a.approvals or a.profile:p.error("--bundle cannot be combined with --manifest, --approvals or --profile")
         bundle=Path(a.bundle);a.manifest=bundle/"Bank"/"sample_bank.json";a.approvals=bundle/"approvals.json";a.profile=bundle/"hybrid100.json"
-    print(json.dumps(render(a.binary,a.midi,json.loads(Path(a.config).read_text()) if a.config else {},a.out,a.rate,a.manifest,a.approvals,a.stems,json.loads(a.channel_map) if a.channel_map else None,json.loads(Path(a.profile).read_text()) if a.profile else None),indent=2))
+    print(json.dumps(render(a.binary,a.midi,json.loads(Path(a.config).read_text()) if a.config else {},a.out,a.rate,a.manifest,a.approvals,a.stems,json.loads(a.channel_map) if a.channel_map else None,json.loads(Path(a.profile).read_text()) if a.profile else None,json.loads(Path(a.trace_context).read_text()) if a.trace_context else None,a.trace_out),indent=2))
 if __name__=="__main__":main()
