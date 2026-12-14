@@ -40,3 +40,5 @@ Read Docs/PRIVATE_SAMPLES.md. SAMP96-* and ENC96-DONK* require a matching locall
 
 ## Rumble offline integration gate
 Use Docs/RUMBLE_STEM_BRIDGE.md and the isolated-kick bridge; fixture or declared provenance is not real integration validation. Verify actual common arrangement, event alignment, source revisions, audio hashes, note-dependent phase/headroom and owner audition before promotion. No drum-bus substitution or hidden limiter. Preserve legacy recall and production pin.
+
+Declared-real rumble tests require MIDI/arrangement hashes, exact tempo-map regions and four distinct bass pitches for diagnostic coverage. Owner's 120–130 BPM target range is a test range, not a universal default. Never equate event provenance with audio provenance or synthetic results with engine integration.

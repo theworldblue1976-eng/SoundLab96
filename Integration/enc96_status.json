@@ -45,8 +45,8 @@
     {
       "id": "ENC96-B02",
       "state": "requires-dsp",
-      "coverage": "isolated component and offline two-stem bridge locally tested with synthetic fixtures; real engine integration blocked",
-      "reason": "RhythmLab96 repository not accessible; real matched kick and Trance bass stems, phase/headroom, context and audition pending",
+      "coverage": "isolated component, offline bridge, MIDI provenance and 120/125/130 BPM x 3 rates synthetic tests; historical MIDI metadata checked; no real paired audio integration",
+      "reason": "RhythmLab96 created and accessible but empty at inspection; genuine matched kick and Trance bass stems, phase/headroom, context and audition pending",
       "component_validation": "Tests/kick_rumble_metrics.csv",
       "bridge_validation": "Docs/RUMBLE_STEM_BRIDGE.md"
     },

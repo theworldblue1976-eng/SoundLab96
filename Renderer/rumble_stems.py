@@ -74,6 +74,9 @@ def run(manifest, native, output):
             raise ValueError('silent stem')
         arrays.append(a)
     kick, bass = arrays
+    if m['mode'] == 'declared-real':
+        from rumble_midi import verify
+        verify(m, manifest.parent)
     regions = m['bassRegions']
     if len({r['midiNote'] for r in regions}) < 4:
         raise ValueError('need four distinct bass notes for diagnostic')
