@@ -141,7 +141,7 @@
   "enc96": {
     "status": "isolated-core-tested",
     "schema": "soundlab96.enc96.candidates.v1",
-    "candidateCount": 32,
+    "candidateCount": 35,
     "recipeAuditCount": 51,
     "ownerApproved": 0,
     "legacyFactoryUnchanged": true,
@@ -184,7 +184,14 @@
       "retainedLegacyReferences": 62,
       "activeCandidateCount": 32,
       "explicitLegacyIdsPreserved": true,
-      "exceptionPluckId": null
-    }
+      "exceptionPluckId": null,
+      "archivedENC96": [
+        "ENC96-X02",
+        "ENC96-L02",
+        "ENC96-L06"
+      ],
+      "leadDefault": "ENC96-L06-R2"
+    },
+    "ownerRevisionValidation": "Integration/owner_timbre_revision.json"
   }
 }

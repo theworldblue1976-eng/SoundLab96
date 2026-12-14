@@ -21,3 +21,5 @@ Before promoting any patch: render isolated and in context at 44.1/48/96 kHz, me
 
 ## Acid/details extension and curation
 See [ACID_DETAILS.md](ACID_DETAILS.md) for voicechar, 12 original candidates and active-vs-legacy catalog semantics. New recommendation code must use --list-active; explicit old IDs remain available. 32 total ENC96 candidates, 29 official IDs represented, zero approvals. Validation: Integration/acid_details_validation.json.
+
+Owner feedback correction supersedes the earlier lead default: see Docs/ACID_DETAILS.md and Integration/owner_timbre_revision.json. Active ENC96 count stays 32; 35 stored including three archived originals.

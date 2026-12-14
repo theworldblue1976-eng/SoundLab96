@@ -968,7 +968,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-core-tested",
+      "status": "owner-rejected-archived",
       "register_midi": [
         55,
         71
@@ -1006,7 +1006,8 @@
         "Full renderer, musical context and owner audition pending"
       ],
       "origin": "Original parameter candidate; no external assets",
-      "validation_ref": "Integration/enc96_validation.json"
+      "validation_ref": "Integration/enc96_validation.json",
+      "replacement_id": "ENC96-L02-R2"
     },
     {
       "id": "ENC96-L03",
@@ -1353,7 +1354,7 @@
       ],
       "sample_role": null,
       "clean": false,
-      "status": "candidate-core-tested",
+      "status": "owner-rejected-archived",
       "register_midi": [
         55,
         71
@@ -1391,7 +1392,8 @@
         "Full renderer, musical context and owner audition pending"
       ],
       "origin": "Original parameter candidate; no external assets",
-      "validation_ref": "Integration/enc96_validation.json"
+      "validation_ref": "Integration/enc96_validation.json",
+      "replacement_id": "ENC96-L06-R2"
     },
     {
       "id": "ENC96-L07",

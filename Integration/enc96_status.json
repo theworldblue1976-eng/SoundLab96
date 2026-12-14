@@ -2,7 +2,7 @@
   "schema": "soundlab96.enc96.audit.v1",
   "base_commit": "4d5e1c784ee93ca38b2e8d28ada66a8d9f84387e",
   "contract": "0.6.0 unchanged; extension not negotiated for hosts",
-  "candidate_count": 32,
+  "candidate_count": 35,
   "owner_approved_count": 0,
   "rows": [
     {
@@ -166,12 +166,14 @@
     },
     {
       "id": "ENC96-L02",
-      "state": "candidate-core-tested",
-      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
+      "state": "replacement-candidate-core-tested",
+      "coverage": "Original rejected in owner audition; R2 tested dry at 44.1/48/96 kHz, replacement not yet approved.",
       "role": "lead",
       "limitations": [
         "Full renderer, musical context and owner audition pending"
-      ]
+      ],
+      "active_candidate_id": "ENC96-L02-R2",
+      "archived_original_id": "ENC96-L02"
     },
     {
       "id": "ENC96-L03",
@@ -203,12 +205,14 @@
     },
     {
       "id": "ENC96-L06",
-      "state": "candidate-core-tested",
-      "coverage": "isolated dry Core tested at 44.1/48/96 kHz; full renderer and musical approval pending",
+      "state": "replacement-candidate-core-tested",
+      "coverage": "Original rejected in owner audition; R2 tested dry at 44.1/48/96 kHz, replacement not yet approved.",
       "role": "lead",
       "limitations": [
         "Full renderer, musical context and owner audition pending"
-      ]
+      ],
+      "active_candidate_id": "ENC96-L06-R2",
+      "archived_original_id": "ENC96-L06"
     },
     {
       "id": "ENC96-L07",
@@ -423,5 +427,13 @@
     "ENC96-X01",
     "ENC96-X02",
     "ENC96-X03"
-  ]
+  ],
+  "active_candidate_count": 32,
+  "archived_enc96_count": 3,
+  "owner_revision_map": {
+    "ENC96-X02": "ENC96-X02-R2",
+    "ENC96-L02": "ENC96-L02-R2",
+    "ENC96-L06": "ENC96-L06-R2"
+  },
+  "owner_revision_validation": "Integration/owner_timbre_revision.json"
 }
