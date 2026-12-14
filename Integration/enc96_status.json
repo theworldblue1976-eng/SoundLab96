@@ -2,32 +2,36 @@
   "schema": "soundlab96.enc96.audit.v1",
   "base_commit": "4d5e1c784ee93ca38b2e8d28ada66a8d9f84387e",
   "contract": "0.6.0 unchanged; extension not negotiated for hosts",
-  "candidate_count": 38,
+  "candidate_count": 48,
   "owner_approved_count": 0,
   "rows": [
     {
       "id": "ENC96-K01",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "DrumKit sweep and fixed phase exist; independent filtered click and phase/context testing pending"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-K02",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "DrumKit can make short kick; residual and kick/bass phase tests pending"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-K03",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Synth or authorized sample; transient balancing pending"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-K04",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "DrumKit sweep and click exist; independent transient layer calibration pending"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-B01",
@@ -309,9 +313,10 @@
     },
     {
       "id": "ENC96-P03",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Slow oscillator pair available; candidate not tuned"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Dry slow drone; phaser separately controlled; recipe approximation",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-P04",
@@ -331,27 +336,31 @@
     },
     {
       "id": "ENC96-D01",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Kit metal/noise and choke; dedicated BP/HP control and tuning pending"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-D02",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Kit open hat/cymbal and choke; independent spectral shaping pending"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-D03",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Kit multiple impulses; timing/spectrum calibration pending"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-D04",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Kit body sweep/noise; repeated-hit test pending"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-D05",
@@ -367,9 +376,10 @@
     },
     {
       "id": "ENC96-D07",
-      "state": "requires-dsp",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Independent PM drum voice and bandpass not implemented in kit"
+      "state": "candidate-renderer-tested",
+      "coverage": "original opt-in candidate; isolated offline render and A/B at 44.1/48/96 kHz; owner listening pending",
+      "reason": "Calibrated percussion, T60 and integrated phase; parameters differ from ADSR/manual hardware references",
+      "validation": "Integration/manual_v2_validation.json"
     },
     {
       "id": "ENC96-F01",
@@ -419,16 +429,16 @@
     }
   ],
   "validation": "Integration/enc96_validation.json",
-  "official_recipe_candidate_count": 29,
+  "official_recipe_candidate_count": 39,
   "extra_candidate_count": 3,
-  "remaining_recipe_count": 22,
+  "remaining_recipe_count": 12,
   "acid_details_validation": "Integration/acid_details_validation.json",
   "extra_ids": [
     "ENC96-X01",
     "ENC96-X02",
     "ENC96-X03"
   ],
-  "active_candidate_count": 35,
+  "active_candidate_count": 45,
   "archived_enc96_count": 3,
   "owner_revision_map": {
     "ENC96-X02": "ENC96-X02-R2",
@@ -441,5 +451,6 @@
     "ENC96-DONK02",
     "ENC96-DONK03"
   ],
-  "private_sample_validation": "Integration/private_sample_validation.json"
+  "private_sample_validation": "Integration/private_sample_validation.json",
+  "manual_v2_validation": "Integration/manual_v2_validation.json"
 }

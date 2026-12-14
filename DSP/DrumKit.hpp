@@ -5,12 +5,13 @@
 #include <cstdint>
 #include "Transitions.hpp"
 #include "DarkPercussion.hpp"
+#include "CalibratedDrum.hpp"
 namespace sl96::drum {
 constexpr double pi=3.14159265358979323846;
 enum class Kind { Kick, Snare, Clap, ClosedHat, OpenHat, Cymbal, Tom, Conga, Rim, Shaker, Cowbell, Perc, Crash, ReverseCrash, ReverseNoise, ReverseSnare };
 enum class Source { Synth, Sample, Hybrid };
 struct Patch {
- Kind kind=Kind::Kick; double hz=52, sweep=120, pitchDecay=.018, decay=.18, noise=.10, tone=.85, click=.12, drive=1.2, gain=.45, pan=0, blend=.5; int choke=0; Source source=Source::Synth; int character=0;
+ Kind kind=Kind::Kick; double hz=52, sweep=120, pitchDecay=.018, decay=.18, noise=.10, tone=.85, click=.12, drive=1.2, gain=.45, pan=0, blend=.5; int choke=0; Source source=Source::Synth; int character=0; DrumCalibration calibration;
 };
 inline Patch factory(Kind k) {
  Patch p; p.kind=k;
@@ -35,7 +36,11 @@ inline Patch factory(Kind k) {
 }
 inline bool valid(const Patch& p) {
  auto in=[](double x,double a,double b){return std::isfinite(x)&&x>=a&&x<=b;};
- return int(p.kind)>=0&&int(p.kind)<=15&&int(p.source)>=0&&int(p.source)<=2&&in(p.hz,25,2000)&&in(p.sweep,0,3000)&&in(p.pitchDecay,.001,1)&&in(p.decay,.008,int(p.kind)>=12?12:3)&&in(p.noise,0,1)&&in(p.tone,0,1)&&in(p.click,0,1)&&in(p.drive,.1,4)&&in(p.gain,0,1)&&in(p.pan,-1,1)&&in(p.blend,0,1)&&p.choke>=0&&p.choke<=16&&p.character>=0&&p.character<=11&&(p.character==0||int(p.kind)<12);
+ return int(p.kind)>=0&&int(p.kind)<=15&&int(p.source)>=0&&int(p.source)<=2&&in(p.hz,25,2000)&&in(p.sweep,0,3000)&&in(p.pitchDecay,.001,1)&&in(p.decay,.008,int(p.kind)>=12?12:3)&&in(p.noise,0,1)&&in(p.tone,0,1)&&in(p.click,0,1)&&in(p.drive,.1,4)&&in(p.gain,0,1)&&in(p.pan,-1,1)&&in(p.blend,0,1)&&p.choke>=0&&p.choke<=16&&p.character>=0&&p.character<=11&&(p.character==0||int(p.kind)<12)&&
+  (p.calibration.mode==0||(p.character==0&&p.source==Source::Synth&&p.calibration.valid()&&
+    ((p.calibration.mode==1&&p.kind==Kind::Kick)||(p.calibration.mode==2&&(p.kind==Kind::ClosedHat||p.kind==Kind::OpenHat))||
+     (p.calibration.mode==3&&p.kind==Kind::Perc)||(p.calibration.mode==4&&p.kind==Kind::Snare)||(p.calibration.mode==5&&p.kind==Kind::Clap))&&
+    (p.calibration.mode!=1||p.hz+p.sweep<=3200)&&(p.calibration.mode!=3||p.hz*p.calibration.ratio<=3200)&&(p.calibration.mode!=4||(p.hz+p.sweep)*p.calibration.ratio<=3200)));
 }
 // SampleVoice adapter policy: start(pad, midi, rate, velocity), render(L,R),
 // stop(), active(). It must not allocate or access files in these methods.
@@ -46,7 +51,7 @@ struct NoSample {
  bool active()const noexcept{return false;}
 };
 template<class SampleVoice=NoSample> struct Kit {
- struct Voice { Patch p; SampleVoice sample; bool active=false,synth=false; int pad=0; uint64_t age=0,stamp=0; uint32_t rng=1; double phase=0, phase2=0, lp=0, hp=0, last=0, level=0, fade=1; bool choking=false; DarkPercussion dark; };
+ struct Voice { Patch p; SampleVoice sample; bool active=false,synth=false; int pad=0; uint64_t age=0,stamp=0; uint32_t rng=1; double phase=0, phase2=0, lp=0, hp=0, last=0, level=0, fade=1; bool choking=false; DarkPercussion dark; CalibratedDrum calibrated; };
  std::array<Patch,128> pads{};
  std::array<bool,128> mapped{};
  std::array<Voice,32> voices{};
@@ -55,14 +60,14 @@ template<class SampleVoice=NoSample> struct Kit {
   const int notes[]={36,38,39,42,46,49,45,64,37,70,56,75};
   for(int i=0;i<12;++i)set(notes[i],factory(Kind(i)));
  }
- bool set(int note,Patch p) noexcept {if(note<0||note>127||!valid(p))return false;pads[note]=p;mapped[note]=true;return true;}
+ bool set(int note,Patch p) noexcept {if(note<0||note>127||!valid(p))return false;if(p.calibration.mode==2)sl96::prepareBandlimitedWaves();pads[note]=p;mapped[note]=true;return true;}
  void on(int note,int velocity) noexcept {
   if(note<0||note>127||velocity<=0||!mapped[note])return;
   auto p=pads[note]; if(p.choke)for(auto& v:voices)if(v.active&&v.p.choke==p.choke)v.choking=true;
   Voice* v=nullptr;for(auto& a:voices)if(!a.active){v=&a;break;}
   if(!v){++dropped;return;} // bounded overload, no abrupt voice steal
   v->sample.stop();v->p=p;v->pad=note;v->age=0;v->stamp=++serial;v->rng=seed^uint32_t(serial*2654435761u);if(!v->rng)v->rng=1;
-  v->dark={};v->phase=v->phase2=v->lp=v->hp=v->last=0;v->fade=1;v->choking=false;v->level=std::min(velocity,127)/127.;v->synth=p.source!=Source::Sample;
+  v->dark={};v->calibrated={};if(p.calibration.mode)v->calibrated.prepare(p.calibration,rate,p.drive);v->phase=v->phase2=v->lp=v->hp=v->last=0;v->fade=1;v->choking=false;v->level=std::min(velocity,127)/127.;v->synth=p.source!=Source::Sample;
   bool has=false;if(p.source!=Source::Synth){has=v->sample.start(note,note,rate,float(v->level));if(!has)++missingSamples;}
   // Explicit sample-only silence on missing assets; hybrid falls back to synth.
   if(p.source==Source::Hybrid&&!has)v->p.source=Source::Synth;
@@ -70,7 +75,7 @@ template<class SampleVoice=NoSample> struct Kit {
  }
  void sample(double& L,double& R) noexcept {
   for(auto& v:voices){if(!v.active)continue;const auto& p=v.p;double t=v.age++/rate;
-   if(v.choking)v.fade=std::max(0.,v.fade-1/(.003*rate));
+   if(v.choking)v.fade=std::max(0.,v.fade-1/((p.calibration.mode?p.calibration.chokeSeconds:.003)*rate));
    if(v.fade==0){v.active=false;v.sample.stop();continue;}
    double a=0,b=0;
    if(v.synth&&int(p.kind)>=12){
@@ -79,6 +84,11 @@ template<class SampleVoice=NoSample> struct Kit {
     else{double mix=p.source==Source::Hybrid?1-p.blend:1;
      a=transitionSignal(int(p.kind),frame,count,rate,v.rng,p.hz,p.tone,p.noise,p.drive,p.click)*v.level*mix;
      b=transitionSignal(int(p.kind),frame,count,rate,v.rng,p.hz,p.tone,p.noise,p.drive,p.click)*v.level*mix;}
+   }else if(v.synth&&p.calibration.mode!=0){
+    v.rng^=v.rng<<13;v.rng^=v.rng>>17;v.rng^=v.rng<<5;double n=double(v.rng)/2147483648.-1;
+    const double length=std::max(p.decay,p.calibration.auxT60)*2+(p.calibration.mode==5?2.2*p.pitchDecay:0);
+    if(t>length)v.synth=false;
+    else{a=v.calibrated.render(p.calibration,t,rate,n,p.hz,p.sweep,p.pitchDecay,p.decay,p.noise,p.tone,p.click,p.drive,v.level);b=a;}
    }else if(v.synth&&p.character!=0){
     v.rng^=v.rng<<13;v.rng^=v.rng>>17;v.rng^=v.rng<<5;double n=double(v.rng)/2147483648.-1;
     if(t>p.decay*2){v.synth=false;}else{

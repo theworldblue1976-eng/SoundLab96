@@ -29,7 +29,7 @@ def catalog(include_enc96=False):
             out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate","clean":filename.startswith("clean_")}
     if len(out)!=124: raise ValueError("expected 124 presets")
     if include_enc96:
-        for name,schema in (("candidates.json","soundlab96.enc96.candidates.v1"),("acid_details.json","soundlab96.enc96.acid-details.v1"),("donk_bass.json","soundlab96.enc96.donk-bass.v1")):
+        for name,schema in (("candidates.json","soundlab96.enc96.candidates.v1"),("acid_details.json","soundlab96.enc96.acid-details.v1"),("donk_bass.json","soundlab96.enc96.donk-bass.v1"),("v2_tonal.json","soundlab96.v2-tonal.v1")):
             enc=json.loads((ROOT/"Presets"/"ENC96"/name).read_text())
             if enc.get("schema")!=schema:raise ValueError("unsupported ENC96 catalog")
             for p in enc["presets"]:
@@ -46,6 +46,13 @@ def catalog(include_enc96=False):
             if "drum_character" in p and (type(p["drum_character"]) is not int or not 1<=p["drum_character"]<=11):raise ValueError("invalid percussion model")
             if "profile_from" in p and p["profile_from"]!=p["replaces"]:raise ValueError("invalid percussion profile alias")
             out[p["id"]]=p
+        calibrated=json.loads((ROOT/"Presets"/"ENC96"/"calibrated_drums.json").read_text())
+        if calibrated.get("schema")!="soundlab96.calibrated-drums.v1":raise ValueError("unsupported calibrated drums catalog")
+        for p in calibrated["presets"]:
+            c=p.get("drum_calibration",[])
+            if p["id"] in out or p["type"]!="drum" or len(p["parameters"])!=14 or len(c)!=11 or type(c[0]) is not int or not 1<=c[0]<=5:raise ValueError("invalid calibrated drum")
+            if not all(type(v) in (int,float) and math.isfinite(v) for v in p["parameters"]+c):raise ValueError("nonfinite calibrated drum")
+            out[p["id"]]=p
         sampledrums=json.loads((ROOT/"Presets"/"ENC96"/"sample_drums.json").read_text())
         if sampledrums.get("schema")!="soundlab96.sample-drums.v1":raise ValueError("unsupported private drum catalog")
         for p in sampledrums["presets"]:
@@ -55,6 +62,20 @@ def catalog(include_enc96=False):
             if binding.get("preset")!=p["id"] or type(binding.get("sample_only")) is not bool or not isinstance(binding.get("sha256"),str) or len(binding["sha256"])!=64:raise ValueError("invalid private drum binding")
             out[p["id"]]=p
     return out
+def v2_kit_catalog(catalogue=None):
+    catalogue=catalogue if catalogue is not None else catalog(True)
+    bank=json.loads((ROOT/"Presets"/"V2"/"kits.json").read_text())
+    if bank.get("schema")!="soundlab96.v2.kits.v1":raise ValueError("unsupported V2 kit catalog")
+    out={}
+    for kit in bank["kits"]:
+        ident=kit["id"]
+        if ident in out or not ident.startswith("V2-KIT-"):raise ValueError("invalid kit ID")
+        for note,patch in kit["drums"].items():
+            if not note.isdigit() or not 0<=int(note)<=127 or patch not in catalogue or catalogue[patch]["type"]!="drum" or catalogue[patch].get("requires_sample"):raise ValueError("invalid kit binding")
+        out[ident]=kit
+    if len(out)!=9:raise ValueError("expected nine V2 kits")
+    return out
+
 def gate_catalog():
     out=[]
     for line in (ROOT/"DSP/GatePatterns.inc").read_text().splitlines():
@@ -163,7 +184,13 @@ def make_bank(config,assets,profile=None):
     lines.append(" ".join(map(str,[0,1,0,0,0,1000,0,1,.005,.1,0,.1,0,0,0,.5,0,.02])))
     fxs.append("0 0")
     opts+=["fx "+" ".join(fxs),"kit"]
-    for note,spec in {**curated_drums(c,DEFAULT_DRUMS,policy),**{int(k):v for k,v in config.get("drums",{}).items()}}.items():
+    kit_overrides={}
+    if "kit_profile" in config:
+        kits=v2_kit_catalog(c)
+        ident=config["kit_profile"]
+        if not isinstance(ident,str) or ident not in kits:raise ValueError("unknown V2 kit profile")
+        kit_overrides={int(k):v for k,v in kits[ident]["drums"].items()}
+    for note,spec in {**curated_drums(c,DEFAULT_DRUMS,policy),**kit_overrides,**{int(k):v for k,v in config.get("drums",{}).items()}}.items():
         p,spec=chosen(spec,"drum")
         kind,default_note,*params=p["parameters"];mode=0
         if "duration_seconds" in spec:
@@ -176,6 +203,9 @@ def make_bank(config,assets,profile=None):
             used.append(a["sha256"])
         opts.append(" ".join(map(str,["pad",note,kind,*params,mode])))
         if p.get("drum_character"):opts.append(f"drumchar {note} {p['drum_character']}")
+        if p.get("drum_calibration"):
+            if mode!=0:raise ValueError("calibrated drum is synth only")
+            opts.append(" ".join(map(str,["drumcal",note,*p["drum_calibration"]])))
     return "\n".join(lines+opts)+"\n",used
 def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=None,channel_map=None,profile=None):
     if rate not in (44100,48000,96000):raise ValueError("tested rates only")
@@ -202,9 +232,10 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
             key=f"{ch+1}:{a}";unsupported[key]=unsupported.get(key,0)+1
     return {"render":r.stdout.strip(),"used_samples":used,"output":str(out),"automation_counts":counts,"unsupported_automation":unsupported}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-percussion",action="store_true");p.add_argument("--list-active",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
+    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-percussion",action="store_true");p.add_argument("--list-active",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--list-v2-kits",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
     a=p.parse_args()
     if a.list_gates:print(json.dumps(gate_catalog(),indent=2));return
+    if a.list_v2_kits:print(json.dumps(list(v2_kit_catalog().values()),indent=2));return
     if a.list:print(json.dumps(list(catalog().values()),indent=2));return
     if a.list_enc96:print(json.dumps([p for p in catalog(True).values() if p["id"].startswith("ENC96-")],indent=2));return
     if a.list_percussion:print(json.dumps([p for p in catalog(True).values() if p["id"].startswith("PERC96-")],indent=2));return

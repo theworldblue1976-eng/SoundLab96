@@ -25,6 +25,8 @@ def active_catalog(catalog):
             out[key]={**p,"selection_status":p["status"]};continue
         if key.startswith('ENC96-'):
             out[key]={**p,'selection_status':'owner-requested-private-sample-required' if p.get('requires_sample') else 'candidate-not-owner-approved'}
+        elif key.startswith('V2-'):
+            out[key]={**p,'selection_status':'candidate-not-owner-approved'}
         elif p['type']=='drum' or p['role']=='bass':
             out[key]={**p,'selection_status':'retained-reference-not-blanket-approval'}
     return out

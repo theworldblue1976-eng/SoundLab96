@@ -26,3 +26,10 @@ Read [ACID_DETAILS.md](Docs/ACID_DETAILS.md). Use --list-active for new recommen
 
 ## Private samples
 Read Docs/PRIVATE_SAMPLES.md. SAMP96-* and ENC96-DONK* require a matching locally available private sample bank. Do not publish sample audio or source tracks. Treat screening as candidate status, not proof of clean isolation or owner approval. Do not automatically recommend unavailable sample-backed patches; missing bindings fail closed. Keep Wide Soft as percussion and archived explicit IDs recallable.
+
+
+## Manual V2 — permanent Sound Lab practice (2026-12-14)
+- The private Master manual revision edf324a66f7b29c61c4e3a65aef049106fa950d3 is a design reference, not a preset catalog. Consult Integration/manual_v2_recipe_audit.json before adding any voice. Keep exact IDs and historical recall; do not copy private source text or audio, and do not infer owner approval from metrics. No artist-clone names.
+- Reuse the existing Core, DrumKit, modulation and FX returns first. Optional drumcal models distinguish T60 from tau and ADSR decay; integrate phase per sample, keep click/noise/body independent, check pitch, choke and tail across rates. Separate kick/bass phase experiments from defaults. Do not equate high-rate residual to aliasing certification.
+- Each patch needs stable ID, role, register, articulation, musical function, parameter units, expression, asset/license state, test scope and approval state. Test dry before wet; compare same MIDI, raw gain and level-matched copies; report clipping, mono, transients, tails, automation and CPU measurement conditions. No subjective approval from numerical screening.
+- Preserve approved sounds and archived IDs; never auto-select a private asset unless its exact hash and authorization are available. Slicing/Re-Pitch must preserve original bytes, explicit onset and effective pitch, destination-specific rights, and avoid applying swing twice. See Docs/MANUAL_V2_IMPLEMENTATION.md. No new CC or host recall claims without negotiation. Keep other repositories and main untouched.

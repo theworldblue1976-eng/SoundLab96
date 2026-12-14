@@ -139,9 +139,9 @@
     "tranceGatePrePost": true
   },
   "enc96": {
-    "status": "isolated-core-tested",
+    "status": "expanded-offline-renderer-tested-owner-listening-pending",
     "schema": "soundlab96.enc96.candidates.v1",
-    "candidateCount": 38,
+    "candidateCount": 48,
     "recipeAuditCount": 51,
     "ownerApproved": 0,
     "legacyFactoryUnchanged": true,
@@ -150,18 +150,18 @@
     "negotiatedCCs": [],
     "componentTest": "Tests/voice_extension.cpp",
     "limitations": [
-      "No full renderer build in this session",
-      "No new host parameters or claim of VST3 support",
-      "No audio-quality or alias certification"
+      "V2 increment validated in offline renderer; historical core-only metrics keep their original scope",
+      "No VST3/host validation or audio-quality approval",
+      "No full nonlinear/FX alias certification"
     ],
     "ownerApprovedCount": 0,
     "bandlimitedWavetable": true,
-    "fullRendererValidated": false,
+    "fullRendererValidated": true,
     "hostValidated": false,
     "validation": "Integration/enc96_validation.json",
-    "officialRecipeCandidateCount": 29,
+    "officialRecipeCandidateCount": 39,
     "extraCandidateCount": 3,
-    "remainingRecipeCount": 22,
+    "remainingRecipeCount": 12,
     "acidDetailsValidation": "Integration/acid_details_validation.json",
     "voiceCharacter": {
       "bankOption": "voicechar",
@@ -182,7 +182,7 @@
       "historicalPolicy": "legacy-v0.6",
       "legacyArchivedTonal": 62,
       "retainedLegacyReferences": 62,
-      "activeCandidateCount": 35,
+      "activeCandidateCount": 45,
       "explicitLegacyIdsPreserved": true,
       "exceptionPluckId": null,
       "archivedENC96": [
@@ -219,10 +219,29 @@
     "catalog": "Presets/ENC96/dark_percussion.json"
   },
   "catalogCounts": {
-    "stored": 210,
-    "active": 124,
+    "stored": 224,
+    "active": 138,
     "legacy": 124,
     "archived": 86,
-    "newPrivateCandidates": 30
+    "newPrivateCandidates": 30,
+    "newV2Increment": 14
+  },
+  "manualV2": {
+    "status": "increment-offline-tested",
+    "references": 138,
+    "drumReferences": 49,
+    "approximate": 113,
+    "requiresDSP": 12,
+    "requiresAsset": 8,
+    "proposed": 5,
+    "additionalV2NamespacePresets": 4,
+    "newENC96Presets": 10,
+    "kitProfiles": 9,
+    "kitProfilesWithUnfilledVoice": 4,
+    "drumCalibration": "drumcal opt-in; phase integrated, T60, independent auxiliary envelopes, choke; no host parameter promise",
+    "sampleTransform": "Scripts/sample_transform_v2.py",
+    "audit": "Integration/manual_v2_recipe_audit.json",
+    "validation": "Integration/manual_v2_validation.json",
+    "ownerApprovedNew": 0
   }
 }

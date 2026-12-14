@@ -71,3 +71,9 @@ add_executable(sl96-acid-details-test Tests/acid_details.cpp)
 target_link_libraries(sl96-acid-details-test PRIVATE soundlab)
 add_executable(sl96-acid-details-context Tests/acid_details_context.cpp)
 target_link_libraries(sl96-acid-details-context PRIVATE soundlab)
+
+# Optional V2 offline component probes; generate fixture TSVs with Tests/v2_make_banks.py.
+add_executable(sl96-v2-drum-test Tests/v2_calibrated_drum.cpp)
+target_link_libraries(sl96-v2-drum-test PRIVATE soundlab)
+add_executable(sl96-v2-phase-test Tests/v2_phase.cpp)
+target_link_libraries(sl96-v2-phase-test PRIVATE soundlab)
