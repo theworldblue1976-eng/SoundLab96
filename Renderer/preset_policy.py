@@ -6,12 +6,25 @@ REPLACEMENTS = {'chords':'ENC96-P02','lead':'ENC96-L06-R2','arpeggio':'ENC96-L03
 # Owner listening feedback, 2026-12-14. Explicit recall still supported.
 ARCHIVED_ENC96 = frozenset({'ENC96-X02','ENC96-L02','ENC96-L06'})
 
+def archived_drums(catalog):
+    return {p['replaces'] for p in catalog.values() if p.get('replaces') and p['id'].startswith('PERC96-')}
+
+def curated_drums(catalog,defaults,policy):
+    if policy==LEGACY:return dict(defaults)
+    mapping={p['replaces']:p['id'] for p in catalog.values() if p.get('replaces') and p['id'].startswith('PERC96-')}
+    return {note:mapping.get(ident,ident) for note,ident in defaults.items()}
+
 def active_catalog(catalog):
     out={}
+    archived=ARCHIVED_ENC96|archived_drums(catalog)
     for key,p in catalog.items():
-        if key in ARCHIVED_ENC96: continue
+        if key in archived: continue
+        if key.startswith("SAMP96-"):
+            out[key]={**p,"selection_status":"private-sample-required-listening-pending"};continue
+        if key.startswith("PERC96-"):
+            out[key]={**p,"selection_status":p["status"]};continue
         if key.startswith('ENC96-'):
-            out[key]={**p,'selection_status':'candidate-not-owner-approved'}
+            out[key]={**p,'selection_status':'owner-requested-private-sample-required' if p.get('requires_sample') else 'candidate-not-owner-approved'}
         elif p['type']=='drum' or p['role']=='bass':
             out[key]={**p,'selection_status':'retained-reference-not-blanket-approval'}
     return out

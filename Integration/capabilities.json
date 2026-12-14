@@ -141,7 +141,7 @@
   "enc96": {
     "status": "isolated-core-tested",
     "schema": "soundlab96.enc96.candidates.v1",
-    "candidateCount": 35,
+    "candidateCount": 38,
     "recipeAuditCount": 51,
     "ownerApproved": 0,
     "legacyFactoryUnchanged": true,
@@ -182,7 +182,7 @@
       "historicalPolicy": "legacy-v0.6",
       "legacyArchivedTonal": 62,
       "retainedLegacyReferences": 62,
-      "activeCandidateCount": 32,
+      "activeCandidateCount": 35,
       "explicitLegacyIdsPreserved": true,
       "exceptionPluckId": null,
       "archivedENC96": [
@@ -192,6 +192,37 @@
       ],
       "leadDefault": "ENC96-L06-R2"
     },
-    "ownerRevisionValidation": "Integration/owner_timbre_revision.json"
+    "ownerRevisionValidation": "Integration/owner_timbre_revision.json",
+    "privateDonkCandidates": 3
+  },
+  "privateSamples": {
+    "status": "offline-renderer-tested-owner-listening-pending",
+    "catalog": "Presets/ENC96/sample_drums.json",
+    "donkCatalog": "Presets/ENC96/donk_bass.json",
+    "drumCandidates": 27,
+    "donkCandidates": 3,
+    "uniqueRequiredAssets": 25,
+    "privateAssetDistributionOnly": true,
+    "activeCatalogRequiresAvailabilityCheck": true,
+    "autoDefault": false,
+    "missingAssetPolicy": "fail closed",
+    "validation": "Integration/private_sample_validation.json",
+    "fullOfflineRendererValidated": true,
+    "vstHostValidated": false
+  },
+  "darkPercussion": {
+    "candidateCount": 21,
+    "newSynthModels": 11,
+    "wideSoftReclassified": true,
+    "originalIdsPreserved": true,
+    "ownerApproved": false,
+    "catalog": "Presets/ENC96/dark_percussion.json"
+  },
+  "catalogCounts": {
+    "stored": 210,
+    "active": 124,
+    "legacy": 124,
+    "archived": 86,
+    "newPrivateCandidates": 30
   }
 }

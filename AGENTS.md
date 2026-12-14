@@ -23,3 +23,6 @@ Read the supervisor assignment and the authorized central recipe/production sour
 
 ## Owner curation and acid/detail policy (2026-12-14)
 Read [ACID_DETAILS.md](Docs/ACID_DETAILS.md). Use --list-active for new recommendations; never auto-select archived legacy non-bass tonal timbres. Preserve explicit saved IDs, protected bass/drum references and unresolved owner-favourite pluck; do not claim approved sounds without owner listening. Keep the 0.6 MIDI mapping intact, declare velocity/overlap articulation conventions and patch capabilities. Keep exact source/fixture hashes and measure new variants; full host and renderer verification is separate.
+
+## Private samples
+Read Docs/PRIVATE_SAMPLES.md. SAMP96-* and ENC96-DONK* require a matching locally available private sample bank. Do not publish sample audio or source tracks. Treat screening as candidate status, not proof of clean isolation or owner approval. Do not automatically recommend unavailable sample-backed patches; missing bindings fail closed. Keep Wide Soft as percussion and archived explicit IDs recallable.

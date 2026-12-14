@@ -4,7 +4,7 @@ No network, no dependencies. Sample candidates require explicit local approval.
 import argparse, hashlib, json, math, subprocess, tempfile
 from pathlib import Path
 from midi import parse
-from preset_policy import active_catalog, choose_default, CURATED, LEGACY
+from preset_policy import active_catalog, choose_default, curated_drums, CURATED, LEGACY
 
 ROOT=Path(__file__).resolve().parents[1]
 ROLES=("bass","chords","lead","arpeggio","pad","acid","details")
@@ -29,7 +29,7 @@ def catalog(include_enc96=False):
             out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate","clean":filename.startswith("clean_")}
     if len(out)!=124: raise ValueError("expected 124 presets")
     if include_enc96:
-        for name,schema in (("candidates.json","soundlab96.enc96.candidates.v1"),("acid_details.json","soundlab96.enc96.acid-details.v1")):
+        for name,schema in (("candidates.json","soundlab96.enc96.candidates.v1"),("acid_details.json","soundlab96.enc96.acid-details.v1"),("donk_bass.json","soundlab96.enc96.donk-bass.v1")):
             enc=json.loads((ROOT/"Presets"/"ENC96"/name).read_text())
             if enc.get("schema")!=schema:raise ValueError("unsupported ENC96 catalog")
             for p in enc["presets"]:
@@ -38,6 +38,22 @@ def catalog(include_enc96=False):
                 if name=="acid_details.json" and len(char)!=12:raise ValueError("invalid voice character")
                 if not all(type(v) in (int,float) and math.isfinite(v) for v in p["parameters"]+p["voice_extension"]+p["fx"]+char):raise ValueError("nonfinite ENC96 candidate")
                 out[p["id"]]=p
+        percussion=json.loads((ROOT/"Presets"/"ENC96"/"dark_percussion.json").read_text())
+        if percussion.get("schema")!="soundlab96.dark-percussion.v1":raise ValueError("unsupported percussion catalog")
+        for p in percussion["presets"]:
+            if p["id"] in out or p["type"]!="drum" or len(p["parameters"])!=14 or p["replaces"] not in out:raise ValueError("invalid percussion candidate")
+            if not all(type(v) in (int,float) and math.isfinite(v) for v in p["parameters"]):raise ValueError("nonfinite percussion candidate")
+            if "drum_character" in p and (type(p["drum_character"]) is not int or not 1<=p["drum_character"]<=11):raise ValueError("invalid percussion model")
+            if "profile_from" in p and p["profile_from"]!=p["replaces"]:raise ValueError("invalid percussion profile alias")
+            out[p["id"]]=p
+        sampledrums=json.loads((ROOT/"Presets"/"ENC96"/"sample_drums.json").read_text())
+        if sampledrums.get("schema")!="soundlab96.sample-drums.v1":raise ValueError("unsupported private drum catalog")
+        for p in sampledrums["presets"]:
+            binding=p.get("sample_profile",{})
+            if p["id"] in out or p["type"]!="drum" or len(p["parameters"])!=14 or not p.get("requires_sample"):raise ValueError("invalid private drum candidate")
+            if not all(type(v) in (int,float) and math.isfinite(v) for v in p["parameters"]):raise ValueError("invalid drum parameters")
+            if binding.get("preset")!=p["id"] or type(binding.get("sample_only")) is not bool or not isinstance(binding.get("sha256"),str) or len(binding["sha256"])!=64:raise ValueError("invalid private drum binding")
+            out[p["id"]]=p
     return out
 def gate_catalog():
     out=[]
@@ -57,7 +73,7 @@ def load_assets(manifest,approvals):
     for s in bank["samples"]:
         digest=s["sha256"]; a=approved.get(digest,{})
         if not isinstance(a,dict) or a.get("approved") is not True:continue
-        if s.get("source_id")==9 or s["role_candidate"] not in ("tonal_bass","tonal_mid","kick_body","hat_open","hat_closed","clap_snare"):continue
+        if s.get("source_id")==9 or s["role_candidate"] not in ("tonal_bass","tonal_mid","kick_body","hat_open","hat_closed","clap_snare","perc_mid"):continue
         p=(manifest.parent/s["file"]).resolve()
         if not p.is_relative_to(manifest.parent):raise ValueError("path escape")
         if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=digest:raise ValueError("missing/changed approved asset: "+str(p))
@@ -73,8 +89,14 @@ def make_bank(config,assets,profile=None):
     def chosen(spec,typ,role=None):
         ident=spec["preset"] if isinstance(spec,dict) else spec
         p=c[ident]
-        if isinstance(spec,str) and ident in profile: spec=profile[ident]
+        if isinstance(spec,str) and p.get("profile_from",ident) in profile: spec=profile[p.get("profile_from",ident)]
         if p["type"]!=typ or (role and p["role"]!=role):raise ValueError("wrong role: "+ident)
+        if p.get("requires_sample"):
+            binding=p["sample_profile"]
+            keys=("layers","synth_gain") if typ=="melodic" else ("sha256","sample_only")
+            if isinstance(spec,dict) and any(spec.get(k,binding[k])!=binding[k] for k in keys):
+                raise ValueError("fixed private sample binding: "+ident)
+            spec=binding
         return p, spec if isinstance(spec,dict) else {}
     def asset(digest,role):
         if digest not in assets or assets[digest]["role"]!=role:raise ValueError("sample not approved or role mismatch: "+str(digest))
@@ -141,7 +163,7 @@ def make_bank(config,assets,profile=None):
     lines.append(" ".join(map(str,[0,1,0,0,0,1000,0,1,.005,.1,0,.1,0,0,0,.5,0,.02])))
     fxs.append("0 0")
     opts+=["fx "+" ".join(fxs),"kit"]
-    for note,spec in {**DEFAULT_DRUMS,**{int(k):v for k,v in config.get("drums",{}).items()}}.items():
+    for note,spec in {**curated_drums(c,DEFAULT_DRUMS,policy),**{int(k):v for k,v in config.get("drums",{}).items()}}.items():
         p,spec=chosen(spec,"drum")
         kind,default_note,*params=p["parameters"];mode=0
         if "duration_seconds" in spec:
@@ -153,6 +175,7 @@ def make_bank(config,assets,profile=None):
             opts.append(f"drumsample {note} {json.dumps(str(a['path']),ensure_ascii=False)}")
             used.append(a["sha256"])
         opts.append(" ".join(map(str,["pad",note,kind,*params,mode])))
+        if p.get("drum_character"):opts.append(f"drumchar {note} {p['drum_character']}")
     return "\n".join(lines+opts)+"\n",used
 def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=None,channel_map=None,profile=None):
     if rate not in (44100,48000,96000):raise ValueError("tested rates only")
@@ -179,11 +202,12 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
             key=f"{ch+1}:{a}";unsupported[key]=unsupported.get(key,0)+1
     return {"render":r.stdout.strip(),"used_samples":used,"output":str(out),"automation_counts":counts,"unsupported_automation":unsupported}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-active",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
+    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-percussion",action="store_true");p.add_argument("--list-active",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
     a=p.parse_args()
     if a.list_gates:print(json.dumps(gate_catalog(),indent=2));return
     if a.list:print(json.dumps(list(catalog().values()),indent=2));return
     if a.list_enc96:print(json.dumps([p for p in catalog(True).values() if p["id"].startswith("ENC96-")],indent=2));return
+    if a.list_percussion:print(json.dumps([p for p in catalog(True).values() if p["id"].startswith("PERC96-")],indent=2));return
     if a.list_active:print(json.dumps(list(active_catalog(catalog(True)).values()),indent=2));return
     if not all((a.binary,a.midi,a.out)):p.error("--binary --midi --out required")
     if a.bundle:

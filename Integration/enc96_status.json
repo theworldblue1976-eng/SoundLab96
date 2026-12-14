@@ -2,7 +2,7 @@
   "schema": "soundlab96.enc96.audit.v1",
   "base_commit": "4d5e1c784ee93ca38b2e8d28ada66a8d9f84387e",
   "contract": "0.6.0 unchanged; extension not negotiated for hosts",
-  "candidate_count": 35,
+  "candidate_count": 38,
   "owner_approved_count": 0,
   "rows": [
     {
@@ -428,12 +428,18 @@
     "ENC96-X02",
     "ENC96-X03"
   ],
-  "active_candidate_count": 32,
+  "active_candidate_count": 35,
   "archived_enc96_count": 3,
   "owner_revision_map": {
     "ENC96-X02": "ENC96-X02-R2",
     "ENC96-L02": "ENC96-L02-R2",
     "ENC96-L06": "ENC96-L06-R2"
   },
-  "owner_revision_validation": "Integration/owner_timbre_revision.json"
+  "owner_revision_validation": "Integration/owner_timbre_revision.json",
+  "private_donk_candidates": [
+    "ENC96-DONK01",
+    "ENC96-DONK02",
+    "ENC96-DONK03"
+  ],
+  "private_sample_validation": "Integration/private_sample_validation.json"
 }
