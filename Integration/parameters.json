@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "offline tested; VST host pending",
   "scope": "Lab96 negotiated mapping; additions proposed, not universal GM semantics",
   "smoothing": {
@@ -316,5 +316,34 @@
     ],
     "scope": "static wet per role; not CC mapped"
   },
-  "hostMacroIds": "partN.macro.1 ... partN.macro.8 (N=1..8); normalized, source only, uncompiled"
+  "hostMacroIds": "partN.macro.1 ... partN.macro.8 (N=1..8); normalized, source only, uncompiled",
+  "tape": {
+    "configKey": "tape",
+    "scope": "per role insert before modulation/space; static config offline, host parameter source uncompiled; no new MIDI CC",
+    "driveDb": [
+      0,
+      18
+    ],
+    "tone": [
+      0,
+      1
+    ],
+    "mix": [
+      0,
+      1
+    ],
+    "outputDb": [
+      -12,
+      6
+    ],
+    "defaults": [
+      6,
+      0.35,
+      0,
+      0
+    ],
+    "latencySamples": 16,
+    "oversampling": 4,
+    "hostIds": "partN.tape.{driveDb,tone,mix,outputDb}"
+  }
 }

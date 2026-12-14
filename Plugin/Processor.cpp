@@ -8,6 +8,7 @@ class SoundLabProcessor final : public juce::AudioProcessor {
 public:
  SoundLabProcessor(): AudioProcessor(BusesProperties().withOutput("Stereo",juce::AudioChannelSet::stereo(),true)),state(*this,nullptr,"SoundLab96",layout()) {
   for(size_t i=0;i<ids.size();++i)values[i]=state.getRawParameterValue(ids[i]);
+  for(int ch=0;ch<8;++ch)for(int k=0;k<4;++k)tapeValues[ch][k]=state.getRawParameterValue(tapeId(ch,k));
   for(int ch=0;ch<8;++ch){for(int k=0;k<2;++k)eqRateValues[ch][k]=state.getRawParameterValue(eqRateId(ch,k));for(int m=0;m<8;++m)phraseValues[ch][m]=state.getRawParameterValue(phraseId(ch,m));for(int b=0;b<5;++b)for(int k=0;k<8;++k)eqValues[ch][b][k]=state.getRawParameterValue(eqId(ch,b,k));}
  }
  const juce::String getName()const override{return "Sound Lab 96";}
@@ -15,7 +16,7 @@ public:
  double getTailLengthSeconds()const override{return 12.0;}
  int getNumPrograms()override{return 1;} int getCurrentProgram()override{return 0;} void setCurrentProgram(int)override{} const juce::String getProgramName(int)override{return "Default";} void changeProgramName(int,const juce::String&)override{}
  bool isBusesLayoutSupported(const BusesLayout& l)const override{return l.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
- void prepareToPlay(double rate,int)override{engine=std::make_unique<sl96::Engine>(rate);fx.clear();for(int i=0;i<8;++i)fx.emplace_back(rate);for(size_t i=0;i<smooth.size();++i){smooth[i].reset(rate,.025);smooth[i].setCurrentAndTargetValue(values[i]->load());}for(auto& channel:lastPhrase)channel.fill(-1.f);for(auto& channel:lastEQ)for(auto& band:channel)band.fill(-999.f);activeMulti=false;}
+ void prepareToPlay(double rate,int)override{engine=std::make_unique<sl96::Engine>(rate);fx.clear();for(int i=0;i<8;++i){fx.emplace_back(rate);auto& t=fx.back().tape;t.set(tapeValues[i][0]->load(),tapeValues[i][1]->load(),tapeValues[i][2]->load(),tapeValues[i][3]->load(),true);}setLatencySamples(sl96::Tape::latency);for(size_t i=0;i<smooth.size();++i){smooth[i].reset(rate,.025);smooth[i].setCurrentAndTargetValue(values[i]->load());}for(auto& channel:lastPhrase)channel.fill(-1.f);for(auto& channel:lastEQ)for(auto& band:channel)band.fill(-999.f);activeMulti=false;}
  void releaseResources()override{engine.reset();fx.clear();}
  void processBlock(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi)override{
   juce::ScopedNoDenormals noDenormals;audio.clear();if(!engine||audio.getNumChannels()<2)return;
@@ -25,6 +26,7 @@ public:
   // Stable per-part host automation IDs. Update only on host value change;
   // incoming MIDI can otherwise control the same macro.
   for(int ch=0;ch<8;++ch)for(int m=0;m<8;++m){float x=phraseValues[ch][m]->load();if(x!=lastPhrase[ch][m]){engine->parts[ch].automation.setMacro(m,x);lastPhrase[ch][m]=x;}}
+  for(int ch=0;ch<8;++ch)fx[ch].tape.set(tapeValues[ch][0]->load(),tapeValues[ch][1]->load(),tapeValues[ch][2]->load(),tapeValues[ch][3]->load());
   for(int ch=0;ch<8;++ch){fx[ch].eq.rate=eqRateValues[ch][0]->load();fx[ch].eq.rateB=eqRateValues[ch][1]->load();}
   for(int ch=0;ch<8;++ch)for(int b=0;b<5;++b){auto& prev=lastEQ[ch][b];std::array<float,8> v{};for(int k=0;k<8;++k)v[k]=eqValues[ch][b][k]->load();if(v!=prev){sl96::EQBand q;q.kind=int(v[0]);q.hz=v[1];q.gain=v[2];q.q=v[3];q.lfoOct=v[4];q.lfoDb=v[5];q.stereoPhase=v[6];q.lfoSource=int(v[7]);if(fx[ch].eq.set(b,q))prev=v;}}
   auto it=midi.begin();auto end=midi.end();auto* l=audio.getWritePointer(0);auto* r=audio.getWritePointer(1);
@@ -40,6 +42,7 @@ public:
  void setStateInformation(const void* data,int size)override{if(auto xml=getXmlFromBinary(data,size))if(xml->hasTagName(state.state.getType()))state.replaceState(juce::ValueTree::fromXml(*xml));}
 private:
  static constexpr std::array<const char*,8> ids={"brightness","body","width","attack","hardness","duration","level","multi"};
+ static juce::String tapeId(int ch,int k){static const char* names[]={"driveDb","tone","mix","outputDb"};return "part"+juce::String(ch+1)+".tape."+names[k];}
  static juce::String phraseId(int ch,int m){return "part"+juce::String(ch+1)+".macro."+juce::String(m+1);}
  static juce::String eqRateId(int ch,int k){return "part"+juce::String(ch+1)+".eq.lfo"+juce::String(k+1)+".rate";}
  static juce::String eqId(int ch,int b,int k){static const char* n[]={"type","hz","gain","q","lfoOct","lfoDb","phase","lfoSource"};return "part"+juce::String(ch+1)+".eq."+juce::String(b+1)+"."+n[k];}
@@ -50,7 +53,9 @@ private:
   const char* en[]={"Type","Hz","Gain dB","Q","LFO oct","LFO dB","Stereo phase","LFO source"};
   const float lo[]={0,20,-18,.3f,-3,-12,0,0},hi[]={5,20000,18,12,3,12,180,1},df[]={0,1000,0,.7071068f,0,0,0,0};
   for(int ch=0;ch<8;++ch)for(int b=0;b<5;++b)for(int k=0;k<8;++k){auto label="Part "+juce::String(ch+1)+" EQ "+juce::String(b+1)+" "+en[k];juce::NormalisableRange<float> rg{lo[k],hi[k],(k==0||k==7)?1.f:0.f};if(k==1||k==3)rg.setSkewForCentre(k==1?1000.f:1.f);p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{eqId(ch,b,k),1},label,rg,df[k]));}
+  const char* tn[]={"Tape drive dB","Tape tone","Tape mix","Tape output dB"};const float tl[]={0,0,0,-12},th[]={18,1,1,6},td[]={6,.35f,0,0};
+  for(int ch=0;ch<8;++ch)for(int k=0;k<4;++k)p.add(std::make_unique<juce::AudioParameterFloat>(juce::ParameterID{tapeId(ch,k),1},"Part "+juce::String(ch+1)+" "+tn[k],juce::NormalisableRange<float>{tl[k],th[k]},td[k]));
   return p;}
- juce::AudioProcessorValueTreeState state;std::array<std::atomic<float>*,8> values{};std::array<juce::SmoothedValue<float>,7> smooth{};std::unique_ptr<sl96::Engine> engine;std::vector<sl96::Effects> fx;std::array<std::array<std::atomic<float>*,8>,8> phraseValues{};std::array<std::array<float,8>,8> lastPhrase{};std::array<std::array<std::atomic<float>*,2>,8> eqRateValues{};std::array<std::array<std::array<std::atomic<float>*,8>,5>,8> eqValues{};std::array<std::array<std::array<float,8>,5>,8> lastEQ{};bool activeMulti=false;
+ juce::AudioProcessorValueTreeState state;std::array<std::atomic<float>*,8> values{};std::array<juce::SmoothedValue<float>,7> smooth{};std::unique_ptr<sl96::Engine> engine;std::vector<sl96::Effects> fx;std::array<std::array<std::atomic<float>*,8>,8> phraseValues{};std::array<std::array<float,8>,8> lastPhrase{};std::array<std::array<std::atomic<float>*,2>,8> eqRateValues{};std::array<std::array<std::array<std::atomic<float>*,8>,5>,8> eqValues{};std::array<std::array<std::array<float,8>,5>,8> lastEQ{};std::array<std::array<std::atomic<float>*,4>,8> tapeValues{};bool activeMulti=false;
 };
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new SoundLabProcessor();}

@@ -4,11 +4,12 @@
 #include "CleanEQ.hpp"
 #include "PhraseModulation.hpp"
 #include "Flanger.hpp"
+#include "Tape.hpp"
 #include <vector>
 namespace sl96 {
 // Allocates in prepare/constructor only; sample() is allocation-free.
 struct Effects {
- double sr,phase=0,chorus=0,delay=0,delaySeconds=.3082,delayBeats=0,previousDelaySeconds=.3082,delayFade=1;size_t pos=0;std::vector<double> l,r;Space space,macroSpace;CleanEQ eq;PhrasePhaser phaser;Flanger flanger;double flange=0;std::vector<double> sendL,sendR;size_t sendPos=0;bool sendActive=false;Filter busL,busR,autoHpL,autoHpR;int chorusMode=0,hpf=0;double hpfL=0,hpfR=0,hpfPrevL=0,hpfPrevR=0;
+ double sr,phase=0,chorus=0,delay=0,delaySeconds=.3082,delayBeats=0,previousDelaySeconds=.3082,delayFade=1;size_t pos=0;std::vector<double> l,r;Space space,macroSpace;CleanEQ eq;Tape tape;PhrasePhaser phaser;Flanger flanger;double flange=0;std::vector<double> sendL,sendR;size_t sendPos=0;bool sendActive=false;Filter busL,busR,autoHpL,autoHpR;int chorusMode=0,hpf=0;double hpfL=0,hpfR=0,hpfPrevL=0,hpfPrevR=0;
  explicit Effects(double rate):sr(rate),l(size_t(rate)+2),r(l.size()),space(rate),macroSpace(rate),flanger(rate),sendL(l.size()),sendR(l.size()){}
  bool tempo(double bpm,bool immediate=false) noexcept{
   if(delayBeats==0)return true;
@@ -25,6 +26,7 @@ struct Effects {
   if(hpf){const double hz[]={0,55,120,240};double pole=std::exp(-2*pi*hz[std::clamp(hpf,0,3)]/sr);hpfL=a-hpfPrevL+pole*hpfL;hpfR=b-hpfPrevR+pole*hpfR;hpfPrevL=a;hpfPrevR=b;a=hpfL;b=hpfR;}
   if(cc.highpass.seen||cc.macro(4)>0){double x=std::clamp(cc.highpass.value+cc.macro(4),0.,1.),g=std::tan(pi*std::min(sr*.42,30.*std::pow(2000./30.,x))/sr),wet=std::min(1.,x*16);double l=autoHpL.run(a,g,1.414,2),r=autoHpR.run(b,g,1.414,2);a+=(l-a)*wet;b+=(r-b)*wet;}
   eq.sample(a,b,sr,cc.macro(3),cc.lfoRate.seen?std::exp(cc.lfoRate.value):eq.rate);
+  tape.sample(a,b,sr);
   double ph=std::clamp(cc.phaser.value+.55*cc.macro(7),0.,1.);
   if(cc.phaser.seen||cc.macros[7].seen)phaser.sample(a,b,sr,ph);
   if(flange>0)flanger.sample(a,b,flange);

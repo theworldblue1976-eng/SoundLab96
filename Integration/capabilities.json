@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.4.0",
+  "schemaVersion": "0.5.0",
   "module": "soundlab96",
   "status": "experimental",
   "controlProtocol": "not implemented",
@@ -113,7 +113,7 @@
     "no actual hardware emulation",
     "DAW tempo sync and host EQ/macro automation unvalidated",
     "no graphical EQ editor or custom macro panel yet",
-    "no tape model; existing CleanDrive only"
+    "tape-inspired insert, not calibrated hardware; 16 samples latency on all offline parts when enabled; VST PDC unverified"
   ],
   "factory": {
     "presets": 124,
@@ -128,6 +128,7 @@
     "phaser": true,
     "chorusBoost": true,
     "flangerStaticWet": true,
-    "delayTempoMapOffline": true
+    "delayTempoMapOffline": true,
+    "tapeInspired": true
   }
 }

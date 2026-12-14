@@ -44,3 +44,7 @@ add_test(NAME expression COMMAND sl96-expression-test)
 add_executable(sl96-eq-macros-test Tests/eq_macros.cpp)
 target_link_libraries(sl96-eq-macros-test PRIVATE soundlab)
 add_test(NAME eq_macros COMMAND sl96-eq-macros-test)
+
+add_executable(sl96-tape-test Tests/tape.cpp)
+target_link_libraries(sl96-tape-test PRIVATE soundlab)
+add_test(NAME tape COMMAND sl96-tape-test)

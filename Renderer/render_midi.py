@@ -65,6 +65,12 @@ def make_bank(config,assets,profile=None):
         for slot,b in enumerate(bands,1):
             kind={"off":0,"hp":1,"low_shelf":2,"bell":3,"high_shelf":4,"lp":5}[b["type"]]
             opts.append(" ".join(map(str,["eq",i,slot,kind,b.get("hz",1000),b.get("gain_db",0),b.get("q",.70710678118),b.get("lfo_octaves",0),b.get("lfo_db",0),b.get("stereo_phase_deg",0),{"A":0,"B":1}[b.get("lfo","A")]])))
+    for role,t in config.get("tape",{}).items():
+        i=(ROLES+("drums",)).index(role)+1
+        if not isinstance(t,dict) or set(t)-{"drive_db","tone","mix","output_db"}:raise ValueError("invalid tape config")
+        vals=[t.get("drive_db",6),t.get("tone",.35),t.get("mix",0),t.get("output_db",0)]
+        if any(type(x) not in (int,float) or not math.isfinite(x) or not lo<=x<=hi for x,(lo,hi) in zip(vals,[(0,18),(0,1),(0,1),(-12,6)])):raise ValueError("invalid tape range")
+        opts.append(" ".join(map(str,["tape",i,*vals])))
     for role,wet in config.get("flanger",{}).items():
         opts.append(f"flanger {(ROLES+('drums',)).index(role)+1} {wet}")
     for role,beats in config.get("delay_beats",{}).items():
