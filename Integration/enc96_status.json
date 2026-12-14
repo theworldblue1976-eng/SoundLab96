@@ -2,7 +2,7 @@
   "schema": "soundlab96.enc96.audit.v1",
   "base_commit": "4d5e1c784ee93ca38b2e8d28ada66a8d9f84387e",
   "contract": "0.6.0 unchanged; extension not negotiated for hosts",
-  "candidate_count": 20,
+  "candidate_count": 32,
   "owner_approved_count": 0,
   "rows": [
     {
@@ -117,27 +117,43 @@
     },
     {
       "id": "ENC96-A01",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Mono glide/resonance exist; true accent/slide semantics and acid filter pending"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "acid",
+      "limitations": [
+        "Mono glide/resonance exist; true accent/slide semantics and acid filter pending",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-A02",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Pulse and mono glide exist; dedicated accent and filtered delay return pending"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "acid",
+      "limitations": [
+        "Pulse and mono glide exist; dedicated accent and filtered delay return pending",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-A03",
-      "state": "requires-dsp",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Post-filter drive ordering and gain/alias validation pending"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "acid",
+      "limitations": [
+        "Post-filter drive ordering and gain/alias validation pending",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-A04",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Glide and LP/BP exist; filtered feedback and accent pending"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "acid",
+      "limitations": [
+        "Glide and LP/BP exist; filtered feedback and accent pending",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-L01",
@@ -205,21 +221,33 @@
     },
     {
       "id": "ENC96-L08",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Two-operator PM available in source; further operator/formant and tests pending"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "details",
+      "limitations": [
+        "Two-operator PM available in source; further operator/formant and tests pending",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-L09",
-      "state": "requires-dsp",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Parallel formant filtering absent"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "details",
+      "limitations": [
+        "Parallel formant filtering absent",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-L10",
-      "state": "requires-dsp",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Ring and additional inharmonic operator unavailable"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "details",
+      "limitations": [
+        "Ring and additional inharmonic operator unavailable",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-L11",
@@ -247,9 +275,13 @@
     },
     {
       "id": "ENC96-L14",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Pulse and second oscillator available; candidate not yet tuned"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "details",
+      "limitations": [
+        "Pulse and second oscillator available; candidate not yet tuned",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-P01",
@@ -349,9 +381,13 @@
     },
     {
       "id": "ENC96-F03",
-      "state": "approximate",
-      "coverage": "not implemented as ENC96 patch",
-      "reason": "Pitch envelope candidate path exists; trigger/range calibration pending"
+      "state": "candidate-core-tested",
+      "coverage": "isolated dry Core and OPEN/MOTION tested at 44.1/48/96 kHz; approximation where noted; full renderer/host and owner audition pending",
+      "role": "details",
+      "limitations": [
+        "Pitch envelope candidate path exists; trigger/range calibration pending",
+        "See Presets/ENC96/acid_details.json for exact recipe limitations"
+      ]
     },
     {
       "id": "ENC96-F04",
@@ -378,5 +414,14 @@
       "reason": "Independent multitap filtered returns absent"
     }
   ],
-  "validation": "Integration/enc96_validation.json"
+  "validation": "Integration/enc96_validation.json",
+  "official_recipe_candidate_count": 29,
+  "extra_candidate_count": 3,
+  "remaining_recipe_count": 22,
+  "acid_details_validation": "Integration/acid_details_validation.json",
+  "extra_ids": [
+    "ENC96-X01",
+    "ENC96-X02",
+    "ENC96-X03"
+  ]
 }

@@ -141,7 +141,7 @@
   "enc96": {
     "status": "isolated-core-tested",
     "schema": "soundlab96.enc96.candidates.v1",
-    "candidateCount": 20,
+    "candidateCount": 32,
     "recipeAuditCount": 51,
     "ownerApproved": 0,
     "legacyFactoryUnchanged": true,
@@ -158,6 +158,33 @@
     "bandlimitedWavetable": true,
     "fullRendererValidated": false,
     "hostValidated": false,
-    "validation": "Integration/enc96_validation.json"
+    "validation": "Integration/enc96_validation.json",
+    "officialRecipeCandidateCount": 29,
+    "extraCandidateCount": 3,
+    "remainingRecipeCount": 22,
+    "acidDetailsValidation": "Integration/acid_details_validation.json",
+    "voiceCharacter": {
+      "bankOption": "voicechar",
+      "version": 1,
+      "velocityAccent": true,
+      "overlapSlide": true,
+      "nominalAcidCascadeDbOct": 18,
+      "parallelFormants": 2,
+      "ring": true,
+      "postFilterCleanDrive4x": true,
+      "newCCs": [],
+      "hostValidated": false
+    },
+    "selection": {
+      "activeList": "--list-active",
+      "legacyList": "--list",
+      "defaultPolicy": "enc96-curated-v1",
+      "historicalPolicy": "legacy-v0.6",
+      "legacyArchivedTonal": 62,
+      "retainedLegacyReferences": 62,
+      "activeCandidateCount": 32,
+      "explicitLegacyIdsPreserved": true,
+      "exceptionPluckId": null
+    }
   }
 }

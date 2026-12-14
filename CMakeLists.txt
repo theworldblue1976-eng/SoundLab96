@@ -66,3 +66,8 @@ add_executable(sl96-enc96-context Tests/enc96_context.cpp)
 target_link_libraries(sl96-enc96-context PRIVATE soundlab)
 add_executable(sl96-enc96-phase Tests/enc96_phase.cpp)
 target_link_libraries(sl96-enc96-phase PRIVATE soundlab)
+
+add_executable(sl96-acid-details-test Tests/acid_details.cpp)
+target_link_libraries(sl96-acid-details-test PRIVATE soundlab)
+add_executable(sl96-acid-details-context Tests/acid_details_context.cpp)
+target_link_libraries(sl96-acid-details-context PRIVATE soundlab)

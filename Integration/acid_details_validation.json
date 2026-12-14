@@ -1,0 +1,130 @@
+{
+  "schema": "soundlab96.enc96.acid-details-validation.v1",
+  "base_commit": "00f71a689ee35fa7cc7a955d8b8b2a4d7b87a167",
+  "contract": "0.6.0; no CC reassignment or host certification",
+  "source_blobs": {
+    "DSP/Core.hpp": "b912f4f983b8712557744bfafd35dfdfc7d562b5",
+    "DSP/VoiceCharacter.hpp": "c75fa180d9ec9242cbd6860b99087cf7d7a401a7",
+    "Renderer/preset_policy.py": "0c8c48d0ca8979f12c94b37a2a003a83a7eaced3",
+    "Renderer/main.cpp": "a7e94533975e40f227096c01d70150d1724666ef",
+    "Renderer/render_midi.py": "64ef266e9bd56e8bf1414a72fea2ad6cdb4c19d4",
+    "Presets/ENC96/acid_details.json": "0b4b7b58035d47985ebc06c86c5012184036e17a",
+    "Tests/acid_details.cpp": "efe98641e0de6486b6f00db69a1e3bc52a2e178d",
+    "Tests/run_acid_details.py": "d882467f7aa41e06c3700e01c468d6879398fb42",
+    "Tests/preset_policy_test.py": "4e5e7761aeed5a970808d581d82765699b71f6da",
+    "Tests/acid_details_context.cpp": "f1daeb47cad49edb3f1c5a8bef51c72cb30270ff",
+    "Tests/acid_details_metrics.csv": "55a84b798036b628064b2b373fa6fdbb56d5e536",
+    "Tests/acid_details_context_metrics.csv": "aab3610f48d436b50145ab3a86f323c4f6e0d2d2",
+    "Tests/acid_details_events.csv": "aded5c3abc11d9610a361fab698a3ca6e4a7eb4a"
+  },
+  "new_candidates": 12,
+  "enc96_candidates_total": 32,
+  "official_recipe_ids_with_candidates": 29,
+  "extra_ids": 3,
+  "remaining_recipe_ids_without_candidate": 22,
+  "owner_approved": 0,
+  "environment": "Linux GCC C++17 -O3, hash-verified Core subset; full renderer and JUCE not compiled",
+  "isolated": {
+    "cases": 36,
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "patches": 12,
+    "repeat_deterministic": true,
+    "expressive_variants": 36,
+    "cc": [
+      20,
+      23
+    ],
+    "all_expression_differences_audible_numerically": true,
+    "peak_range": [
+      0.0225679,
+      0.105389
+    ],
+    "rms_range": [
+      0.00166529,
+      0.0263054
+    ],
+    "mono_rms_ratio": 1,
+    "absolute_dc_max": 5.05996e-18,
+    "max_tail_peak": 1.05458e-16,
+    "expressive_difference_rms_range": [
+      0.00042208,
+      0.00573461
+    ],
+    "expressive_peak_max": 0.116618,
+    "clipping": 0,
+    "normalization": false,
+    "metrics_sha256": "d5d64c569a9efa3772c80bd9e4ead52a203f7b154061abacc3d3f797e814897d",
+    "bank_sha256": "091eddcd504522905796c355c170f040239f6f45913bb37775ee3c0447274ec3"
+  },
+  "articulation": {
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "ordinary_note_accent_zero": true,
+    "legato_no_envelope_restart": true,
+    "glide_intermediate_frequency": true,
+    "accent_state_gt_point95_after_10ms": true,
+    "retrigger_after_release": true,
+    "invalid_drive_rejected": true,
+    "scope": "Velocity threshold convention; no dedicated accent event or exact hardware model."
+  },
+  "regression": {
+    "legacy_eight_part_bit_identical": true,
+    "legacy_raw_sha256": "9e414e6b10b882fdd2c00805f5f303dca11f64e025c9f623d124f4504b27ed4e",
+    "prior_enc96_cases": 60,
+    "prior_48khz_float_files_bit_identical": 20,
+    "scope": "Core only, not all 124 old patches or full effects renderer."
+  },
+  "policy": {
+    "unit_tests": 3,
+    "legacy_archive_count": 62,
+    "legacy_retained_reference_count": 62,
+    "active_candidate_count": 32,
+    "active_catalog_expected_count": 94,
+    "explicit_legacy_ids_resolvable": true,
+    "old_list_unchanged": true,
+    "full_renderer_integration_tested": false
+  },
+  "context": {
+    "rate": 48000,
+    "bpm": 146,
+    "bars": 8,
+    "frames": 775233,
+    "parts": [
+      "B04",
+      "P02",
+      "L06",
+      "L03",
+      "P01",
+      "A01",
+      "L09",
+      "existing synthetic DrumKit"
+    ],
+    "all_8_stems_nonzero": true,
+    "peak": 0.184821,
+    "rms": 0.0235381,
+    "tail_peak": 1.15586e-38,
+    "seconds": 1.59492,
+    "dropped": 0,
+    "missing": 0,
+    "stem_sum_float_error": 1.317890077623396e-8,
+    "metrics_sha256": "8036007619838b34301a6e7408c644699bf9ee8c112213d6d8951252d6d4b191",
+    "wav_sha256": "6722d9725803c15cd472e8785e15bbb488ef4084bf3377066200a76187e7b00f",
+    "midi_sha256": "9cd034c5603dee3e734441b84398a9fde469a1c9206396ecc552cee46fa14d46",
+    "archive_sha256": "ea8a10c87c34c81844a9244efe470ded2d05e6e4aa5d4600602ca7ff00e2829a"
+  },
+  "limitations": [
+    "No independent listening or owner approval",
+    "No nonlinear/modulated alias certification; A03 post-filter CleanDrive nominal four samples, no host PDC verification",
+    "No full SMF renderer build or VST3/host recall",
+    "No approved sample bank in context",
+    "Eclipse pluck exact ID not recovered",
+    "No full modulation matrix/granular/multitap implementation in this increment"
+  ]
+}

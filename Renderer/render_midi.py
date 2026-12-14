@@ -4,6 +4,7 @@ No network, no dependencies. Sample candidates require explicit local approval.
 import argparse, hashlib, json, math, subprocess, tempfile
 from pathlib import Path
 from midi import parse
+from preset_policy import active_catalog, choose_default, CURATED, LEGACY
 
 ROOT=Path(__file__).resolve().parents[1]
 ROLES=("bass","chords","lead","arpeggio","pad","acid","details")
@@ -28,12 +29,15 @@ def catalog(include_enc96=False):
             out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate","clean":filename.startswith("clean_")}
     if len(out)!=124: raise ValueError("expected 124 presets")
     if include_enc96:
-        enc=json.loads((ROOT/"Presets"/"ENC96"/"candidates.json").read_text())
-        if enc.get("schema")!="soundlab96.enc96.candidates.v1":raise ValueError("unsupported ENC96 catalog")
-        for p in enc["presets"]:
-            if p["id"] in out or p["type"]!="melodic" or len(p["parameters"])!=18 or len(p["voice_extension"])!=22:raise ValueError("invalid ENC96 candidate")
-            if not all(type(v) in (int,float) and math.isfinite(v) for v in p["parameters"]+p["voice_extension"]+p["fx"]):raise ValueError("nonfinite ENC96 candidate")
-            out[p["id"]]=p
+        for name,schema in (("candidates.json","soundlab96.enc96.candidates.v1"),("acid_details.json","soundlab96.enc96.acid-details.v1")):
+            enc=json.loads((ROOT/"Presets"/"ENC96"/name).read_text())
+            if enc.get("schema")!=schema:raise ValueError("unsupported ENC96 catalog")
+            for p in enc["presets"]:
+                if p["id"] in out or p["type"]!="melodic" or len(p["parameters"])!=18 or len(p["voice_extension"])!=22 or len(p["fx"])!=2:raise ValueError("invalid ENC96 candidate")
+                char=p.get("voice_character",[])
+                if name=="acid_details.json" and len(char)!=12:raise ValueError("invalid voice character")
+                if not all(type(v) in (int,float) and math.isfinite(v) for v in p["parameters"]+p["voice_extension"]+p["fx"]+char):raise ValueError("nonfinite ENC96 candidate")
+                out[p["id"]]=p
     return out
 def gate_catalog():
     out=[]
@@ -64,6 +68,8 @@ def load_assets(manifest,approvals):
 def make_bank(config,assets,profile=None):
     profile=profile or {}
     c=catalog(True); lines=[]; opts=[]; fxs=[]; used=[]
+    policy=config.get("preset_policy",CURATED)
+    if policy not in (CURATED,LEGACY):raise ValueError("unknown preset_policy")
     def chosen(spec,typ,role=None):
         ident=spec["preset"] if isinstance(spec,dict) else spec
         p=c[ident]
@@ -104,10 +110,11 @@ def make_bank(config,assets,profile=None):
         opts.append(f"delaybeats {(ROLES+('drums',)).index(role)+1} {beats}")
     parts=config.get("parts",{})
     for i,role in enumerate(ROLES,1):
-        p,spec=chosen(parts.get(role,next(k for k,v in c.items() if v["role"]==role)),"melodic",role)
+        p,spec=chosen(parts.get(role,choose_default(c,role,policy)),"melodic",role)
         lines.append(" ".join(map(str,p["parameters"])))
         fxs.append(" ".join(map(str,p["fx"])))
         if p.get("voice_extension") is not None:opts.append(" ".join(map(str,["voiceext",i,*p["voice_extension"]])))
+        if p.get("voice_character") is not None:opts.append(" ".join(map(str,["voicechar",i,*p["voice_character"]])))
         if p["clean"]:opts.append(f"quality {i} 1")
         vintage=config.get("vintage",{}).get(role,{})
         if vintage:
@@ -172,11 +179,12 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
             key=f"{ch+1}:{a}";unsupported[key]=unsupported.get(key,0)+1
     return {"render":r.stdout.strip(),"used_samples":used,"output":str(out),"automation_counts":counts,"unsupported_automation":unsupported}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
+    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-active",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
     a=p.parse_args()
     if a.list_gates:print(json.dumps(gate_catalog(),indent=2));return
     if a.list:print(json.dumps(list(catalog().values()),indent=2));return
     if a.list_enc96:print(json.dumps([p for p in catalog(True).values() if p["id"].startswith("ENC96-")],indent=2));return
+    if a.list_active:print(json.dumps(list(active_catalog(catalog(True)).values()),indent=2));return
     if not all((a.binary,a.midi,a.out)):p.error("--binary --midi --out required")
     if a.bundle:
         if a.manifest or a.approvals or a.profile:p.error("--bundle cannot be combined with --manifest, --approvals or --profile")

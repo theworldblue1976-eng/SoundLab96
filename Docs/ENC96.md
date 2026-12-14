@@ -18,3 +18,6 @@ Before promoting any patch: render isolated and in context at 44.1/48/96 kHz, me
 - 45 stationary coherent spectral probes at 65536 frames: worst off-harmonic energy saw -146.709 dB, pulse -147.291 dB, sine -151.076 dB. This does not certify modulated, moving PWM, PM or nonlinear/FX aliasing.
 - Reproduce with `cmake --build build --target sl96-enc96-core-test` then `python Tests/run_enc96_core.py build/sl96-enc96-core-test output` and `python Tests/enc96_spectral.py output`. The harness overrides note spacing/gates for rolling bass and long leads (see source); these are test fixtures, not changes to compositional policy. Test executable is a Core harness, not the SMF renderer. NumPy is needed for spectral analysis only.
 - Evidence: Integration/enc96_validation.json and Tests/enc96_metrics.csv / Tests/enc96_alias_metrics.csv. No owner approval. Do not promote the Sound pin yet.
+
+## Acid/details extension and curation
+See [ACID_DETAILS.md](ACID_DETAILS.md) for voicechar, 12 original candidates and active-vs-legacy catalog semantics. New recommendation code must use --list-active; explicit old IDs remain available. 32 total ENC96 candidates, 29 official IDs represented, zero approvals. Validation: Integration/acid_details_validation.json.
