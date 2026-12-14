@@ -28,6 +28,15 @@ def catalog():
             out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate","clean":filename.startswith("clean_")}
     if len(out)!=124: raise ValueError("expected 124 presets")
     return out
+def gate_catalog():
+    out=[]
+    for line in (ROOT/"DSP/GatePatterns.inc").read_text().splitlines():
+        if not line.startswith("GATE("):continue
+        ident,steps,beats,hold,swing,offset=json.loads("["+line[5:-1]+"]")
+        out.append(dict(id=ident,index=len(out),steps=steps,step_beats=beats,hold=hold,swing=swing,stereo_steps=offset))
+    if len(out)!=48 or len({p["id"] for p in out})!=48:raise ValueError("invalid gate catalog")
+    return out
+
 def load_assets(manifest,approvals):
     if not manifest or not approvals: return {}
     manifest=Path(manifest).resolve(); bank=json.loads(manifest.read_text())
@@ -65,6 +74,16 @@ def make_bank(config,assets,profile=None):
         for slot,b in enumerate(bands,1):
             kind={"off":0,"hp":1,"low_shelf":2,"bell":3,"high_shelf":4,"lp":5}[b["type"]]
             opts.append(" ".join(map(str,["eq",i,slot,kind,b.get("hz",1000),b.get("gain_db",0),b.get("q",.70710678118),b.get("lfo_octaves",0),b.get("lfo_db",0),b.get("stereo_phase_deg",0),{"A":0,"B":1}[b.get("lfo","A")]])))
+    for role,g in config.get("gate",{}).items():
+        i=(ROLES+("drums",)).index(role)+1
+        if not isinstance(g,dict) or set(g)-{"pattern","depth","step_beats","hold","swing","attack_ms","release_ms","stereo_steps","post_fx"}:raise ValueError("invalid gate config")
+        pat=next((x for x in gate_catalog() if x["id"]==g.get("pattern","classic-offbeat")),None)
+        if pat is None:raise ValueError("unknown gate pattern")
+        vals=[g.get(k,pat.get(k,v)) for k,v in (("depth",0),("step_beats",.25),("hold",.82),("swing",0),("attack_ms",3),("release_ms",8),("stereo_steps",0),("post_fx",False))]
+        if any(type(x) not in (int,float) or not math.isfinite(x) or not lo<=x<=hi for x,(lo,hi) in zip(vals[:6],[(0,1),(.0625,4),(.05,1),(0,.45),(.5,200),(.5,500)])):raise ValueError("invalid gate range")
+        if type(vals[6])!=int or not 0<=vals[6]<len(pat["steps"]) or type(vals[7])!=bool:raise ValueError("invalid stereo or routing")
+        vals[7]=int(vals[7])
+        opts.append(" ".join(map(str,["gate",i,pat["index"],*vals])))
     for role,t in config.get("tape",{}).items():
         i=(ROLES+("drums",)).index(role)+1
         if not isinstance(t,dict) or set(t)-{"drive_db","tone","mix","output_db"}:raise ValueError("invalid tape config")
@@ -124,7 +143,8 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
     if rate not in (44100,48000,96000):raise ValueError("tested rates only")
     if bool(manifest)!=bool(approvals):raise ValueError("manifest and approvals required together")
     bank,used=make_bank(config,load_assets(manifest,approvals),profile)
-    events=parse(midi,rate,include_tempo=bool(config.get("delay_beats")))
+    events=parse(midi,rate,include_tempo=bool(config.get("delay_beats") or config.get("gate")))
+    if not config.get("delay_beats") and not config.get("gate") and any(t==11 and a in (28,29) for _,_,t,a,_ in events):events=parse(midi,rate,include_tempo=True)
     mapping={i:i for i in range(8)};mapping[9]=7
     if channel_map:mapping.update({int(k):int(v) for k,v in channel_map.items()})
     events=[(t,0 if typ==15 else mapping[ch],typ,a,b) for t,ch,typ,a,b in events if typ==15 or ch in mapping]
@@ -134,18 +154,19 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
         cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt"),str(Path(out).resolve())]
         if stems:cmd.append(str(Path(stems).resolve()))
         r=subprocess.run(cmd,capture_output=True,text=True,check=True)
-    melodic_cc={1,7,10,12,13,*range(20,28),70,71,72,73,74,75,76,77,80,91,93,94,123}
-    drum_cc={12,13,20,21,23,24,25,27,71,74,80,91,93,94}
+    melodic_cc={1,7,10,12,13,*range(20,30),70,71,72,73,74,75,76,77,80,91,93,94,123}
+    drum_cc={12,13,20,21,23,24,25,27,28,29,71,74,80,91,93,94}
     supported=lambda ch,a: a in (drum_cc if ch==7 else melodic_cc)
-    counts={str(cc):sum(1 for _,ch,typ,a,_ in events if typ==11 and a==cc and supported(ch,a)) for cc in (12,13,*range(20,28),70,71,72,73,74,75,76,77,80,91,93,94)}
+    counts={str(cc):sum(1 for _,ch,typ,a,_ in events if typ==11 and a==cc and supported(ch,a)) for cc in (12,13,*range(20,30),70,71,72,73,74,75,76,77,80,91,93,94)}
     unsupported={}
     for _,ch,typ,a,_ in events:
         if typ==11 and not supported(ch,a):
             key=f"{ch+1}:{a}";unsupported[key]=unsupported.get(key,0)+1
     return {"render":r.stdout.strip(),"used_samples":used,"output":str(out),"automation_counts":counts,"unsupported_automation":unsupported}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
+    p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
     a=p.parse_args()
+    if a.list_gates:print(json.dumps(gate_catalog(),indent=2));return
     if a.list:print(json.dumps(list(catalog().values()),indent=2));return
     if not all((a.binary,a.midi,a.out)):p.error("--binary --midi --out required")
     if a.bundle:
