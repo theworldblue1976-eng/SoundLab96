@@ -10,7 +10,7 @@ ROLES=("bass","chords","lead","arpeggio","pad","acid","details")
 DEFAULT_DRUMS={36:"kick-club-96",38:"snare-dry-96",39:"clap-classic-club",42:"hat_closed-tight-metal",46:"hat_open-offbeat-silver",49:"crash-classic-96",57:"crash-bright-club",55:"reverse_crash-one-bar",52:"crash-dark-long",54:"crash-short-splash",80:"reverse_crash-one-beat",81:"reverse_crash-one-bar",82:"reverse_crash-two-bars",83:"reverse_crash-four-bars",84:"reverse_noise-silver-sweep",85:"reverse_noise-dark-vacuum",86:"reverse_snare-short-suck",87:"reverse_snare-long-suck",45:"tom-low-rave-tom",64:"conga-low-tribal",37:"rim-dry-rim",70:"shaker-soft-sand",56:"cowbell-analog-bell",75:"perc-laser-tom",51:"cymbal-short-ride-sketch",50:"tom-high-fill-tom",63:"conga-high-tribal",69:"shaker-tight-sand",76:"perc-metal-knock"}
 def catalog():
     out={}
-    for filename,typ in (("trance100_melodic.tsv","melodic"),("trance100_drums.tsv","drum"),("trance_transitions.tsv","drum")):
+    for filename,typ in (("trance100_melodic.tsv","melodic"),("trance100_drums.tsv","drum"),("trance_transitions.tsv","drum"),("clean_melodic.tsv","melodic"),("clean_drums.tsv","drum")):
         for line in (ROOT/"Presets"/filename).read_text().splitlines():
             role,name,params,extra=line.split("|")
             ident=role+"-"+name.lower().replace(" ","-")
@@ -25,8 +25,8 @@ def catalog():
                 for i in (0,1,13): nums[i]=int(nums[i])
                 candidate=extra if extra!="-" else None
             if ident in out: raise ValueError("duplicate "+ident)
-            out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate"}
-    if len(out)!=112: raise ValueError("expected 112 presets")
+            out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate","clean":filename.startswith("clean_")}
+    if len(out)!=124: raise ValueError("expected 124 presets")
     return out
 def load_assets(manifest,approvals):
     if not manifest or not approvals: return {}
@@ -62,11 +62,16 @@ def make_bank(config,assets,profile=None):
         p,spec=chosen(parts.get(role,next(k for k,v in c.items() if v["role"]==role)),"melodic",role)
         lines.append(" ".join(map(str,p["parameters"])))
         fxs.append(" ".join(map(str,p["fx"])))
+        if p["clean"]:opts.append(f"quality {i} 1")
         vintage=config.get("vintage",{}).get(role,{})
         if vintage:
             hpf,chorus=vintage.get("hpf",0),vintage.get("chorus_mode",0)
             if type(hpf)!=int or not 0<=hpf<=3 or type(chorus)!=int or not 0<=chorus<=2:raise ValueError("invalid vintage settings")
             opts.append(f"vintage {i} {hpf} {chorus}")
+        delay_time=config.get("delay_seconds",{}).get(role)
+        if delay_time is not None:
+            if not isinstance(delay_time,(int,float)) or not math.isfinite(delay_time) or not .01<=delay_time<=.99:raise ValueError("invalid delay seconds")
+            opts.append(f"delaytime {i} {delay_time}")
         gain=spec.get("synth_gain",.7 if spec.get("layers") else 1)
         if not isinstance(gain,(int,float)) or not 0<=gain<=1:raise ValueError("invalid synth_gain")
         if gain!=1:opts.append(f"synthgain {i} {gain}")
@@ -110,7 +115,15 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
         cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt"),str(Path(out).resolve())]
         if stems:cmd.append(str(Path(stems).resolve()))
         r=subprocess.run(cmd,capture_output=True,text=True,check=True)
-    return {"render":r.stdout.strip(),"used_samples":used,"output":str(out),"automation_counts":{str(cc):sum(1 for _,_,typ,a,_ in events if typ==11 and a==cc) for cc in (71,74,91,93)}}
+    melodic_cc={1,7,10,70,71,72,73,74,75,76,77,80,91,93,94,123}
+    drum_cc={71,74,80,91,93,94}
+    supported=lambda ch,a: a in (drum_cc if ch==7 else melodic_cc)
+    counts={str(cc):sum(1 for _,ch,typ,a,_ in events if typ==11 and a==cc and supported(ch,a)) for cc in (70,71,72,73,74,75,76,77,80,91,93,94)}
+    unsupported={}
+    for _,ch,typ,a,_ in events:
+        if typ==11 and not supported(ch,a):
+            key=f"{ch+1}:{a}";unsupported[key]=unsupported.get(key,0)+1
+    return {"render":r.stdout.strip(),"used_samples":used,"output":str(out),"automation_counts":counts,"unsupported_automation":unsupported}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
     a=p.parse_args()

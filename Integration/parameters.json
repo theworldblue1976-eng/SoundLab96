@@ -1,0 +1,135 @@
+{
+  "version": "0.3.0",
+  "status": "offline tested; VST host pending",
+  "scope": "Lab96 negotiated mapping; additions proposed, not universal GM semantics",
+  "smoothing": {
+    "type": "one-pole",
+    "timeConstantMs": 15
+  },
+  "drumBusSupported": [
+    71,
+    74,
+    80,
+    91,
+    93,
+    94
+  ],
+  "parameters": [
+    {
+      "parameterId": "waveform",
+      "cc": 70,
+      "unit": "index",
+      "min": 0,
+      "max": 3,
+      "curve": "linear morph saw/pulse/sine/triangle",
+      "default": "patch"
+    },
+    {
+      "parameterId": "resonance",
+      "cc": 71,
+      "unit": "normalized",
+      "min": 0,
+      "max": 0.92,
+      "curve": "linear",
+      "default": "patch"
+    },
+    {
+      "parameterId": "release",
+      "cc": 72,
+      "unit": "s",
+      "min": 0.005,
+      "max": 3,
+      "curve": "log",
+      "default": "patch"
+    },
+    {
+      "parameterId": "attack",
+      "cc": 73,
+      "unit": "s",
+      "min": 0.001,
+      "max": 2,
+      "curve": "log",
+      "default": "patch"
+    },
+    {
+      "parameterId": "cutoff",
+      "cc": 74,
+      "unit": "Hz",
+      "min": 40,
+      "max": 18000,
+      "curve": "log; envelope and modulation after mapping",
+      "default": "patch"
+    },
+    {
+      "parameterId": "decay",
+      "cc": 75,
+      "unit": "s",
+      "min": 0.005,
+      "max": 3,
+      "curve": "log",
+      "default": "patch"
+    },
+    {
+      "parameterId": "lfo.rate",
+      "cc": 76,
+      "unit": "Hz",
+      "min": 0.05,
+      "max": 12,
+      "curve": "log",
+      "default": 1
+    },
+    {
+      "parameterId": "lfo.depth",
+      "cc": 77,
+      "unit": "octaves",
+      "min": 0,
+      "max": 2,
+      "curve": "linear",
+      "default": 0
+    },
+    {
+      "parameterId": "highpass",
+      "cc": 80,
+      "unit": "normalized",
+      "min": 0,
+      "max": 1,
+      "curve": "0 bypass; positive cutoff 30*exp(log(2000/30)*x), short wet ramp",
+      "default": 0
+    },
+    {
+      "parameterId": "reverb",
+      "cc": 91,
+      "unit": "wet gain",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "default": 0
+    },
+    {
+      "parameterId": "width",
+      "cc": 93,
+      "unit": "side gain",
+      "min": 0,
+      "max": 1.5,
+      "curve": "0=0,64=1,127=1.5",
+      "default": 1
+    },
+    {
+      "parameterId": "delay",
+      "cc": 94,
+      "unit": "wet amount",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "default": "patch"
+    }
+  ],
+  "delaySeconds": {
+    "range": [
+      0.01,
+      0.99
+    ],
+    "default": 0.3082,
+    "scope": "static config per melodic role; no tempo-map tracking"
+  }
+}

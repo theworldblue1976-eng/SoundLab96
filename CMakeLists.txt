@@ -36,3 +36,7 @@ add_test(NAME transitions COMMAND sl96-transitions-test)
 add_executable(sl96-automation-test Tests/automation.cpp)
 target_link_libraries(sl96-automation-test PRIVATE soundlab)
 add_test(NAME automation COMMAND sl96-automation-test)
+
+add_executable(sl96-expression-test Tests/expression.cpp)
+target_link_libraries(sl96-expression-test PRIVATE soundlab)
+add_test(NAME expression COMMAND sl96-expression-test)

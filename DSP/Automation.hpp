@@ -9,18 +9,32 @@ struct SmoothedCC {
  void tick(double alpha) noexcept {if(seen){value+=(target-value)*alpha;if(std::abs(target-value)<1e-8)value=target;}}
 };
 struct Automation {
- SmoothedCC cutoff,resonance,reverb,width;
+ SmoothedCC cutoff,resonance,reverb,width,release,decay,attack,delay,lfoRate,lfoDepth,waveform,highpass;
+ double lfoPhase=0;
+ static double expRange(int v,double lo,double hi) noexcept{return lo*std::pow(hi/lo,std::clamp(v,0,127)/127.);}
  static double cutoffHz(int v) noexcept{return 40.*std::pow(450.,std::clamp(v,0,127)/127.);}
  static double widthGain(int v) noexcept{return v<=64?std::clamp(v,0,64)/64.:1.+.5*(std::clamp(v,64,127)-64)/63.;}
- void cc(int n,int v,double baseCut,double baseRes) noexcept {
+ void cc(int n,int v,double baseCut,double baseRes,double baseRelease=.15,double baseDecay=.18,double baseAttack=.012,int baseWave=0,double baseDelay=0) noexcept {
   v=std::clamp(v,0,127);
   if(n==74)cutoff.set(std::log(cutoffHz(v)),std::log(std::max(25.,baseCut)));
   else if(n==71)resonance.set(.92*v/127.,std::clamp(baseRes,0.,1.));
   else if(n==91)reverb.set(v/127.,0.);
   else if(n==93)width.set(widthGain(v),1.);
+  else if(n==72)release.set(std::log(expRange(v,.005,3.)),std::log(std::max(.005,baseRelease)));
+  else if(n==75)decay.set(std::log(expRange(v,.005,3.)),std::log(std::max(.005,baseDecay)));
+  else if(n==73)attack.set(std::log(expRange(v,.001,2.)),std::log(std::max(.001,baseAttack)));
+  else if(n==94)delay.set(v/127.,baseDelay);
+  else if(n==76)lfoRate.set(std::log(expRange(v,.05,12.)),std::log(1.));
+  else if(n==77)lfoDepth.set(2.*v/127.,0.);
+  else if(n==70)waveform.set(3.*v/127.,baseWave);
+  else if(n==80)highpass.set(v/127.,0.);
  }
- void tick(double sr) noexcept {if(!cutoff.seen&&!resonance.seen&&!reverb.seen&&!width.seen)return;double alpha=1-std::exp(-1/(.015*sr));cutoff.tick(alpha);resonance.tick(alpha);reverb.tick(alpha);width.tick(alpha);}
+ void tick(double sr) noexcept {if(!cutoff.seen&&!resonance.seen&&!reverb.seen&&!width.seen&&!release.seen&&!decay.seen&&!attack.seen&&!delay.seen&&!lfoRate.seen&&!lfoDepth.seen&&!waveform.seen&&!highpass.seen)return;double alpha=1-std::exp(-1/(.015*sr));cutoff.tick(alpha);resonance.tick(alpha);reverb.tick(alpha);width.tick(alpha);release.tick(alpha);decay.tick(alpha);attack.tick(alpha);delay.tick(alpha);lfoRate.tick(alpha);lfoDepth.tick(alpha);waveform.tick(alpha);highpass.tick(alpha);if(lfoDepth.seen){lfoPhase+=std::exp(lfoRate.seen?lfoRate.value:0.)/sr;lfoPhase-=std::floor(lfoPhase);}}
  double cut(double base)const noexcept{return cutoff.seen?std::exp(cutoff.value):base;}
  double res(double base)const noexcept{return resonance.seen?resonance.value:base;}
+ double rel(double base)const noexcept{return release.seen?std::exp(release.value):base;}
+ double dec(double base)const noexcept{return decay.seen?std::exp(decay.value):base;}
+ double atk(double base)const noexcept{return attack.seen?std::exp(attack.value):base;}
+ double lfo()const noexcept{return lfoDepth.seen?lfoDepth.value*std::sin(6.283185307179586*lfoPhase):0.;}
 };
 }

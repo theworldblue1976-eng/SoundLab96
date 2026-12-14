@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.2.0",
+  "schemaVersion": "0.3.0",
   "module": "soundlab96",
   "status": "experimental",
   "controlProtocol": "not implemented",
@@ -31,7 +31,15 @@
       "CC71 resonance",
       "CC74 cutoff",
       "CC91 reverb",
-      "CC93 Lab96 width"
+      "CC93 Lab96 width",
+      "CC70 waveform morph",
+      "CC72 release",
+      "CC73 attack",
+      "CC75 decay",
+      "CC76 LFO rate",
+      "CC77 LFO depth",
+      "CC80 highpass",
+      "CC94 delay"
     ],
     "drumNotes": {
       "kick": 36,
@@ -64,7 +72,8 @@
     ],
     "stems": 8,
     "format": "PCM16 stereo WAV",
-    "automationCounts": true
+    "automationCounts": true,
+    "unsupportedAutomationByChannel": true
   },
   "limitations": [
     "no IPC or host integration",
@@ -72,11 +81,16 @@
     "no persistent session UUIDs or revision handling",
     "no separate acid CC articulation",
     "no MIDI modification by Sound Match",
-    "no DAW automation yet"
+    "native DAW automation not validated",
+    "static delay time only",
+    "optional clean drive stage only; four sample nominal delay, no compensation",
+    "no automatic preset lock enforcement",
+    "no actual hardware emulation"
   ],
   "factory": {
-    "presets": 112,
+    "presets": 124,
     "hybrid": 88,
-    "legacyProfileEntries": 100
+    "legacyProfileEntries": 100,
+    "cleanCandidates": 12
   }
 }
