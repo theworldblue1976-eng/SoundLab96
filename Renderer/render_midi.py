@@ -235,7 +235,7 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
     events=[(t,0 if typ==15 else mapping[ch],typ,a,b) for t,ch,typ,a,b in events if typ==15 or ch in mapping]
     if not events:raise ValueError("no mapped events")
     with tempfile.TemporaryDirectory() as td:
-        p=Path(td);(p/"bank.txt").write_text(bank,encoding="utf-8");(p/"events.txt").write_text("\n".join(" ".join(map(str,e)) for e in events)+"\n")
+        p=Path(td);(p/"bank.txt").write_bytes(bank.encode("utf-8"));(p/"events.txt").write_bytes(("\n".join(" ".join(map(str,e)) for e in events)+"\n").encode("utf-8"))
         cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt")]
         r=render_and_publish(cmd,out,stems)
     if audit is not None:finish_trace(trace,trace_out,out,stems,r.stdout)
