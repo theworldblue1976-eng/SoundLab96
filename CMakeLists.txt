@@ -61,3 +61,8 @@ add_executable(sl96-enc96-core-test Tests/enc96_core.cpp)
 target_link_libraries(sl96-enc96-core-test PRIVATE soundlab)
 add_executable(sl96-enc96-legacy-probe Tests/enc96_legacy.cpp)
 target_link_libraries(sl96-enc96-legacy-probe PRIVATE soundlab)
+
+add_executable(sl96-enc96-context Tests/enc96_context.cpp)
+target_link_libraries(sl96-enc96-context PRIVATE soundlab)
+add_executable(sl96-enc96-phase Tests/enc96_phase.cpp)
+target_link_libraries(sl96-enc96-phase PRIVATE soundlab)

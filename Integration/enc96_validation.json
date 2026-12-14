@@ -83,8 +83,80 @@
     "VST3 and host recall",
     "31 recipe implementations",
     "Musical context and 8 stems via full renderer",
-    "Kick/bass phase sweep",
+    "Kick/bass validation across recipes and approved samples",
     "Level calibration and listening",
     "Modulated alias, nonlinearity and full macro/FX validation"
-  ]
+  ],
+  "additional_source_blobs": {
+    "Tests/enc96_context.cpp": "3826444817fd3c887326fd4a11091c15a8cb9b94",
+    "Tests/enc96_phase.cpp": "d1c545bb32ce32df95178459d102fcf07ab19491",
+    "Tests/enc96_context_metrics.csv": "78f7be184fd08429206d2da3543261c8a45d5751",
+    "Tests/enc96_phase_metrics.csv": "e3e594c44a8fc93d7b161140624cbae87150d2b1",
+    "Tests/enc96_context_events.csv": "59fd6b833a50c1eef270edb095baca028c1d4b7c",
+    "DSP/DrumKit.hpp": "aa9412ed54ecc6a4894016ce14255c6d6026e470",
+    "DSP/Transitions.hpp": "ea72735989a8cc3b471bfc224ffa9a1ef94ddef6"
+  },
+  "context": {
+    "sample_rate": 48000,
+    "bpm": 146,
+    "bars": 8,
+    "frames": 775233,
+    "parts": [
+      "B04",
+      "P02",
+      "L06",
+      "L03",
+      "P01",
+      null,
+      null,
+      "existing synthetic DrumKit"
+    ],
+    "peak": 0.164169,
+    "rms": 0.0215987,
+    "tail_peak": 1.19557e-38,
+    "dropped": 0,
+    "missing": 0,
+    "seconds": 1.82945,
+    "stem_sum_float_error": 1.4901161e-8,
+    "scope": "Direct Core and DrumKit, no FX or complete renderer",
+    "wav_sha256": "c600151c82e50c4d3e47916e6328616b41dd2bba3448446add65452861ee3956",
+    "midi_sha256": "f90924b3d01c63e7f20964578a32008751aa1a070fb761f45bbbc52fe8d6424e",
+    "archive_sha256": "5725473aea57c5442ffd1c9aa4b37c35c01580b5558ad61b7ec7294fe51259ba"
+  },
+  "kick_bass": {
+    "cases": 144,
+    "patch": "ENC96-B04",
+    "kick": "existing synthetic DrumKit",
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "notes": [
+      33,
+      36,
+      40,
+      45
+    ],
+    "phase_turns": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "offset_ms": [
+      -10,
+      0,
+      10
+    ],
+    "correlation_range": [
+      -0.430118,
+      0.505347
+    ],
+    "mix_peak_range": [
+      0.0907399,
+      0.1461
+    ],
+    "scope": "Single-hit overlap diagnostic; not approved sample or optimal phase search."
+  }
 }
