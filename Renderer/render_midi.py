@@ -2,6 +2,7 @@
 No network, no dependencies. Sample candidates require explicit local approval.
 """
 import argparse, hashlib, json, math, subprocess, tempfile
+from pcm_publish import render_and_publish
 from pathlib import Path
 from midi import parse
 from preset_policy import active_catalog, choose_default, curated_drums, CURATED, LEGACY
@@ -219,9 +220,8 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
     if not events:raise ValueError("no mapped events")
     with tempfile.TemporaryDirectory() as td:
         p=Path(td);(p/"bank.txt").write_text(bank,encoding="utf-8");(p/"events.txt").write_text("\n".join(" ".join(map(str,e)) for e in events)+"\n")
-        cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt"),str(Path(out).resolve())]
-        if stems:cmd.append(str(Path(stems).resolve()))
-        r=subprocess.run(cmd,capture_output=True,text=True,check=True)
+        cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt")]
+        r=render_and_publish(cmd,out,stems)
     melodic_cc={1,7,10,12,13,*range(20,30),70,71,72,73,74,75,76,77,80,91,93,94,123}
     drum_cc={12,13,20,21,23,24,25,27,28,29,71,74,80,91,93,94}
     supported=lambda ch,a: a in (drum_cc if ch==7 else melodic_cc)

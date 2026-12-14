@@ -77,3 +77,7 @@ add_executable(sl96-v2-drum-test Tests/v2_calibrated_drum.cpp)
 target_link_libraries(sl96-v2-drum-test PRIVATE soundlab)
 add_executable(sl96-v2-phase-test Tests/v2_phase.cpp)
 target_link_libraries(sl96-v2-phase-test PRIVATE soundlab)
+
+add_executable(sl96-audition-p0-drive Tests/audition_p0_drive.cpp)
+target_link_libraries(sl96-audition-p0-drive PRIVATE soundlab)
+add_test(NAME audition_p0_drive COMMAND sl96-audition-p0-drive)
