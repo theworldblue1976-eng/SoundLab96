@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.3.0",
+  "schemaVersion": "0.4.0",
   "module": "soundlab96",
   "status": "experimental",
   "controlProtocol": "not implemented",
@@ -39,7 +39,17 @@
       "CC76 LFO rate",
       "CC77 LFO depth",
       "CC80 highpass",
-      "CC94 delay"
+      "CC94 delay",
+      "CC12 phaser",
+      "CC13 chorus boost",
+      "CC20 macro.open",
+      "CC21 macro.space",
+      "CC22 macro.punch",
+      "CC23 macro.motion",
+      "CC24 macro.lift",
+      "CC25 macro.width",
+      "CC26 macro.length",
+      "CC27 macro.swirl"
     ],
     "drumNotes": {
       "kick": 36,
@@ -62,7 +72,23 @@
         86,
         87
       ]
-    }
+    },
+    "drumBusCC": [
+      12,
+      13,
+      20,
+      21,
+      23,
+      24,
+      25,
+      27,
+      71,
+      74,
+      80,
+      91,
+      93,
+      94
+    ]
   },
   "render": {
     "sampleRatesTested": [
@@ -82,15 +108,26 @@
     "no separate acid CC articulation",
     "no MIDI modification by Sound Match",
     "native DAW automation not validated",
-    "static delay time only",
     "optional clean drive stage only; four sample nominal delay, no compensation",
     "no automatic preset lock enforcement",
-    "no actual hardware emulation"
+    "no actual hardware emulation",
+    "DAW tempo sync and host EQ/macro automation unvalidated",
+    "no graphical EQ editor or custom macro panel yet",
+    "no tape model; existing CleanDrive only"
   ],
   "factory": {
     "presets": 124,
     "hybrid": 88,
     "legacyProfileEntries": 100,
     "cleanCandidates": 12
+  },
+  "effects": {
+    "eqBandsPerPart": 5,
+    "eqLFOsPerPart": 2,
+    "macrosPerPart": 8,
+    "phaser": true,
+    "chorusBoost": true,
+    "flangerStaticWet": true,
+    "delayTempoMapOffline": true
   }
 }

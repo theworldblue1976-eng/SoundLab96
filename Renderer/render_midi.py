@@ -57,6 +57,19 @@ def make_bank(config,assets,profile=None):
     def asset(digest,role):
         if digest not in assets or assets[digest]["role"]!=role:raise ValueError("sample not approved or role mismatch: "+str(digest))
         return assets[digest]
+    for role,settings in config.get("eq",{}).items():
+        i=(ROLES+("drums",)).index(role)+1
+        bands=settings.get("bands",[])
+        if len(bands)>5:raise ValueError("five EQ bands maximum")
+        opts.append(f"eqlfo {i} {settings.get('lfo_hz',.4)} {settings.get('lfo_b_hz',.13)}")
+        for slot,b in enumerate(bands,1):
+            kind={"off":0,"hp":1,"low_shelf":2,"bell":3,"high_shelf":4,"lp":5}[b["type"]]
+            opts.append(" ".join(map(str,["eq",i,slot,kind,b.get("hz",1000),b.get("gain_db",0),b.get("q",.70710678118),b.get("lfo_octaves",0),b.get("lfo_db",0),b.get("stereo_phase_deg",0),{"A":0,"B":1}[b.get("lfo","A")]])))
+    for role,wet in config.get("flanger",{}).items():
+        opts.append(f"flanger {(ROLES+('drums',)).index(role)+1} {wet}")
+    for role,beats in config.get("delay_beats",{}).items():
+        if role in config.get("delay_seconds",{}):raise ValueError("choose delay_beats or delay_seconds")
+        opts.append(f"delaybeats {(ROLES+('drums',)).index(role)+1} {beats}")
     parts=config.get("parts",{})
     for i,role in enumerate(ROLES,1):
         p,spec=chosen(parts.get(role,next(k for k,v in c.items() if v["role"]==role)),"melodic",role)
@@ -105,20 +118,20 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
     if rate not in (44100,48000,96000):raise ValueError("tested rates only")
     if bool(manifest)!=bool(approvals):raise ValueError("manifest and approvals required together")
     bank,used=make_bank(config,load_assets(manifest,approvals),profile)
-    events=parse(midi,rate)
+    events=parse(midi,rate,include_tempo=bool(config.get("delay_beats")))
     mapping={i:i for i in range(8)};mapping[9]=7
     if channel_map:mapping.update({int(k):int(v) for k,v in channel_map.items()})
-    events=[(t,mapping[ch],typ,a,b) for t,ch,typ,a,b in events if ch in mapping]
+    events=[(t,0 if typ==15 else mapping[ch],typ,a,b) for t,ch,typ,a,b in events if typ==15 or ch in mapping]
     if not events:raise ValueError("no mapped events")
     with tempfile.TemporaryDirectory() as td:
         p=Path(td);(p/"bank.txt").write_text(bank,encoding="utf-8");(p/"events.txt").write_text("\n".join(" ".join(map(str,e)) for e in events)+"\n")
         cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt"),str(Path(out).resolve())]
         if stems:cmd.append(str(Path(stems).resolve()))
         r=subprocess.run(cmd,capture_output=True,text=True,check=True)
-    melodic_cc={1,7,10,70,71,72,73,74,75,76,77,80,91,93,94,123}
-    drum_cc={71,74,80,91,93,94}
+    melodic_cc={1,7,10,12,13,*range(20,28),70,71,72,73,74,75,76,77,80,91,93,94,123}
+    drum_cc={12,13,20,21,23,24,25,27,71,74,80,91,93,94}
     supported=lambda ch,a: a in (drum_cc if ch==7 else melodic_cc)
-    counts={str(cc):sum(1 for _,ch,typ,a,_ in events if typ==11 and a==cc and supported(ch,a)) for cc in (70,71,72,73,74,75,76,77,80,91,93,94)}
+    counts={str(cc):sum(1 for _,ch,typ,a,_ in events if typ==11 and a==cc and supported(ch,a)) for cc in (12,13,*range(20,28),70,71,72,73,74,75,76,77,80,91,93,94)}
     unsupported={}
     for _,ch,typ,a,_ in events:
         if typ==11 and not supported(ch,a):

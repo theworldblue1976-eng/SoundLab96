@@ -9,7 +9,7 @@ def vlq(b,i):
         if x<128:return n,i
     raise ValueError('invalid VLQ')
 
-def parse(path,rate):
+def parse(path,rate,include_tempo=False):
     b=Path(path).read_bytes(); assert b[:4]==b'MThd'
     size=struct.unpack_from('>I',b,4)[0];fmt,tracks,ppq=struct.unpack_from('>HHH',b,8)
     if fmt not in (0,1) or not 0<ppq<32768:raise ValueError('only SMF 0/1 PPQ')
@@ -33,12 +33,13 @@ def parse(path,rate):
                 if typ not in (12,13):v=t[j];j+=1
                 if typ in (8,9,11,14):all_events.append((tick,tr,j,typ,ch,a,v))
             else:raise ValueError('unsupported system event')
-    tempo=500000;last=0;elapsed=0;out=[]
+    tempo=500000;last=0;elapsed=0;out=[(0,0,15,tempo,0)] if include_tempo and not any(x[0]==0 and x[3]==0 for x in all_events) else []
     for tick,tr,j,typ,ch,a,v in sorted(all_events):
         elapsed+=(tick-last)*tempo;last=tick
         if typ==0:
             if not ch:raise ValueError('zero tempo')
             tempo=ch
+            if include_tempo:out.append((round(elapsed*rate/(ppq*1000000)),0,15,tempo,0))
         else:out.append((round(elapsed*rate/(ppq*1000000)),ch,typ,a,v))
     return out
 if __name__=='__main__':
