@@ -26,7 +26,8 @@ def main():
               ["cmake","-S",str(ROOT),"-B",str(out/"debug"),"-DCMAKE_BUILD_TYPE=Debug","-DSOUNDLAB_BUILD_VST3=OFF"],
               ["cmake","--build",str(out/"debug"),"--config","Debug"],
               ["ctest","--test-dir",str(out/"debug"),"-C","Debug","--output-on-failure"],
-              [sys.executable,str(ROOT/"Tests/test_pcm_publish.py")]]
+              [sys.executable,str(ROOT/"Tests/test_pcm_publish.py")],
+              [sys.executable,str(ROOT/"Renderer/test_audition_coverage.py")]]
     for i,cmd in enumerate(commands):
         result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,cwd=ROOT)
         (out/f"step-{i}.log").write_text(result.stdout,encoding="utf-8")
