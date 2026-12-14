@@ -88,3 +88,6 @@ target_link_libraries(sl96-audition-p0-dynamic PRIVATE soundlab)
 add_executable(sl96-kick-rumble-test Tests/kick_rumble.cpp)
 target_link_libraries(sl96-kick-rumble-test PRIVATE soundlab)
 add_test(NAME kick_rumble COMMAND sl96-kick-rumble-test)
+
+add_executable(sl96-rumble-stem Renderer/rumble_stem.cpp)
+target_link_libraries(sl96-rumble-stem PRIVATE soundlab)
