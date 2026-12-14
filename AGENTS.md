@@ -1,0 +1,7 @@
+# Instrucciones para agentes — SoundLab96
+Antes de empezar, comprobar rama y estado actual, conservar código existente y leer:
+- [Guía de producción de este módulo](Docs/PRODUCTION_KNOWLEDGE.md).
+- [Base común de conocimiento de producción Lab96 v1.0](https://github.com/theworldblue1976-eng/master-lab-96/blob/main/Knowledge/PRODUCTION_KNOWLEDGE_V1.md) (acceso autorizado).
+- MASTER_PLAN.md, INTEGRATION.md y AGENTS.md del repositorio central cuando haya acceso.
+Aplicar la guía al motor real y a las pruebas, no como simple documentación. Separar hechos medidos del corpus MIDI/audio de recomendaciones bibliográficas, hipótesis, decisiones del usuario y requisitos de ingeniería. No copiar ni redistribuir recursos de terceros sin licencia. Registrar fuentes, commits, fixtures, versiones, resultados verificables y limitaciones; no simular compilaciones, métricas ni escucha. Si GitHub Actions está bloqueado, priorizar pruebas locales y continuar con otras tareas posibles sin detenerse tras cada fase. No modificar otros repositorios sin autorización ni fusionar código no validado.
+Priorizar DSP compartido por render offline y VST, presets originales/autorizados, Single/MultiPreset, selección tímbrica por función, compatibilidad de automatización y pruebas reproducibles. Verificar cambios de audio para parámetros/CC negociados. No alterar MIDI al cambiar timbres; no duplicar composición ni mezcla global. El documento central es privado: la guía local permite trabajar sin acceso y no debe publicarse material restringido.
