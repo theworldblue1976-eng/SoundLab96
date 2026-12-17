@@ -3,6 +3,7 @@ No network, no dependencies. Sample candidates require explicit local approval.
 """
 import argparse, hashlib, json, math, subprocess, tempfile
 from pcm_publish import render_and_publish
+from timing_profile_v8 import timing_profile
 from audition_trace import build_trace, finish_trace, validate_context
 from pathlib import Path
 from midi import parse
@@ -186,7 +187,9 @@ def make_bank(config,assets,profile=None,audit=None,*,melodic_only=False):
             if a["loop"]:
                 start,end,fade=a["loop"];opts.append(f"layerloop {i} {slot} {start} {end} {fade}")
             used.append(a["sha256"])
-        if audit is not None:audit["parts"][str(i-1)]={"presetId":p["id"],"role":p["role"],"sourceRecord":p,"resolvedSpec":spec,"nativeParameters":lines[-1],"nativeFX":fxs[-1],"nativeOptions":opts[start:],"assetHashes":used[asset_start:]}
+        if audit is not None:
+            audit["parts"][str(i-1)]={"presetId":p["id"],"role":p["role"],"sourceRecord":p,"resolvedSpec":spec,"nativeParameters":lines[-1],"nativeFX":fxs[-1],"nativeOptions":opts[start:],"assetHashes":used[asset_start:]}
+            audit["parts"][str(i-1)]["timingV8"]=timing_profile(audit["parts"][str(i-1)])
     lines.append(" ".join(map(str,[0,1,0,0,0,1000,0,1,.005,.1,0,.1,0,0,0,.5,0,.02])))
     fxs.append("0 0")
     opts+=["fx "+" ".join(fxs)]
