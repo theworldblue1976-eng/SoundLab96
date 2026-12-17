@@ -1,14 +1,18 @@
 #include "Effects.hpp"
 #include <iostream>
 #include <stdexcept>
+#include <memory>
 using namespace sl96;
 void check(bool b){if(!b)throw std::runtime_error("automation regression");}
 int main(){for(double sr:{44100.,48000.,96000.}){
- Engine low(sr),high(sr);for(auto* e:{&low,&high}){e->parts[0].p.cut=1500;e->parts[0].p.env=0;e->parts[0].p.sub=0;e->parts[0].p.unison=1;e->parts[0].p.attack=.002;e->parts[0].p.sustain=1;e->event(0,9,72,100);}
+ // Engine owns large inline voice arrays; avoid the default 1 MiB Windows stack.
+ auto lowOwner=std::make_unique<Engine>(sr),highOwner=std::make_unique<Engine>(sr);
+ auto& low=*lowOwner;auto& high=*highOwner;for(auto* e:{&low,&high}){e->parts[0].p.cut=1500;e->parts[0].p.env=0;e->parts[0].p.sub=0;e->parts[0].p.unison=1;e->parts[0].p.attack=.002;e->parts[0].p.sustain=1;e->event(0,9,72,100);}
  low.event(0,11,74,0);high.event(0,11,74,127);double el=0,eh=0,pl=0,ph=0;
  for(int i=0;i<int(sr*.35);++i){double l=0,r=0,a=0,b=0;low.parts[0].sample(l,r);high.parts[0].sample(a,b);check(std::isfinite(l)&&std::isfinite(a));if(i>sr*.2){el+=(l-pl)*(l-pl);eh+=(a-ph)*(a-ph);}pl=l;ph=a;}
  check(eh>el*10);check(!low.parts[1].automation.cutoff.seen);
- Engine dry(sr),res(sr);for(auto* e:{&dry,&res}){e->parts[0].p.cut=1000;e->parts[0].p.env=0;e->parts[0].p.sub=0;e->parts[0].p.sustain=1;e->event(0,9,72,100);}
+ auto dryOwner=std::make_unique<Engine>(sr),resOwner=std::make_unique<Engine>(sr);
+ auto& dry=*dryOwner;auto& res=*resOwner;for(auto* e:{&dry,&res}){e->parts[0].p.cut=1000;e->parts[0].p.env=0;e->parts[0].p.sub=0;e->parts[0].p.sustain=1;e->event(0,9,72,100);}
  dry.event(0,11,71,0);res.event(0,11,71,127);double diff=0;
  for(int i=0;i<int(sr*.3);++i){double l=0,r=0,a=0,b=0;dry.parts[0].sample(l,r);res.parts[0].sample(a,b);check(std::isfinite(a));diff+=(a-l)*(a-l);}
  check(diff>.01);check(res.parts[0].automation.res(.2)>.90);
