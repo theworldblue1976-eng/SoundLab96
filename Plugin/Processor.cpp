@@ -3,6 +3,9 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include "Core.hpp"
 #include "Effects.hpp"
+#include "ProductionEngine.hpp"
+#include <filesystem>
+#include <cstdlib>
 #include <memory>
 class SoundLabProcessor final : public juce::AudioProcessor {
 public:
@@ -12,15 +15,31 @@ public:
   for(int ch=0;ch<8;++ch)for(int k=0;k<4;++k)tapeValues[ch][k]=state.getRawParameterValue(tapeId(ch,k));
   for(int ch=0;ch<8;++ch){for(int k=0;k<2;++k)eqRateValues[ch][k]=state.getRawParameterValue(eqRateId(ch,k));for(int m=0;m<8;++m)phraseValues[ch][m]=state.getRawParameterValue(phraseId(ch,m));for(int b=0;b<5;++b)for(int k=0;k<8;++k)eqValues[ch][b][k]=state.getRawParameterValue(eqId(ch,b,k));}
  }
+ static std::string bankEnvironment(){const auto* p=std::getenv("LAB96_SOUND_PRESET_BANK");return p?p:"";}
  const juce::String getName()const override{return "Sound Lab 96";}
  bool acceptsMidi()const override{return true;} bool producesMidi()const override{return false;} bool isMidiEffect()const override{return false;}
  double getTailLengthSeconds()const override{return 12.0;}
  int getNumPrograms()override{return 1;} int getCurrentProgram()override{return 0;} void setCurrentProgram(int)override{} const juce::String getProgramName(int)override{return "Default";} void changeProgramName(int,const juce::String&)override{}
  bool isBusesLayoutSupported(const BusesLayout& l)const override{return l.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
- void prepareToPlay(double rate,int)override{engine=std::make_unique<sl96::Engine>(rate);fx.clear();for(int i=0;i<8;++i){fx.emplace_back(rate);auto& t=fx.back().tape;t.set(tapeValues[i][0]->load(),tapeValues[i][1]->load(),tapeValues[i][2]->load(),tapeValues[i][3]->load(),true);}setLatencySamples(sl96::Tape::latency);for(auto& x:lastGate)x.fill(-1.f);for(size_t i=0;i<smooth.size();++i){smooth[i].reset(rate,.025);smooth[i].setCurrentAndTargetValue(values[i]->load());}for(auto& channel:lastPhrase)channel.fill(-1.f);for(auto& channel:lastEQ)for(auto& band:channel)band.fill(-999.f);activeMulti=false;}
- void releaseResources()override{engine.reset();fx.clear();}
+ void prepareToPlay(double rate,int)override{
+  production.reset();productionReady=false;productionFrame=0;lastTempo=0;
+  if(!productionBank.empty()){
+   engine.reset();fx.clear();
+   try{
+    auto next=std::make_unique<sl96::ProductionEngine>(rate);
+    std::ifstream input(std::filesystem::u8path(productionBank));
+    if(!input||!next->load(input)||next->drumMode)throw std::runtime_error("Invalid melodic bank");
+    setLatencySamples(next->tapeActive?sl96::Tape::latency:0);
+    production=std::move(next);productionReady=true;
+   }catch(const std::exception& e){juce::Logger::writeToLog("SoundLab production bank: "+juce::String(e.what()));setLatencySamples(0);}
+   return;
+  }
+  engine=std::make_unique<sl96::Engine>(rate);fx.clear();for(int i=0;i<8;++i){fx.emplace_back(rate);auto& t=fx.back().tape;t.set(tapeValues[i][0]->load(),tapeValues[i][1]->load(),tapeValues[i][2]->load(),tapeValues[i][3]->load(),true);}setLatencySamples(sl96::Tape::latency);for(auto& x:lastGate)x.fill(-1.f);for(size_t i=0;i<smooth.size();++i){smooth[i].reset(rate,.025);smooth[i].setCurrentAndTargetValue(values[i]->load());}for(auto& channel:lastPhrase)channel.fill(-1.f);for(auto& channel:lastEQ)for(auto& band:channel)band.fill(-999.f);activeMulti=false;}
+ void releaseResources()override{production.reset();productionReady=false;engine.reset();fx.clear();}
  void processBlock(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi)override{
-  juce::ScopedNoDenormals noDenormals;audio.clear();if(!engine||audio.getNumChannels()<2)return;
+  juce::ScopedNoDenormals noDenormals;audio.clear();
+  if(!productionBank.empty()){processProduction(audio,midi);return;}
+  if(!engine||audio.getNumChannels()<2)return;
   bool multi=values[7]->load()>.5f;
   if(multi!=activeMulti){for(int ch=0;ch<8;++ch)engine->event(ch,11,123,0);activeMulti=multi;}
   for(size_t i=0;i<smooth.size();++i)smooth[i].setTargetValue(values[i]->load());
@@ -47,10 +66,43 @@ public:
    double a=0,b=0;for(int c=0;c<(multi?8:1);++c){double x=0,y=0;engine->parts[c].sample(x,y);fx[c].controlled(x,y,engine->parts[c].automation);a+=x;b+=y;}l[n]=float(sl96::clamp(a*.5,-1.,1.));r[n]=float(sl96::clamp(b*.5,-1.,1.));
   }midi.clear();
  }
- bool hasEditor()const override{return true;} juce::AudioProcessorEditor* createEditor()override{return new juce::GenericAudioProcessorEditor(*this);}
+ bool hasEditor()const override{return true;} juce::AudioProcessorEditor* createEditor()override{
+  if(productionBank.empty())return new juce::GenericAudioProcessorEditor(*this);
+  class BankEditor final:public juce::AudioProcessorEditor,private juce::Timer{
+   public:BankEditor(SoundLabProcessor& p):AudioProcessorEditor(p),processor(p){
+    setSize(440,160);addAndMakeVisible(info);info.setJustificationType(juce::Justification::centred);info.setColour(juce::Label::textColourId,juce::Colours::white);startTimerHz(8);
+   }
+   void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff21180b));g.setColour(juce::Colour(0xffffad27));g.fillRect(12,12,getWidth()-24,3);}
+   void resized()override{info.setBounds(getLocalBounds().reduced(22));}
+   private:void timerCallback()override{info.setText(processor.productionReady.load()?"SOUND LAB 96 — Effective production bank\nMIDI channels 1–8 · native preset / MIDI CC\nLegacy macro panel is not applied in exact mode":"SOUND LAB 96 — Bank unavailable\nCheck LAB96_SOUND_PRESET_BANK and restart host",juce::dontSendNotification);}
+   SoundLabProcessor& processor;juce::Label info;
+  };return new BankEditor(*this);
+ }
  void getStateInformation(juce::MemoryBlock& dst)override{if(auto xml=state.copyState().createXml())copyXmlToBinary(*xml,dst);}
  void setStateInformation(const void* data,int size)override{if(auto xml=getXmlFromBinary(data,size))if(xml->hasTagName(state.state.getType()))state.replaceState(juce::ValueTree::fromXml(*xml));}
 private:
+ const std::string productionBank=bankEnvironment();
+ std::unique_ptr<sl96::ProductionEngine> production;
+ std::atomic<bool> productionReady{false};
+ uint64_t productionFrame=0;int lastTempo=0;
+ void processProduction(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi){
+  if(!production||audio.getNumChannels()<2){midi.clear();return;}
+  double bpm=120;
+  if(auto* h=getPlayHead())if(auto p=h->getPosition())if(auto t=p->getBpm())if(std::isfinite(*t)&&*t>=30&&*t<=300)bpm=*t;
+  const int tempo=int(std::llround(60000000./bpm));
+  if(tempo!=lastTempo){if(!production->dispatch({productionFrame,0,15,tempo,0},productionFrame)){midi.clear();return;}lastTempo=tempo;}
+  auto it=midi.begin();const auto end=midi.end();
+  auto* l=audio.getWritePointer(0);auto* r=audio.getWritePointer(1);
+  for(int n=0;n<audio.getNumSamples();++n,++productionFrame){
+   while(it!=end&&(*it).samplePosition<=n){auto m=*it;++it;if(m.numBytes<3)continue;
+    int status=m.data[0],ch=status&15,type=status>>4;
+    if(ch<8&&(type==8||type==9||type==11||type==14))production->dispatch({productionFrame,ch,type,m.data[1],m.data[2]},productionFrame);
+   }
+   double a=0,b=0;for(int ch=0;ch<8;++ch){double x,y;production->samplePart(ch,x,y);a+=x;b+=y;}
+   l[n]=std::isfinite(a)?float(sl96::clamp(a,-1.,1.)):0.f;r[n]=std::isfinite(b)?float(sl96::clamp(b,-1.,1.)):0.f;
+  }
+  midi.clear();
+ }
  static constexpr std::array<const char*,8> ids={"brightness","body","width","attack","hardness","duration","level","multi"};
  static juce::String gateId(int ch,int k){return "part"+juce::String(ch+1)+".gate."+(k?"pattern":"depth");}
  static juce::String tapeId(int ch,int k){static const char* names[]={"driveDb","tone","mix","outputDb"};return "part"+juce::String(ch+1)+".tape."+names[k];}
@@ -72,3 +124,4 @@ private:
  juce::AudioProcessorValueTreeState state;std::array<std::atomic<float>*,8> values{};std::array<juce::SmoothedValue<float>,7> smooth{};std::unique_ptr<sl96::Engine> engine;std::vector<sl96::Effects> fx;std::array<std::array<std::atomic<float>*,8>,8> phraseValues{};std::array<std::array<float,8>,8> lastPhrase{};std::array<std::array<std::atomic<float>*,2>,8> eqRateValues{};std::array<std::array<std::array<std::atomic<float>*,8>,5>,8> eqValues{};std::array<std::array<std::array<float,8>,5>,8> lastEQ{};std::array<std::array<std::atomic<float>*,4>,8> tapeValues{};std::array<std::array<std::atomic<float>*,2>,8> gateValues{};std::array<std::array<float,2>,8> lastGate{};bool activeMulti=false;
 };
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter(){return new SoundLabProcessor();}
+
