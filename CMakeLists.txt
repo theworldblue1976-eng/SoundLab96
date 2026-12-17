@@ -100,3 +100,10 @@ else()
   target_compile_options(sl96-wav-pcm-test PRIVATE -UNDEBUG)
 endif()
 add_test(NAME wav_pcm COMMAND sl96-wav-pcm-test)
+
+
+add_executable(sl96-production-engine-test Tests/production_engine.cpp)
+target_link_libraries(sl96-production-engine-test PRIVATE soundlab)
+add_test(NAME production_engine COMMAND sl96-production-engine-test)
+add_executable(sl96-catalog-bank-test Tests/catalog_bank.cpp)
+target_link_libraries(sl96-catalog-bank-test PRIVATE soundlab)
