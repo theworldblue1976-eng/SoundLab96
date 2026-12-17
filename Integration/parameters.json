@@ -1,0 +1,403 @@
+{
+  "version": "0.6.0",
+  "status": "offline tested; VST host pending",
+  "scope": "Lab96 negotiated mapping; additions proposed, not universal GM semantics",
+  "smoothing": {
+    "type": "one-pole",
+    "timeConstantMs": 15
+  },
+  "drumBusSupported": [
+    12,
+    13,
+    20,
+    21,
+    23,
+    24,
+    25,
+    27,
+    28,
+    29,
+    71,
+    74,
+    80,
+    91,
+    93,
+    94
+  ],
+  "parameters": [
+    {
+      "parameterId": "waveform",
+      "cc": 70,
+      "unit": "index",
+      "min": 0,
+      "max": 3,
+      "curve": "linear morph saw/pulse/sine/triangle",
+      "default": "patch"
+    },
+    {
+      "parameterId": "resonance",
+      "cc": 71,
+      "unit": "normalized",
+      "min": 0,
+      "max": 0.92,
+      "curve": "linear",
+      "default": "patch"
+    },
+    {
+      "parameterId": "release",
+      "cc": 72,
+      "unit": "s",
+      "min": 0.005,
+      "max": 3,
+      "curve": "log",
+      "default": "patch"
+    },
+    {
+      "parameterId": "attack",
+      "cc": 73,
+      "unit": "s",
+      "min": 0.001,
+      "max": 2,
+      "curve": "log",
+      "default": "patch"
+    },
+    {
+      "parameterId": "cutoff",
+      "cc": 74,
+      "unit": "Hz",
+      "min": 40,
+      "max": 18000,
+      "curve": "log; envelope and modulation after mapping",
+      "default": "patch"
+    },
+    {
+      "parameterId": "decay",
+      "cc": 75,
+      "unit": "s",
+      "min": 0.005,
+      "max": 3,
+      "curve": "log",
+      "default": "patch"
+    },
+    {
+      "parameterId": "lfo.rate",
+      "cc": 76,
+      "unit": "Hz",
+      "min": 0.05,
+      "max": 12,
+      "curve": "log",
+      "default": 1
+    },
+    {
+      "parameterId": "lfo.depth",
+      "cc": 77,
+      "unit": "octaves",
+      "min": 0,
+      "max": 2,
+      "curve": "linear",
+      "default": 0
+    },
+    {
+      "parameterId": "highpass",
+      "cc": 80,
+      "unit": "normalized",
+      "min": 0,
+      "max": 1,
+      "curve": "0 bypass; positive cutoff 30*exp(log(2000/30)*x), short wet ramp",
+      "default": 0
+    },
+    {
+      "parameterId": "reverb",
+      "cc": 91,
+      "unit": "wet gain",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "default": 0
+    },
+    {
+      "parameterId": "width",
+      "cc": 93,
+      "unit": "side gain",
+      "min": 0,
+      "max": 1.5,
+      "curve": "0=0,64=1,127=1.5",
+      "default": 1
+    },
+    {
+      "parameterId": "delay",
+      "cc": 94,
+      "unit": "wet amount",
+      "min": 0,
+      "max": 1,
+      "curve": "linear",
+      "default": "patch"
+    },
+    {
+      "parameterId": "phaser",
+      "cc": 12,
+      "unit": "normalized",
+      "min": 0,
+      "max": 1,
+      "curve": "absolute wet 0..1",
+      "default": 0
+    },
+    {
+      "parameterId": "chorusBoost",
+      "cc": 13,
+      "unit": "normalized",
+      "min": 0,
+      "max": 1,
+      "curve": "relative boost toward 1; zero restores patch",
+      "default": 0
+    },
+    {
+      "parameterId": "gate.depth",
+      "cc": 28,
+      "unit": "normalized",
+      "min": 0,
+      "max": 1,
+      "curve": "linear; 15 ms smoothing, 0 exact bypass after smoothing",
+      "default": 0
+    },
+    {
+      "parameterId": "gate.pattern",
+      "cc": 29,
+      "unit": "factory index",
+      "min": 0,
+      "max": 47,
+      "curve": "integer index; higher values clamp to 47; pattern timing defaults restored",
+      "default": 0
+    }
+  ],
+  "delaySeconds": {
+    "range": [
+      0.01,
+      0.99
+    ],
+    "default": 0.3082,
+    "scope": "static per role; alternatively delay_beats follows SMF tempo map in offline renderer with 30 ms tap crossfade"
+  },
+  "macros": [
+    {
+      "parameterId": "macro.open",
+      "cc": 20,
+      "unit": "normalized",
+      "mapping": "bipolar",
+      "neutralCC": 64,
+      "hostDefault": 0.5,
+      "effect": "Cutoff * 2^(3*x); with punch offset",
+      "drumBus": true
+    },
+    {
+      "parameterId": "macro.space",
+      "cc": 21,
+      "unit": "normalized",
+      "mapping": "unipolar",
+      "neutralCC": 0,
+      "hostDefault": 0,
+      "effect": "Independent reverb/delay send + release x2 at maximum; sends close at neutral, tails remain",
+      "drumBus": true
+    },
+    {
+      "parameterId": "macro.punch",
+      "cc": 22,
+      "unit": "normalized",
+      "mapping": "unipolar",
+      "neutralCC": 0,
+      "hostDefault": 0,
+      "effect": "Release /2^1.5, decay/2, attack/2, cutoff +0.7 octaves, reduce legacy wet returns by up to 75%",
+      "drumBus": false
+    },
+    {
+      "parameterId": "macro.motion",
+      "cc": 23,
+      "unit": "normalized",
+      "mapping": "unipolar",
+      "neutralCC": 0,
+      "hostDefault": 0,
+      "effect": "Cutoff LFO up to +0.8 octave depth and stereo moving bell; LFO A rate via CC76 or default .4 Hz",
+      "drumBus": true
+    },
+    {
+      "parameterId": "macro.lift",
+      "cc": 24,
+      "unit": "normalized",
+      "mapping": "unipolar",
+      "neutralCC": 0,
+      "hostDefault": 0,
+      "effect": "Add HPF motion to base CC80; 0 bypass, full 2000 Hz",
+      "drumBus": true
+    },
+    {
+      "parameterId": "macro.width",
+      "cc": 25,
+      "unit": "normalized",
+      "mapping": "bipolar",
+      "neutralCC": 64,
+      "hostDefault": 0.5,
+      "effect": "Add +/-0.75 side gain to CC93 or original 1; clamp 0..1.5",
+      "drumBus": true
+    },
+    {
+      "parameterId": "macro.length",
+      "cc": 26,
+      "unit": "normalized",
+      "mapping": "bipolar",
+      "neutralCC": 64,
+      "hostDefault": 0.5,
+      "effect": "Release * 2^(2*x), decay * 2^x",
+      "drumBus": false
+    },
+    {
+      "parameterId": "macro.swirl",
+      "cc": 27,
+      "unit": "normalized",
+      "mapping": "unipolar",
+      "neutralCC": 0,
+      "hostDefault": 0,
+      "effect": "Add up to .55 phaser and .45 chorus boost; zero restores base",
+      "drumBus": true
+    }
+  ],
+  "macroPolicy": "Per part; direct CC sets base; macros add/multiply relative offsets. Smoothing 15 ms. Release macro capped at 6 s. Caller must respect locks and role policy; no automatic bass changes. Macro Space has separate returns; Punch reduces legacy return but does not erase existing Space tail.",
+  "eq": {
+    "bands": 5,
+    "types": [
+      "off",
+      "hp",
+      "low_shelf",
+      "bell",
+      "high_shelf",
+      "lp"
+    ],
+    "frequencyHz": [
+      20,
+      20000
+    ],
+    "gainDb": [
+      -18,
+      18
+    ],
+    "q": [
+      0.3,
+      12
+    ],
+    "shelfSlope": 1,
+    "lfo": {
+      "sources": [
+        "A",
+        "B"
+      ],
+      "rateHz": [
+        0.05,
+        12
+      ],
+      "defaultsHz": [
+        0.4,
+        0.13
+      ],
+      "frequencyOctaves": [
+        -3,
+        3
+      ],
+      "gainDb": [
+        -12,
+        12
+      ],
+      "stereoPhaseDeg": [
+        0,
+        180
+      ],
+      "CC76": "overrides LFO A rate"
+    },
+    "configKey": "eq",
+    "topology": "double precision RBJ minimum phase, coefficients smoothed, 5 ms bypass smoothing",
+    "nativeHost": "per-part APVTS parameter IDs partN.eq.B.{type,hz,gain,q,lfoOct,lfoDb,phase,lfoSource}; partN.eq.lfo1.rate and lfo2.rate; source uncompiled"
+  },
+  "delayBeats": {
+    "range": [
+      0.0625,
+      2
+    ],
+    "secondsLimit": [
+      0.01,
+      0.99
+    ],
+    "configKey": "delay_beats",
+    "units": "quarter notes",
+    "host": "tempo map offline; DAW transport sync pending"
+  },
+  "flanger": {
+    "configKey": "flanger",
+    "range": [
+      0,
+      1
+    ],
+    "scope": "static wet per role; not CC mapped"
+  },
+  "hostMacroIds": "partN.macro.1 ... partN.macro.8 (N=1..8); normalized, source only, uncompiled",
+  "tape": {
+    "configKey": "tape",
+    "scope": "per role insert before modulation/space; static config offline, host parameter source uncompiled; no new MIDI CC",
+    "driveDb": [
+      0,
+      18
+    ],
+    "tone": [
+      0,
+      1
+    ],
+    "mix": [
+      0,
+      1
+    ],
+    "outputDb": [
+      -12,
+      6
+    ],
+    "defaults": [
+      6,
+      0.35,
+      0,
+      0
+    ],
+    "latencySamples": 16,
+    "oversampling": 4,
+    "hostIds": "partN.tape.{driveDb,tone,mix,outputDb}"
+  },
+  "gate": {
+    "configKey": "gate",
+    "patternCount": 48,
+    "patternSource": "DSP/GatePatterns.inc",
+    "stepBeats": [
+      0.0625,
+      4
+    ],
+    "hold": [
+      0.05,
+      1
+    ],
+    "swing": [
+      0,
+      0.45
+    ],
+    "attackMs": [
+      0.5,
+      200
+    ],
+    "releaseMs": [
+      0.5,
+      500
+    ],
+    "depth": [
+      0,
+      1
+    ],
+    "stereoSteps": "0 through pattern length-1",
+    "postFx": false,
+    "clock": "quarter-note position; SMF tempo map offline",
+    "hostIds": "partN.gate.{depth,pattern}; JUCE source uncompiled",
+    "policy": "default off; caller respects locks; don't gate kick/sub by default"
+  }
+}

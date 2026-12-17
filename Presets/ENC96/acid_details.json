@@ -1,0 +1,2485 @@
+{
+  "schema": "soundlab96.enc96.acid-details.v1",
+  "parameter_order": [
+    "wave",
+    "u",
+    "mode",
+    "detune",
+    "sub",
+    "cut",
+    "res",
+    "drive",
+    "a",
+    "d",
+    "s",
+    "r",
+    "env",
+    "width",
+    "gain",
+    "pw",
+    "mono",
+    "glide"
+  ],
+  "voice_extension_order": [
+    "phase",
+    "tune1",
+    "tune2",
+    "cents2",
+    "mix2",
+    "wave2",
+    "fa",
+    "fd",
+    "fs",
+    "fr",
+    "pitch",
+    "pd",
+    "pm",
+    "ratio",
+    "md",
+    "pwm",
+    "pwmHz",
+    "vibrato",
+    "vibratoHz",
+    "vibratoDelay",
+    "noise",
+    "noiseHz"
+  ],
+  "voice_character_order": [
+    "accentThreshold",
+    "accentGain",
+    "accentOct",
+    "acidPole",
+    "postDrive",
+    "formantMix",
+    "f1",
+    "f2",
+    "q",
+    "sweep",
+    "ringMix",
+    "ringRatio"
+  ],
+  "presets": [
+    {
+      "id": "ENC96-A01",
+      "name": "Copper Circuit",
+      "role": "acid",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        335,
+        0.68,
+        1,
+        0.002,
+        0.17,
+        0.48,
+        0.019,
+        3.0,
+        0,
+        0.19,
+        0.5,
+        1,
+        0.023
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.145,
+        0,
+        0.021,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        110,
+        0.25,
+        0.8,
+        1,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        43,
+        59
+      ],
+      "articulation": "classic acid saw, 303-inspired 18 dB-ish cascade; velocity accent and legato",
+      "mono": true,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.17,
+        "sustain": 0.48,
+        "release": 0.019
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.145,
+        "sustain": 0,
+        "release": 0.021
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0,
+            45,
+            91,
+            0.18
+          ],
+          [
+            0.25,
+            45,
+            116,
+            0.18
+          ],
+          [
+            0.5,
+            48,
+            98,
+            0.28
+          ],
+          [
+            0.75,
+            50,
+            118,
+            0.19
+          ],
+          [
+            1.25,
+            45,
+            95,
+            0.18
+          ],
+          [
+            1.5,
+            43,
+            86,
+            0.18
+          ],
+          [
+            1.75,
+            45,
+            112,
+            0.18
+          ],
+          [
+            2,
+            45,
+            91,
+            0.18
+          ],
+          [
+            2.5,
+            52,
+            119,
+            0.28
+          ],
+          [
+            2.75,
+            50,
+            93,
+            0.19
+          ],
+          [
+            3.25,
+            48,
+            92,
+            0.18
+          ],
+          [
+            3.5,
+            45,
+            115,
+            0.19
+          ]
+        ],
+        "notes": [
+          45,
+          45,
+          48,
+          50
+        ],
+        "velocity": 96,
+        "gate_beats": 0.18
+      },
+      "genres": [
+        "acid trance",
+        "acid techno"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "A01",
+      "limitations": [
+        "Generic resonant cascade, not TB-303 circuit model",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-A02",
+      "name": "Black Pulse",
+      "role": "acid",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        460,
+        0.71,
+        1,
+        0.003,
+        0.2,
+        0.44,
+        0.025,
+        2.6,
+        0,
+        0.16,
+        0.5,
+        1,
+        0.028
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.185,
+        0,
+        0.025,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        110,
+        0.3,
+        0.95,
+        1,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        43,
+        59
+      ],
+      "articulation": "hollow dark pulse, accent and slide",
+      "mono": true,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.003,
+        "decay": 0.2,
+        "sustain": 0.44,
+        "release": 0.025
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.185,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0,
+            43,
+            93,
+            0.18
+          ],
+          [
+            0.5,
+            43,
+            114,
+            0.28
+          ],
+          [
+            0.75,
+            46,
+            99,
+            0.19
+          ],
+          [
+            1,
+            43,
+            90,
+            0.18
+          ],
+          [
+            1.5,
+            48,
+            115,
+            0.18
+          ],
+          [
+            1.75,
+            46,
+            95,
+            0.18
+          ],
+          [
+            2.25,
+            43,
+            89,
+            0.18
+          ],
+          [
+            2.5,
+            43,
+            115,
+            0.28
+          ],
+          [
+            2.75,
+            45,
+            100,
+            0.18
+          ],
+          [
+            3.25,
+            46,
+            108,
+            0.18
+          ],
+          [
+            3.75,
+            43,
+            95,
+            0.18
+          ]
+        ],
+        "notes": [
+          43,
+          43,
+          46,
+          43
+        ],
+        "velocity": 96,
+        "gate_beats": 0.18
+      },
+      "genres": [
+        "acid trance",
+        "techno"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "A02",
+      "limitations": [
+        "Filtered delay return not built into patch",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-A03",
+      "name": "Pressure Cell",
+      "role": "acid",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        610,
+        0.6,
+        1,
+        0.002,
+        0.13,
+        0.42,
+        0.018,
+        3.0,
+        0,
+        0.17,
+        0.5,
+        1,
+        0.018
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.105,
+        0,
+        0.017,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        110,
+        0.38,
+        1.0,
+        1,
+        3.0,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        43,
+        59
+      ],
+      "articulation": "post-filter saturated peak acid, short gates, legato",
+      "mono": true,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.13,
+        "sustain": 0.42,
+        "release": 0.018
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.105,
+        "sustain": 0,
+        "release": 0.017
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0,
+            45,
+            99,
+            0.18
+          ],
+          [
+            0.25,
+            45,
+            121,
+            0.18
+          ],
+          [
+            0.75,
+            52,
+            114,
+            0.28
+          ],
+          [
+            1,
+            48,
+            96,
+            0.18
+          ],
+          [
+            1.25,
+            45,
+            100,
+            0.18
+          ],
+          [
+            1.75,
+            45,
+            118,
+            0.18
+          ],
+          [
+            2,
+            45,
+            92,
+            0.18
+          ],
+          [
+            2.5,
+            57,
+            120,
+            0.28
+          ],
+          [
+            2.75,
+            52,
+            96,
+            0.18
+          ],
+          [
+            3,
+            48,
+            101,
+            0.18
+          ],
+          [
+            3.5,
+            45,
+            121,
+            0.18
+          ]
+        ],
+        "notes": [
+          45,
+          45,
+          52,
+          48
+        ],
+        "velocity": 96,
+        "gate_beats": 0.18
+      },
+      "genres": [
+        "peak time acid",
+        "tech-trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "A03",
+      "limitations": [
+        "Post-filter 4x CleanDrive adds nominal four samples; no plugin PDC verified",
+        "No external ducking or octave bus",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-A04",
+      "name": "Liquid Vector",
+      "role": "acid",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        920,
+        0.61,
+        1,
+        0.002,
+        0.12,
+        0.48,
+        0.023,
+        2.4,
+        0,
+        0.23,
+        0.43,
+        1,
+        0.018
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.095,
+        0,
+        0.02,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0.09,
+        0.52,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        110,
+        0.24,
+        0.65,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        43,
+        59
+      ],
+      "articulation": "liquid bandpass pulse, slow PWM, staccato/overlap",
+      "mono": true,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.12,
+        "sustain": 0.48,
+        "release": 0.023
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.095,
+        "sustain": 0,
+        "release": 0.02
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0,
+            48,
+            91,
+            0.28
+          ],
+          [
+            0.25,
+            50,
+            116,
+            0.18
+          ],
+          [
+            0.75,
+            53,
+            98,
+            0.18
+          ],
+          [
+            1.25,
+            48,
+            100,
+            0.28
+          ],
+          [
+            1.5,
+            55,
+            117,
+            0.18
+          ],
+          [
+            2,
+            50,
+            96,
+            0.18
+          ],
+          [
+            2.5,
+            48,
+            113,
+            0.28
+          ],
+          [
+            2.75,
+            45,
+            93,
+            0.18
+          ],
+          [
+            3.25,
+            48,
+            109,
+            0.18
+          ],
+          [
+            3.75,
+            53,
+            118,
+            0.18
+          ]
+        ],
+        "notes": [
+          48,
+          50,
+          53,
+          48
+        ],
+        "velocity": 96,
+        "gate_beats": 0.18
+      },
+      "genres": [
+        "psy trance",
+        "acid trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "A04",
+      "limitations": [
+        "Cutoff LFO via existing MOTION or CC76/77; filtered stereo delay still optional/pending",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-L08",
+      "name": "Photon Reply",
+      "role": "details",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        1350,
+        0.28,
+        1,
+        0.002,
+        0.18,
+        0.035,
+        0.075,
+        0.7,
+        0,
+        0.38,
+        0.5,
+        0,
+        0.022
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.12,
+        0,
+        0.025,
+        5,
+        0.075,
+        2.6,
+        2.3,
+        0.16,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        67
+      ],
+      "articulation": "short PM laser with downward transient",
+      "mono": false,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.18,
+        "sustain": 0.035,
+        "release": 0.075
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.12,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 5,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.5,
+            55,
+            100,
+            0.22
+          ],
+          [
+            1.75,
+            58,
+            87,
+            0.18
+          ],
+          [
+            3,
+            60,
+            106,
+            0.29
+          ],
+          [
+            3.5,
+            55,
+            84,
+            0.18
+          ]
+        ],
+        "notes": [
+          55,
+          58,
+          60,
+          55
+        ],
+        "velocity": 96,
+        "gate_beats": 0.25
+      },
+      "genres": [
+        "psy trance",
+        "tech-trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "L08",
+      "limitations": [
+        "Two operators, not a three-operator FM network",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-L09",
+      "name": "Vowel Signal",
+      "role": "details",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        4700,
+        0.1,
+        1,
+        0.006,
+        0.2,
+        0.12,
+        0.075,
+        0.5,
+        0,
+        0.42,
+        0.5,
+        0,
+        0.022
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0.28,
+        1,
+        0.001,
+        0.155,
+        0,
+        0.025,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0.11,
+        3300
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0.83,
+        640,
+        1850,
+        2.2,
+        0.55,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        67
+      ],
+      "articulation": "short vowel-like synthetic answer, moving dual bandpass",
+      "mono": false,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.006,
+        "decay": 0.2,
+        "sustain": 0.12,
+        "release": 0.075
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.155,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.75,
+            52,
+            96,
+            0.24
+          ],
+          [
+            1.75,
+            55,
+            89,
+            0.29
+          ],
+          [
+            2.5,
+            57,
+            102,
+            0.18
+          ],
+          [
+            3.5,
+            52,
+            88,
+            0.25
+          ]
+        ],
+        "notes": [
+          52,
+          55,
+          57,
+          52
+        ],
+        "velocity": 96,
+        "gate_beats": 0.25
+      },
+      "genres": [
+        "trance",
+        "psy trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "L09",
+      "limitations": [
+        "Two formants approximate vocal colour, not speech or a voice sample",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-L10",
+      "name": "Forest Reply",
+      "role": "details",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        2,
+        1,
+        1,
+        0,
+        0,
+        1550,
+        0.25,
+        1,
+        0.003,
+        0.17,
+        0.07,
+        0.09,
+        0.5,
+        0,
+        0.6,
+        0.5,
+        0,
+        0.022
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.13,
+        0,
+        0.025,
+        0,
+        0.1,
+        2.0,
+        1.37,
+        0.105,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0.28,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        65
+      ],
+      "articulation": "inharmonic PM and ring punctuation",
+      "mono": false,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.003,
+        "decay": 0.17,
+        "sustain": 0.07,
+        "release": 0.09
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.13,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.75,
+            48,
+            101,
+            0.18
+          ],
+          [
+            1.5,
+            55,
+            90,
+            0.23
+          ],
+          [
+            2.75,
+            53,
+            110,
+            0.18
+          ],
+          [
+            3.5,
+            50,
+            90,
+            0.22
+          ]
+        ],
+        "notes": [
+          48,
+          55,
+          53,
+          50
+        ],
+        "velocity": 96,
+        "gate_beats": 0.25
+      },
+      "genres": [
+        "forest psy",
+        "tech-trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "L10",
+      "limitations": [
+        "Conservative guard only; modulation alias sweep not certified",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-L14",
+      "name": "Pocket Hook",
+      "role": "details",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        1,
+        1,
+        3,
+        0,
+        0,
+        780,
+        0.2,
+        1,
+        0.002,
+        0.12,
+        0.18,
+        0.04,
+        2.1,
+        0,
+        0.32,
+        0.39,
+        1,
+        0.022
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0.24,
+        0,
+        0.001,
+        0.1,
+        0,
+        0.025,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        67
+      ],
+      "articulation": "short syncopated pulse response, no organ harmonics",
+      "mono": true,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.12,
+        "sustain": 0.18,
+        "release": 0.04
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.1,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.5,
+            55,
+            97,
+            0.18
+          ],
+          [
+            1.25,
+            57,
+            105,
+            0.18
+          ],
+          [
+            1.75,
+            55,
+            85,
+            0.18
+          ],
+          [
+            2.5,
+            60,
+            98,
+            0.24
+          ],
+          [
+            3.5,
+            57,
+            89,
+            0.18
+          ]
+        ],
+        "notes": [
+          55,
+          57,
+          55,
+          60
+        ],
+        "velocity": 96,
+        "gate_beats": 0.25
+      },
+      "genres": [
+        "tech house",
+        "trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "L14",
+      "limitations": [
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-F03",
+      "name": "Gravity Dive",
+      "role": "details",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        4200,
+        0.1,
+        1,
+        0.002,
+        0.25,
+        0,
+        0.05,
+        0.2,
+        0,
+        0.25,
+        0.5,
+        0,
+        0.022
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.14,
+        0,
+        0.025,
+        24,
+        0.22,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        60
+      ],
+      "articulation": "one-shot-like pitched dive, not a full arrangement transition",
+      "mono": false,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.25,
+        "sustain": 0,
+        "release": 0.05
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.14,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 24,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.75,
+            48,
+            102,
+            0.42
+          ],
+          [
+            2.75,
+            52,
+            96,
+            0.55
+          ]
+        ],
+        "notes": [
+          48,
+          52
+        ],
+        "velocity": 96,
+        "gate_beats": 0.25
+      },
+      "genres": [
+        "psy trance",
+        "trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "F03",
+      "limitations": [
+        "MIDI gate controls voice; no one-shot engine or reverse claim",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-X01",
+      "name": "Neon Fleck",
+      "role": "details",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        3,
+        1,
+        0,
+        0,
+        0,
+        1150,
+        0.15,
+        1,
+        0.002,
+        0.12,
+        0.05,
+        0.045,
+        1.1,
+        0,
+        0.32,
+        0.5,
+        0,
+        0.022
+      ],
+      "voice_extension": [
+        0,
+        0,
+        12,
+        0,
+        0.29,
+        1,
+        0.001,
+        0.075,
+        0,
+        0.025,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        67
+      ],
+      "articulation": "rounded electronic pluck; small word hit",
+      "mono": false,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.12,
+        "sustain": 0.05,
+        "release": 0.045
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.075,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.25,
+            55,
+            100,
+            0.15
+          ],
+          [
+            1.5,
+            57,
+            91,
+            0.16
+          ],
+          [
+            2.25,
+            60,
+            105,
+            0.18
+          ],
+          [
+            3.75,
+            55,
+            88,
+            0.13
+          ]
+        ],
+        "notes": [
+          55,
+          57,
+          60,
+          55
+        ],
+        "velocity": 96,
+        "gate_beats": 0.25
+      },
+      "genres": [
+        "trance 90s",
+        "progressive"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": null,
+      "limitations": [
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-X02",
+      "name": "Dust Comet",
+      "role": "details",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        3,
+        1,
+        1,
+        0,
+        0,
+        1600,
+        0.28,
+        1,
+        0.025,
+        0.22,
+        0.16,
+        0.2,
+        0.8,
+        0,
+        0.66,
+        0.5,
+        0,
+        0.022
+      ],
+      "voice_extension": [
+        0,
+        0,
+        7,
+        0,
+        0.18,
+        2,
+        0.015,
+        0.18,
+        0,
+        0.12,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0.44,
+        3600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0.44,
+        800,
+        2350,
+        1.7,
+        0.3,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "owner-reported-inaudible-archived",
+      "register_midi": [
+        48,
+        64
+      ],
+      "articulation": "soft breath-like tonal noise response; long-ish release",
+      "mono": false,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.025,
+        "decay": 0.22,
+        "sustain": 0.16,
+        "release": 0.2
+      },
+      "filter_seconds": {
+        "attack": 0.015,
+        "decay": 0.18,
+        "sustain": 0,
+        "release": 0.12
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.5,
+            52,
+            92,
+            0.45
+          ],
+          [
+            2.5,
+            55,
+            97,
+            0.6
+          ]
+        ],
+        "notes": [
+          52,
+          55
+        ],
+        "velocity": 96,
+        "gate_beats": 0.25
+      },
+      "genres": [
+        "trance",
+        "progressive",
+        "psy"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": null,
+      "limitations": [
+        "Synthetic tonal/noise texture, not a pure noise generator or granular",
+        "No owner audition; not a host recall certification"
+      ],
+      "replacement_id": "ENC96-X02-R2"
+    },
+    {
+      "id": "ENC96-X03",
+      "name": "Glass Pin",
+      "role": "details",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        2100,
+        0.1,
+        1,
+        0.002,
+        0.25,
+        0.015,
+        0.12,
+        0.3,
+        0,
+        0.26,
+        0.5,
+        0,
+        0.022
+      ],
+      "voice_extension": [
+        0,
+        0,
+        12,
+        0,
+        0.13,
+        2,
+        0.001,
+        0.1,
+        0,
+        0.025,
+        0,
+        0.1,
+        1.6,
+        2.71,
+        0.085,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        67
+      ],
+      "articulation": "low-index glass bell accent, controlled upper spectrum",
+      "mono": false,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.25,
+        "sustain": 0.015,
+        "release": 0.12
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.1,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.25,
+            57,
+            90,
+            0.2
+          ],
+          [
+            1.75,
+            60,
+            97,
+            0.21
+          ],
+          [
+            3,
+            64,
+            100,
+            0.27
+          ]
+        ],
+        "notes": [
+          57,
+          60,
+          64
+        ],
+        "velocity": 96,
+        "gate_beats": 0.25
+      },
+      "genres": [
+        "trance",
+        "progressive",
+        "tech-trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": null,
+      "limitations": [
+        "Inharmonic bell, not sample-based percussion",
+        "No owner audition; not a host recall certification"
+      ]
+    },
+    {
+      "id": "ENC96-X02-R2",
+      "name": "Dust Comet II",
+      "role": "details",
+      "type": "melodic",
+      "version": 2,
+      "parameters": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        2800,
+        0.17,
+        1,
+        0.008,
+        0.18,
+        0.27,
+        0.15,
+        0.65,
+        0,
+        0.39,
+        0.33,
+        0,
+        0.022
+      ],
+      "voice_extension": [
+        -1,
+        0,
+        7,
+        0,
+        0.28,
+        2,
+        0.005,
+        0.14,
+        0.12,
+        0.08,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0.08,
+        0.7,
+        0,
+        5,
+        0.15,
+        0.5,
+        5500
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0.18,
+        850,
+        2450,
+        1.3,
+        0.22,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        64
+      ],
+      "articulation": "Breathy pulse/tonal-noise answer; lowpass preserves body, controlled parallel formants",
+      "mono": false,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.008,
+        "decay": 0.18,
+        "sustain": 0.27,
+        "release": 0.15
+      },
+      "filter_seconds": {
+        "attack": 0.005,
+        "decay": 0.14,
+        "sustain": 0.12,
+        "release": 0.08
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0.5,
+            52,
+            92,
+            0.45
+          ],
+          [
+            2.5,
+            55,
+            97,
+            0.6
+          ]
+        ],
+        "notes": [
+          52,
+          55
+        ],
+        "velocity": 96,
+        "gate_beats": 0.45
+      },
+      "genres": [
+        "trance",
+        "progressive",
+        "psy"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": null,
+      "limitations": [
+        "Owner rejected original; replacement pending owner audition",
+        "No full renderer or host validation"
+      ],
+      "revision_of": "ENC96-X02"
+    },
+    {
+      "id": "ENC96-L02-R2",
+      "name": "Pulse Vector II",
+      "role": "lead",
+      "type": "melodic",
+      "version": 2,
+      "parameters": [
+        1,
+        3,
+        0,
+        7,
+        0,
+        3200,
+        0.13,
+        1,
+        0.002,
+        0.125,
+        0.54,
+        0.045,
+        0.85,
+        0.46,
+        0.3,
+        0.34,
+        1,
+        0.028
+      ],
+      "voice_extension": [
+        -1,
+        0,
+        0,
+        -6,
+        0.43,
+        0,
+        0.001,
+        0.12,
+        0.12,
+        0.035,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0.09,
+        0.65,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        72
+      ],
+      "articulation": "Focused 1990s pulse/saw ostinato with modest unison and PWM; no organ-like cascade",
+      "mono": true,
+      "unison": 3,
+      "amp_seconds": {
+        "attack": 0.002,
+        "decay": 0.125,
+        "sustain": 0.54,
+        "release": 0.045
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.12,
+        "sustain": 0.12,
+        "release": 0.035
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0,
+            62,
+            96,
+            0.5
+          ],
+          [
+            1,
+            65,
+            96,
+            0.5
+          ],
+          [
+            2,
+            64,
+            96,
+            0.5
+          ],
+          [
+            3,
+            69,
+            96,
+            0.5
+          ],
+          [
+            4,
+            62,
+            96,
+            0.5
+          ],
+          [
+            5,
+            65,
+            96,
+            0.5
+          ],
+          [
+            6,
+            64,
+            96,
+            0.5
+          ],
+          [
+            7,
+            69,
+            96,
+            0.5
+          ]
+        ],
+        "notes": [
+          62,
+          65,
+          64,
+          69,
+          62,
+          65,
+          64,
+          69
+        ],
+        "velocity": 96,
+        "gate_beats": 0.5
+      },
+      "genres": [
+        "trance 90s",
+        "progressive trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "L02",
+      "limitations": [
+        "Owner rejected original; replacement pending owner audition",
+        "No full renderer or host validation"
+      ],
+      "revision_of": "ENC96-L02"
+    },
+    {
+      "id": "ENC96-L06-R2",
+      "name": "Solo Current II",
+      "role": "lead",
+      "type": "melodic",
+      "version": 2,
+      "parameters": [
+        0,
+        5,
+        0,
+        10,
+        0,
+        3900,
+        0.1,
+        1,
+        0.008,
+        0.19,
+        0.77,
+        0.08,
+        0.75,
+        0.52,
+        0.3,
+        0.5,
+        1,
+        0.035
+      ],
+      "voice_extension": [
+        -1,
+        0,
+        12,
+        0,
+        0.2,
+        3,
+        0.004,
+        0.18,
+        0.3,
+        0.06,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        9,
+        5.1,
+        0.18,
+        0,
+        1600
+      ],
+      "voice_character": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        700,
+        1800,
+        3,
+        0,
+        0,
+        2.71
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "candidate-core-tested",
+      "register_midi": [
+        48,
+        72
+      ],
+      "articulation": "Broad but focused saw solo, modest octave triangle, mono-legato and delayed vibrato",
+      "mono": true,
+      "unison": 5,
+      "amp_seconds": {
+        "attack": 0.008,
+        "decay": 0.19,
+        "sustain": 0.77,
+        "release": 0.08
+      },
+      "filter_seconds": {
+        "attack": 0.004,
+        "decay": 0.18,
+        "sustain": 0.3,
+        "release": 0.06
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "macro_affordances": [
+        "OPEN: filter movement",
+        "PUNCH: shorter envelopes",
+        "MOTION: cutoff LFO",
+        "SPACE: optional sends",
+        "SWIRL: optional phaser/chorus",
+        "WIDTH: not on sub"
+      ],
+      "fx_policy": "dry initial; no forced gate, tape or spatial processing",
+      "test_clip": {
+        "bpm": 146,
+        "events_beats": [
+          [
+            0,
+            57,
+            96,
+            0.85
+          ],
+          [
+            1,
+            60,
+            96,
+            0.85
+          ],
+          [
+            2,
+            64,
+            96,
+            0.85
+          ],
+          [
+            3,
+            62,
+            96,
+            0.85
+          ],
+          [
+            4,
+            57,
+            96,
+            0.85
+          ],
+          [
+            5,
+            60,
+            96,
+            0.85
+          ],
+          [
+            6,
+            64,
+            96,
+            0.85
+          ],
+          [
+            7,
+            62,
+            96,
+            0.85
+          ]
+        ],
+        "notes": [
+          57,
+          60,
+          64,
+          62,
+          57,
+          60,
+          64,
+          62
+        ],
+        "velocity": 96,
+        "gate_beats": 0.85
+      },
+      "genres": [
+        "trance 90s",
+        "progressive trance"
+      ],
+      "origin": "Original synthetic candidate, no external samples; public research listed in Docs/ACID_DETAILS.md",
+      "recipe_id": "L06",
+      "limitations": [
+        "Owner rejected original; replacement pending owner audition",
+        "No full renderer or host validation"
+      ],
+      "revision_of": "ENC96-L06"
+    }
+  ]
+}

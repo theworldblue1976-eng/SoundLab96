@@ -1,1 +1,247 @@
-{"schemaVersion":"0.1.0","module":"soundlab96","status":"experimental","controlProtocol":"not implemented","midi":{"format":[0,1],"timebase":"PPQ input; sample offsets internally","channels":8,"roles":["bass","chords","lead","arpeggio","pad","acid","details","drums optional"],"supportedEvents":["note-on","note-off","pitch-bend","CC1","CC7","CC10","CC123"],"drumNotes":{"kick":36,"clap":39,"closedHat":42,"openHat":46}},"render":{"sampleRatesTested":[44100,48000,96000],"stems":8,"format":"PCM16 stereo WAV"},"limitations":["no IPC or host integration","role mapping by channel only","no persistent session UUIDs or revision handling","no separate acid CC articulation","no MIDI modification by Sound Match","no DAW automation yet"]}
+{
+  "schemaVersion": "0.6.0",
+  "module": "soundlab96",
+  "status": "experimental",
+  "controlProtocol": "not implemented",
+  "midi": {
+    "format": [
+      0,
+      1
+    ],
+    "timebase": "PPQ input; sample offsets internally",
+    "channels": 8,
+    "roles": [
+      "bass",
+      "chords",
+      "lead",
+      "arpeggio",
+      "pad",
+      "acid",
+      "details",
+      "drums optional"
+    ],
+    "supportedEvents": [
+      "note-on",
+      "note-off",
+      "pitch-bend",
+      "CC1",
+      "CC7",
+      "CC10",
+      "CC123",
+      "CC71 resonance",
+      "CC74 cutoff",
+      "CC91 reverb",
+      "CC93 Lab96 width",
+      "CC70 waveform morph",
+      "CC72 release",
+      "CC73 attack",
+      "CC75 decay",
+      "CC76 LFO rate",
+      "CC77 LFO depth",
+      "CC80 highpass",
+      "CC94 delay",
+      "CC12 phaser",
+      "CC13 chorus boost",
+      "CC20 macro.open",
+      "CC21 macro.space",
+      "CC22 macro.punch",
+      "CC23 macro.motion",
+      "CC24 macro.lift",
+      "CC25 macro.width",
+      "CC26 macro.length",
+      "CC27 macro.swirl",
+      "CC28 gate depth",
+      "CC29 gate pattern"
+    ],
+    "drumNotes": {
+      "kick": 36,
+      "clap": 39,
+      "closedHat": 42,
+      "openHat": 46,
+      "crash": 49,
+      "reverseCue": 55,
+      "reverseCrash": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "reverseNoise": [
+        84,
+        85
+      ],
+      "reverseSnare": [
+        86,
+        87
+      ]
+    },
+    "drumBusCC": [
+      12,
+      13,
+      20,
+      21,
+      23,
+      24,
+      25,
+      27,
+      28,
+      29,
+      71,
+      74,
+      80,
+      91,
+      93,
+      94
+    ]
+  },
+  "render": {
+    "sampleRatesTested": [
+      44100,
+      48000,
+      96000
+    ],
+    "stems": 8,
+    "format": "PCM16 stereo WAV",
+    "automationCounts": true,
+    "unsupportedAutomationByChannel": true
+  },
+  "limitations": [
+    "no IPC or host integration",
+    "role mapping by channel only",
+    "no persistent session UUIDs or revision handling",
+    "no separate acid CC articulation",
+    "no MIDI modification by Sound Match",
+    "native DAW automation not validated",
+    "optional clean drive stage only; four sample nominal delay, no compensation",
+    "no automatic preset lock enforcement",
+    "no actual hardware emulation",
+    "DAW tempo sync and host EQ/macro automation unvalidated",
+    "no graphical EQ editor or custom macro panel yet",
+    "tape-inspired insert, not calibrated hardware; 16 samples latency on all offline parts when enabled; VST PDC unverified",
+    "gate native host seek/loop/tempo and parameter UI not validated"
+  ],
+  "factory": {
+    "presets": 124,
+    "hybrid": 88,
+    "legacyProfileEntries": 100,
+    "cleanCandidates": 12
+  },
+  "effects": {
+    "eqBandsPerPart": 5,
+    "eqLFOsPerPart": 2,
+    "macrosPerPart": 8,
+    "phaser": true,
+    "chorusBoost": true,
+    "flangerStaticWet": true,
+    "delayTempoMapOffline": true,
+    "tapeInspired": true,
+    "tranceGatePatterns": 48,
+    "tranceGatePrePost": true
+  },
+  "enc96": {
+    "status": "expanded-offline-renderer-tested-owner-listening-pending",
+    "schema": "soundlab96.enc96.candidates.v1",
+    "candidateCount": 48,
+    "recipeAuditCount": 51,
+    "ownerApproved": 0,
+    "legacyFactoryUnchanged": true,
+    "offlineBankOption": "voiceext",
+    "hostRecall": false,
+    "negotiatedCCs": [],
+    "componentTest": "Tests/voice_extension.cpp",
+    "limitations": [
+      "V2 increment validated in offline renderer; historical core-only metrics keep their original scope",
+      "No VST3/host validation or audio-quality approval",
+      "No full nonlinear/FX alias certification"
+    ],
+    "ownerApprovedCount": 0,
+    "bandlimitedWavetable": true,
+    "fullRendererValidated": true,
+    "hostValidated": false,
+    "validation": "Integration/enc96_validation.json",
+    "officialRecipeCandidateCount": 39,
+    "extraCandidateCount": 3,
+    "remainingRecipeCount": 12,
+    "acidDetailsValidation": "Integration/acid_details_validation.json",
+    "voiceCharacter": {
+      "bankOption": "voicechar",
+      "version": 1,
+      "velocityAccent": true,
+      "overlapSlide": true,
+      "nominalAcidCascadeDbOct": 18,
+      "parallelFormants": 2,
+      "ring": true,
+      "postFilterCleanDrive4x": true,
+      "newCCs": [],
+      "hostValidated": false
+    },
+    "selection": {
+      "activeList": "--list-active",
+      "legacyList": "--list",
+      "defaultPolicy": "enc96-curated-v1",
+      "historicalPolicy": "legacy-v0.6",
+      "legacyArchivedTonal": 62,
+      "retainedLegacyReferences": 62,
+      "activeCandidateCount": 45,
+      "explicitLegacyIdsPreserved": true,
+      "exceptionPluckId": null,
+      "archivedENC96": [
+        "ENC96-X02",
+        "ENC96-L02",
+        "ENC96-L06"
+      ],
+      "leadDefault": "ENC96-L06-R2"
+    },
+    "ownerRevisionValidation": "Integration/owner_timbre_revision.json",
+    "privateDonkCandidates": 3
+  },
+  "privateSamples": {
+    "status": "offline-renderer-tested-owner-listening-pending",
+    "catalog": "Presets/ENC96/sample_drums.json",
+    "donkCatalog": "Presets/ENC96/donk_bass.json",
+    "drumCandidates": 27,
+    "donkCandidates": 3,
+    "uniqueRequiredAssets": 25,
+    "privateAssetDistributionOnly": true,
+    "activeCatalogRequiresAvailabilityCheck": true,
+    "autoDefault": false,
+    "missingAssetPolicy": "fail closed",
+    "validation": "Integration/private_sample_validation.json",
+    "fullOfflineRendererValidated": true,
+    "vstHostValidated": false
+  },
+  "darkPercussion": {
+    "candidateCount": 21,
+    "newSynthModels": 11,
+    "wideSoftReclassified": true,
+    "originalIdsPreserved": true,
+    "ownerApproved": false,
+    "catalog": "Presets/ENC96/dark_percussion.json"
+  },
+  "catalogCounts": {
+    "stored": 224,
+    "active": 138,
+    "legacy": 124,
+    "archived": 86,
+    "newPrivateCandidates": 30,
+    "newV2Increment": 14
+  },
+  "manualV2": {
+    "status": "increment-offline-tested",
+    "references": 138,
+    "drumReferences": 49,
+    "approximate": 113,
+    "requiresDSP": 12,
+    "requiresAsset": 8,
+    "proposed": 5,
+    "additionalV2NamespacePresets": 4,
+    "newENC96Presets": 10,
+    "kitProfiles": 9,
+    "kitProfilesWithUnfilledVoice": 4,
+    "drumCalibration": "drumcal opt-in; phase integrated, T60, independent auxiliary envelopes, choke; no host parameter promise",
+    "sampleTransform": "Scripts/sample_transform_v2.py",
+    "audit": "Integration/manual_v2_recipe_audit.json",
+    "validation": "Integration/manual_v2_validation.json",
+    "ownerApprovedNew": 0
+  }
+}

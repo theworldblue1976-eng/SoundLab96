@@ -1,0 +1,257 @@
+{
+  "schema": "soundlab96.enc96.donk-bass.v1",
+  "presets": [
+    {
+      "id": "ENC96-DONK01",
+      "role": "bass",
+      "name": "DJ Kush Donk Original",
+      "type": "melodic",
+      "parameters": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        16000,
+        0,
+        1,
+        0.001,
+        0.1,
+        1,
+        0.035,
+        0,
+        0,
+        0.52,
+        0.5,
+        1,
+        0.005
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.1,
+        0,
+        0.025,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": "tonal_bass",
+      "clean": false,
+      "status": "owner-requested-source-candidate",
+      "requires_sample": true,
+      "sample_profile": {
+        "preset": "ENC96-DONK01",
+        "synth_gain": 0,
+        "layers": [
+          {
+            "sha256": "7efcc7faad6a0bbd54b8e9e93eaceaf2b64dd467789e896814d8a9d6ee9a6f3d",
+            "gain": 0.82,
+            "cents": 18.25,
+            "range": [
+              0,
+              127
+            ],
+            "velocity": [
+              1,
+              127
+            ],
+            "pan": 0
+          }
+        ]
+      },
+      "recommended_midi_range": [
+        35,
+        45
+      ],
+      "source_root_midi": 40,
+      "description": "Sample-only donk, no added oscillator; owner-supplied source"
+    },
+    {
+      "id": "ENC96-DONK02",
+      "role": "bass",
+      "name": "DJ Kush Donk Body",
+      "type": "melodic",
+      "parameters": [
+        2,
+        1,
+        0,
+        0,
+        0.45,
+        16000,
+        0,
+        1,
+        0.001,
+        0.1,
+        1,
+        0.035,
+        0,
+        0,
+        0.52,
+        0.5,
+        1,
+        0.005
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.1,
+        0,
+        0.025,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": "tonal_bass",
+      "clean": false,
+      "status": "owner-requested-source-candidate",
+      "requires_sample": true,
+      "sample_profile": {
+        "preset": "ENC96-DONK02",
+        "synth_gain": 0.14,
+        "layers": [
+          {
+            "sha256": "7efcc7faad6a0bbd54b8e9e93eaceaf2b64dd467789e896814d8a9d6ee9a6f3d",
+            "gain": 0.82,
+            "cents": 18.25,
+            "range": [
+              0,
+              127
+            ],
+            "velocity": [
+              1,
+              127
+            ],
+            "pan": 0
+          }
+        ]
+      },
+      "recommended_midi_range": [
+        35,
+        45
+      ],
+      "source_root_midi": 40,
+      "description": "Original one-shot with subtle optional synthesized body"
+    },
+    {
+      "id": "ENC96-DONK03",
+      "role": "bass",
+      "name": "DJ Kush Donk Alternate",
+      "type": "melodic",
+      "parameters": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        16000,
+        0,
+        1,
+        0.001,
+        0.1,
+        1,
+        0.035,
+        0,
+        0,
+        0.52,
+        0.5,
+        1,
+        0.005
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.1,
+        0,
+        0.025,
+        0,
+        0.1,
+        0,
+        2,
+        0.08,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": "tonal_bass",
+      "clean": false,
+      "status": "owner-requested-source-candidate",
+      "requires_sample": true,
+      "sample_profile": {
+        "preset": "ENC96-DONK03",
+        "synth_gain": 0,
+        "layers": [
+          {
+            "sha256": "d7f50f23d2c23384409dd2fdeef29f7cec0cf21a3c83c0859dc55e1c8a67604b",
+            "gain": 0.82,
+            "cents": 18.64,
+            "range": [
+              0,
+              127
+            ],
+            "velocity": [
+              1,
+              127
+            ],
+            "pan": 0
+          }
+        ]
+      },
+      "recommended_midi_range": [
+        35,
+        45
+      ],
+      "source_root_midi": 40,
+      "description": "Sample-only donk, no added oscillator; owner-supplied source"
+    }
+  ]
+}

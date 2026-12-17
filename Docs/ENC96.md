@@ -1,0 +1,25 @@
+# ENC96 source candidates, first increment
+The legacy 124-entry catalog remains unchanged. The separate 20-entry bank is opt-in in the offline renderer; no sample files, private source text or audio are included. These are dry original settings, not finished or approved sounds.
+```
+python Renderer/render_midi.py --list-enc96
+```
+Choose an ID in the appropriate role, e.g. {"parts":{"bass":"ENC96-B03","arpeggio":"ENC96-L03","lead":"ENC96-L06","pad":"ENC96-P01"}}. Existing per-role effects, MIDI CCs and gate remain available. No new CC is assigned. No automatic gate or tape is applied.
+
+The voiceext record is positional, version 1 (see voice_extension_order in candidates.json). Phase is in turns, -1 retains clock-based phase; oscillator 1 uses the existing unison, oscillator 2 is a single centered voice using the same bandlimited waveform function. Fixed-phase mode suppresses clock drift, with centered phase for the center oscillator and sub. Secondary tuning is in semitones plus cents; primary tuning is in semitones. Filter A/D/S/R uses seconds and linear sustain; decay/release are exponential time to roughly 0.67% residual, not exact zero. Amp envelope remains the existing implementation. Pitch envelope decays exponentially in semitones; delayed vibrato is cents and Hz, PWM is a bipolar duty-cycle offset. PM uses a sine carrier, one sine modulator, ratio and initial radians with decaying index, velocity scaling, conservative high-frequency fade; not an alias-free or hardware claim. Noise is centered and low-pass filtered. Unity drive is a dry bypass only in voiceext mode. Other drive modes retain existing nonlinear stage. Filter release is limited by the amplitude envelope. Mono overlap uses existing legato semantics, not an independent accent/slide event. No complete modulation matrix, ring, granular, formant or multitap engine yet.
+
+Candidate records expose role, register, articulation, amp/filter envelopes, fixture data, existing macro contract, limitations and status. A candidate may have other musical uses but selection belongs to the caller. Chord and pad fixture data is not a requirement to generate dense chords. Existing role mapping remains strict. Patch recall in the VST is not implemented; the offline JSON and bank are the current candidate format.
+
+## Gates
+Before promoting any patch: render isolated and in context at 44.1/48/96 kHz, measure pitch, DC, clipping, peak/RMS/TP, alias residual, mono and phase, transients, tails, CPU/polyphony, repeatability, macro extrema and dry/wet comparisons at matched level; test kick/bass by note and phase. Compare unchanged legacy presets bit-for-bit, verify 8 stems and render diagnostics, then validate VST build/host recall. Never call candidate owner-approved without actual owner listening. See Integration/enc96_status.json for coverage and remaining engineering gaps.
+
+## Increment 2 — verified isolated core and antialiasing
+- Added immutable 11-level, 8192-sample saw wavetable bank, harmonic-limited octave crossfade and cubic interpolation; pulse uses two phase-shifted saws. Only opt-in ENC96 voices use it. Engine prepares the bank outside sample(); standalone Part callers should call prepareBandlimitedWaves() before realtime processing.
+- Hash-verified C++ source subset compiled locally. 60/60 isolated renders (20 patches × three sample rates), repeatable output, finite, unclipped and silent tails. No individual normalization. Dry peak 0.0216562–0.0623713; gain calibration still required. One eight-part legacy Core fixture matches baseline bit for bit at all three rates; not exhaustive factory regression.
+- 45 stationary coherent spectral probes at 65536 frames: worst off-harmonic energy saw -146.709 dB, pulse -147.291 dB, sine -151.076 dB. This does not certify modulated, moving PWM, PM or nonlinear/FX aliasing.
+- Reproduce with `cmake --build build --target sl96-enc96-core-test` then `python Tests/run_enc96_core.py build/sl96-enc96-core-test output` and `python Tests/enc96_spectral.py output`. The harness overrides note spacing/gates for rolling bass and long leads (see source); these are test fixtures, not changes to compositional policy. Test executable is a Core harness, not the SMF renderer. NumPy is needed for spectral analysis only.
+- Evidence: Integration/enc96_validation.json and Tests/enc96_metrics.csv / Tests/enc96_alias_metrics.csv. No owner approval. Do not promote the Sound pin yet.
+
+## Acid/details extension and curation
+See [ACID_DETAILS.md](ACID_DETAILS.md) for voicechar, 12 original candidates and active-vs-legacy catalog semantics. New recommendation code must use --list-active; explicit old IDs remain available. 32 total ENC96 candidates, 29 official IDs represented, zero approvals. Validation: Integration/acid_details_validation.json.
+
+Owner feedback correction supersedes the earlier lead default: see Docs/ACID_DETAILS.md and Integration/owner_timbre_revision.json. Active ENC96 count stays 32; 35 stored including three archived originals.

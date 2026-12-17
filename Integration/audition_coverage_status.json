@@ -1,0 +1,21 @@
+{
+  "schema": "soundlab96.audition-coverage-status.v2",
+  "protocolCommit": "764d7994e97b7d9e9480ef66b22994a1ee5f9875",
+  "inventoryBlob": "ed0fafdbde7cb13af0f7f488caadda4f85a17b6b",
+  "reuseAllowed": true,
+  "uniqueSeed": true,
+  "uniqueComposition": true,
+  "targetTracks": 110,
+  "targetStyles": 22,
+  "stored": 224,
+  "activeCandidates": 138,
+  "retired": 86,
+  "privateRequired": 30,
+  "withoutRequiredPrivateAssets": 108,
+  "eligibility": "not yet certified",
+  "eligibleCount": null,
+  "coveredCount": 0,
+  "tracksRendered": 0,
+  "scope": "Source inventory only. No arrangement, actual render or listening evidence. No quota of new instruments. Previous uniqueness/deficit estimates superseded.",
+  "strictReady": false
+}

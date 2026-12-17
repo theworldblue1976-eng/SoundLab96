@@ -1,0 +1,247 @@
+{
+  "schema": "soundlab96.v2.kits.v1",
+  "policy": "Opt-in approximate kits; explicit drum overrides win. No timing, velocity, mandatory layering, hidden bus gain or sample requirement. Unimplemented refs are omitted, not substituted.",
+  "kits": [
+    {
+      "id": "V2-KIT-PEAK",
+      "reference_page": 142,
+      "fixture_bpm": 136,
+      "recipe_ids": [
+        "V2-D-02",
+        "V2-D-19",
+        "V2-D-30",
+        "V2-D-35",
+        "V2-D-14",
+        "V2-D-47"
+      ],
+      "drums": {
+        "36": "ENC96-K01",
+        "38": "PERC96-snare-deep-dust",
+        "42": "ENC96-D01",
+        "51": "PERC96-ride-dark",
+        "75": "ENC96-D07"
+      },
+      "unimplemented_refs": [
+        "V2-D-14"
+      ],
+      "coverage": "approximate-optional",
+      "notes": "Wet-only rumble deliberately omitted; independent return is pending.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    },
+    {
+      "id": "V2-KIT-ACID",
+      "reference_page": 142,
+      "fixture_bpm": 140,
+      "recipe_ids": [
+        "V2-D-03",
+        "V2-D-16",
+        "V2-D-30",
+        "V2-D-28",
+        "V2-D-25",
+        "V2-D-46"
+      ],
+      "drums": {
+        "36": "ENC96-K02",
+        "38": "ENC96-D04",
+        "42": "ENC96-D01",
+        "46": "ENC96-D02",
+        "37": "PERC96-rim-wood"
+      },
+      "unimplemented_refs": [
+        "V2-D-46"
+      ],
+      "coverage": "approximate-optional",
+      "notes": "Fixed-frequency zap not implemented; no generic tom substitute.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    },
+    {
+      "id": "V2-KIT-MELODIC",
+      "reference_page": 142,
+      "fixture_bpm": 126,
+      "recipe_ids": [
+        "V2-D-05",
+        "V2-D-23",
+        "V2-D-27",
+        "V2-D-28",
+        "V2-D-42",
+        "V2-D-36"
+      ],
+      "drums": {
+        "36": "kick-round-sub",
+        "39": "ENC96-D03",
+        "42": "ENC96-D01",
+        "46": "ENC96-D02",
+        "60": "PERC96-bongo-mute",
+        "49": "crash-dark-long"
+      },
+      "unimplemented_refs": [],
+      "coverage": "approximate-optional",
+      "notes": "Existing darker legacy crash and rounded kick are references, not calibrated exact recipes.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    },
+    {
+      "id": "V2-KIT-DETROIT",
+      "reference_page": 142,
+      "fixture_bpm": 138,
+      "recipe_ids": [
+        "V2-D-04",
+        "V2-D-16",
+        "V2-D-27",
+        "V2-D-34",
+        "V2-D-25",
+        "V2-D-45"
+      ],
+      "drums": {
+        "36": "ENC96-K03",
+        "38": "ENC96-D04",
+        "42": "ENC96-D01",
+        "51": "PERC96-ride-dark",
+        "37": "PERC96-rim-wood",
+        "76": "V2-D-45"
+      },
+      "unimplemented_refs": [],
+      "coverage": "approximate-optional",
+      "notes": "Retains sparse modal bell and dark ride alternative.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    },
+    {
+      "id": "V2-KIT-HARDGROOVE",
+      "reference_page": 142,
+      "fixture_bpm": 144,
+      "recipe_ids": [
+        "V2-D-04",
+        "V2-D-22",
+        "V2-D-31",
+        "V2-D-32",
+        "V2-D-40",
+        "V2-D-41"
+      ],
+      "drums": {
+        "36": "ENC96-K03",
+        "39": "ENC96-D03",
+        "70": "PERC96-shaker-dust",
+        "69": "PERC96-shaker-short-grain",
+        "63": "PERC96-conga-open-hand",
+        "64": "PERC96-conga-low-hand"
+      },
+      "unimplemented_refs": [],
+      "coverage": "approximate-optional",
+      "notes": "Two membrane references; slap not exact and not a verified acoustic conga.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    },
+    {
+      "id": "V2-KIT-TRANCE-PSY",
+      "reference_page": 142,
+      "fixture_bpm": 146,
+      "recipe_ids": [
+        "V2-D-07",
+        "V2-D-06",
+        "V2-D-18",
+        "V2-D-29",
+        "V2-D-28",
+        "V2-D-39",
+        "V2-D-36"
+      ],
+      "drums": {
+        "36": "ENC96-K04",
+        "38": "ENC96-D04",
+        "42": "ENC96-D01",
+        "46": "ENC96-D02",
+        "50": "PERC96-tom-high-matte",
+        "49": "crash-dark-long"
+      },
+      "unimplemented_refs": [],
+      "coverage": "approximate-optional",
+      "notes": "Alternate kick ENC96-K02 can be selected explicitly for psy.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    },
+    {
+      "id": "V2-KIT-HOUSE",
+      "reference_page": 142,
+      "fixture_bpm": 126,
+      "recipe_ids": [
+        "V2-D-09",
+        "V2-D-10",
+        "V2-D-22",
+        "V2-D-31",
+        "V2-D-28",
+        "V2-D-26",
+        "V2-D-42"
+      ],
+      "drums": {
+        "36": "ENC96-K03",
+        "39": "ENC96-D03",
+        "70": "PERC96-shaker-dust",
+        "46": "ENC96-D02",
+        "37": "PERC96-rim-wood",
+        "60": "PERC96-bongo-mute"
+      },
+      "unimplemented_refs": [],
+      "coverage": "approximate-optional",
+      "notes": "Round warm kick; alternate longer reference kick-warm-long-tail.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    },
+    {
+      "id": "V2-KIT-MAKINA-BAKALAO",
+      "reference_page": 142,
+      "fixture_bpm": 160,
+      "recipe_ids": [
+        "V2-D-11",
+        "V2-D-12",
+        "V2-D-20",
+        "V2-D-33",
+        "V2-D-28",
+        "V2-D-48",
+        "V2-D-38"
+      ],
+      "drums": {
+        "36": "kick-tight-hardtrance",
+        "38": "ENC96-D04",
+        "42": "ENC96-D01",
+        "46": "ENC96-D02",
+        "45": "PERC96-tom-low-matte"
+      },
+      "unimplemented_refs": [
+        "V2-D-48"
+      ],
+      "coverage": "approximate-optional",
+      "notes": "Laser remains tonal detail ENC96-F03, not disguised drum; alternate kick-hard-attack explicit.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    },
+    {
+      "id": "V2-KIT-BUMPING",
+      "reference_page": 142,
+      "fixture_bpm": 150,
+      "recipe_ids": [
+        "V2-D-13",
+        "V2-D-23",
+        "V2-D-33",
+        "V2-D-28",
+        "V2-D-49",
+        "V2-D-25"
+      ],
+      "drums": {
+        "36": "ENC96-K02",
+        "39": "ENC96-D03",
+        "42": "ENC96-D01",
+        "46": "ENC96-D02",
+        "37": "PERC96-rim-wood"
+      },
+      "unimplemented_refs": [
+        "V2-D-49"
+      ],
+      "coverage": "approximate-optional",
+      "notes": "No fake scrape substitute; leaves room for private or synthetic donk.",
+      "approval": "pending-owner",
+      "requires_sample": false
+    }
+  ]
+}

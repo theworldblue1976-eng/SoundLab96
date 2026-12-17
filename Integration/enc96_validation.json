@@ -1,0 +1,162 @@
+{
+  "schema": "soundlab96.enc96.validation.v1",
+  "contract": "0.6.0 unchanged",
+  "baseline_commit": "4d5e1c784ee93ca38b2e8d28ada66a8d9f84387e",
+  "parent_commit": "e636dc1e53b8447f05833e0ab3b0d13c22446d05",
+  "source_blobs": {
+    "DSP/BandlimitedWave.hpp": "ded43c7ed1165c82b4c9c12fec511893c0246a51",
+    "DSP/Core.hpp": "920c2f57b2428a6ef95538364f208ba20c8cc1f5",
+    "DSP/VoiceExtension.hpp": "2f6a929d2a4e73bdcff8faf613be9b030aed92a8",
+    "Tests/enc96_core.cpp": "f9e91702149cf8ab72957168b5b7207bb88be5fa",
+    "Tests/enc96_legacy.cpp": "48c10fa595a13e0284d8c8544b79078acd10da40",
+    "Tests/enc96_spectral.py": "c77c6d92d5588f21d7893a7d038e3aea6be11646",
+    "Tests/run_enc96_core.py": "e38c7cc57d739d66b44633067f614cd504cf6d7c",
+    "Tests/enc96_metrics.csv": "cb5014b7097cfa5f7240a4703083e41a559dce27",
+    "Tests/enc96_alias_metrics.csv": "d695b931f746d37d507d0a651b420f93f04e31b9"
+  },
+  "candidate_parameter_source_blob": "e6431500327f0d6f74204e98d57303f0bbd2afcd",
+  "bank_tsv_sha256": "82b49772f15a8e95a2cf1836aeffd0d354f1ed90925455d1b7890b509ff76b52",
+  "metrics_sha256": "2cac8d04bd38e531e995ba1f51216cdfb546d9c8d8e5229b931cb5a88941f70b",
+  "spectral_metrics_sha256": "605d9d72c3b2b8df8974fae5a46fbc0163ca0ea3c5792605b01070de2250f4c8",
+  "test_environment": "Local Linux GCC C++17 -O3, hash-verified repository subset",
+  "isolated": {
+    "passed": 60,
+    "failed": 0,
+    "patches": 20,
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "output_gain": 0.5,
+    "normalization": false,
+    "peak_linear_range": [
+      0.0216562,
+      0.0623713
+    ],
+    "rms_linear_range": [
+      0.00210144,
+      0.0261367
+    ],
+    "mono_rms_ratio_range": [
+      0.916195,
+      1
+    ],
+    "absolute_dc_max": 5.51766e-18,
+    "tail_peak_max": 5.43149e-13,
+    "minimum_realtime_factor": 3.4171,
+    "timing_scope": "Two independent Parts plus verification and sample file I/O; not full engine CPU."
+  },
+  "stationary_spectrum": {
+    "probes": 45,
+    "fft_frames": 65536,
+    "warmup_frames": 65536,
+    "bin_indices": [
+      261,
+      869,
+      4097,
+      8193,
+      12801
+    ],
+    "method": "Coherent stationary dry off-harmonic energy / harmonic energy, excluding DC; not modulated or nonlinear alias bound.",
+    "worst_off_harmonic_db": {
+      "saw": -146.709,
+      "pulse": -147.291,
+      "sine": -151.076
+    }
+  },
+  "legacy": {
+    "fixture": "Tests/enc96_legacy.cpp",
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "parts": 8,
+    "bit_identical": true,
+    "raw_sha256": "9e414e6b10b882fdd2c00805f5f303dca11f64e025c9f623d124f4504b27ed4e",
+    "scope": "One synthetic fixture with CC20/70/74/123; not exhaustive."
+  },
+  "owner_approved": 0,
+  "pending": [
+    "Full renderer and CTest build",
+    "VST3 and host recall",
+    "31 recipe implementations",
+    "Musical context and 8 stems via full renderer",
+    "Kick/bass validation across recipes and approved samples",
+    "Level calibration and listening",
+    "Modulated alias, nonlinearity and full macro/FX validation"
+  ],
+  "additional_source_blobs": {
+    "Tests/enc96_context.cpp": "3826444817fd3c887326fd4a11091c15a8cb9b94",
+    "Tests/enc96_phase.cpp": "d1c545bb32ce32df95178459d102fcf07ab19491",
+    "Tests/enc96_context_metrics.csv": "78f7be184fd08429206d2da3543261c8a45d5751",
+    "Tests/enc96_phase_metrics.csv": "e3e594c44a8fc93d7b161140624cbae87150d2b1",
+    "Tests/enc96_context_events.csv": "59fd6b833a50c1eef270edb095baca028c1d4b7c",
+    "DSP/DrumKit.hpp": "aa9412ed54ecc6a4894016ce14255c6d6026e470",
+    "DSP/Transitions.hpp": "ea72735989a8cc3b471bfc224ffa9a1ef94ddef6"
+  },
+  "context": {
+    "sample_rate": 48000,
+    "bpm": 146,
+    "bars": 8,
+    "frames": 775233,
+    "parts": [
+      "B04",
+      "P02",
+      "L06",
+      "L03",
+      "P01",
+      null,
+      null,
+      "existing synthetic DrumKit"
+    ],
+    "peak": 0.164169,
+    "rms": 0.0215987,
+    "tail_peak": 1.19557e-38,
+    "dropped": 0,
+    "missing": 0,
+    "seconds": 1.82945,
+    "stem_sum_float_error": 1.4901161e-8,
+    "scope": "Direct Core and DrumKit, no FX or complete renderer",
+    "wav_sha256": "c600151c82e50c4d3e47916e6328616b41dd2bba3448446add65452861ee3956",
+    "midi_sha256": "f90924b3d01c63e7f20964578a32008751aa1a070fb761f45bbbc52fe8d6424e",
+    "archive_sha256": "5725473aea57c5442ffd1c9aa4b37c35c01580b5558ad61b7ec7294fe51259ba"
+  },
+  "kick_bass": {
+    "cases": 144,
+    "patch": "ENC96-B04",
+    "kick": "existing synthetic DrumKit",
+    "rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "notes": [
+      33,
+      36,
+      40,
+      45
+    ],
+    "phase_turns": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "offset_ms": [
+      -10,
+      0,
+      10
+    ],
+    "correlation_range": [
+      -0.430118,
+      0.505347
+    ],
+    "mix_peak_range": [
+      0.0907399,
+      0.1461
+    ],
+    "scope": "Single-hit overlap diagnostic; not approved sample or optimal phase search."
+  }
+}

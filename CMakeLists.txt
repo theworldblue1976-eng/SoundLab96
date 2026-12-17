@@ -28,3 +28,66 @@ add_test(NAME drum_sample COMMAND sl96-drum-sample-test)
 add_executable(sl96-layer-test Tests/layers.cpp)
 target_link_libraries(sl96-layer-test PRIVATE soundlab)
 add_test(NAME layers COMMAND sl96-layer-test)
+
+add_executable(sl96-transitions-test Tests/transitions.cpp)
+target_link_libraries(sl96-transitions-test PRIVATE soundlab)
+add_test(NAME transitions COMMAND sl96-transitions-test)
+
+add_executable(sl96-automation-test Tests/automation.cpp)
+target_link_libraries(sl96-automation-test PRIVATE soundlab)
+add_test(NAME automation COMMAND sl96-automation-test)
+
+add_executable(sl96-expression-test Tests/expression.cpp)
+target_link_libraries(sl96-expression-test PRIVATE soundlab)
+add_test(NAME expression COMMAND sl96-expression-test)
+
+add_executable(sl96-eq-macros-test Tests/eq_macros.cpp)
+target_link_libraries(sl96-eq-macros-test PRIVATE soundlab)
+add_test(NAME eq_macros COMMAND sl96-eq-macros-test)
+
+add_executable(sl96-tape-test Tests/tape.cpp)
+target_link_libraries(sl96-tape-test PRIVATE soundlab)
+add_test(NAME tape COMMAND sl96-tape-test)
+
+add_executable(sl96-gate-test Tests/gate.cpp)
+target_link_libraries(sl96-gate-test PRIVATE soundlab)
+add_test(NAME gate COMMAND sl96-gate-test)
+
+add_executable(sl96-voice-extension-test Tests/voice_extension.cpp)
+target_link_libraries(sl96-voice-extension-test PRIVATE soundlab)
+add_test(NAME voice_extension COMMAND sl96-voice-extension-test)
+
+add_executable(sl96-enc96-core-test Tests/enc96_core.cpp)
+target_link_libraries(sl96-enc96-core-test PRIVATE soundlab)
+add_executable(sl96-enc96-legacy-probe Tests/enc96_legacy.cpp)
+target_link_libraries(sl96-enc96-legacy-probe PRIVATE soundlab)
+
+add_executable(sl96-enc96-context Tests/enc96_context.cpp)
+target_link_libraries(sl96-enc96-context PRIVATE soundlab)
+add_executable(sl96-enc96-phase Tests/enc96_phase.cpp)
+target_link_libraries(sl96-enc96-phase PRIVATE soundlab)
+
+add_executable(sl96-acid-details-test Tests/acid_details.cpp)
+target_link_libraries(sl96-acid-details-test PRIVATE soundlab)
+add_executable(sl96-acid-details-context Tests/acid_details_context.cpp)
+target_link_libraries(sl96-acid-details-context PRIVATE soundlab)
+
+# Optional V2 offline component probes; generate fixture TSVs with Tests/v2_make_banks.py.
+add_executable(sl96-v2-drum-test Tests/v2_calibrated_drum.cpp)
+target_link_libraries(sl96-v2-drum-test PRIVATE soundlab)
+add_executable(sl96-v2-phase-test Tests/v2_phase.cpp)
+target_link_libraries(sl96-v2-phase-test PRIVATE soundlab)
+
+add_executable(sl96-audition-p0-drive Tests/audition_p0_drive.cpp)
+target_link_libraries(sl96-audition-p0-drive PRIVATE soundlab)
+add_test(NAME audition_p0_drive COMMAND sl96-audition-p0-drive)
+
+add_executable(sl96-audition-p0-dynamic Tests/audition_p0_dynamic.cpp)
+target_link_libraries(sl96-audition-p0-dynamic PRIVATE soundlab)
+
+add_executable(sl96-kick-rumble-test Tests/kick_rumble.cpp)
+target_link_libraries(sl96-kick-rumble-test PRIVATE soundlab)
+add_test(NAME kick_rumble COMMAND sl96-kick-rumble-test)
+
+add_executable(sl96-rumble-stem Renderer/rumble_stem.cpp)
+target_link_libraries(sl96-rumble-stem PRIVATE soundlab)

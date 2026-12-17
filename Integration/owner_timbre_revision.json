@@ -1,0 +1,62 @@
+{
+  "schema": "soundlab96.owner-timbre-revision.v1",
+  "base_commit": "4980c3befc3cfe24a3c5b4cb9523950496c28131",
+  "owner_feedback": "ENC96-X02 no suena y no me convencen ENC96-L02 y ENC96-L06",
+  "archive_map": {
+    "ENC96-X02": "ENC96-X02-R2",
+    "ENC96-L02": "ENC96-L02-R2",
+    "ENC96-L06": "ENC96-L06-R2"
+  },
+  "owner_approved_new": 0,
+  "patch_count_total": 35,
+  "patch_count_active": 32,
+  "official_recipe_ids_represented": 29,
+  "active_legacy_references": 62,
+  "core_source_blob": "b912f4f983b8712557744bfafd35dfdfc7d562b5",
+  "new_patch_blob": "d6ca265c2e3e51cc312e0db407d860db0e905f9e",
+  "fixture_blob": "d0dde50c0f266ee39d3079f5c7226e5996f212e2",
+  "metrics_blob": "dcaf67a99220da2d6dcdd4f308541918f50b011f",
+  "metrics_sha256": "0cfa1d81e0363e6e0cf5a6539c14ce9fb62d097f53c7b763b3bc12937c0e8c97",
+  "bank_sha256": "24b228eac3f235478520d843965642e39d9467dca62eff673a33a331e7526fc4",
+  "cases": 45,
+  "new_revision_cases": 9,
+  "expressive_cases": 45,
+  "sample_rates": [
+    44100,
+    48000,
+    96000
+  ],
+  "previous_12_float_48k_byte_identical": true,
+  "policy_tests": 4,
+  "comparison_48k": [
+    {
+      "id": "ENC96-X02-R2",
+      "before_rms_dbfs": -54.3435,
+      "after_rms_dbfs": -34.6115,
+      "peak_dbfs": -16.0199,
+      "mono_rms_ratio": 1
+    },
+    {
+      "id": "ENC96-L02-R2",
+      "before_rms_dbfs": -46.3771,
+      "after_rms_dbfs": -32.3788,
+      "peak_dbfs": -16.1037,
+      "mono_rms_ratio": 0.951866
+    },
+    {
+      "id": "ENC96-L06-R2",
+      "before_rms_dbfs": -43.502,
+      "after_rms_dbfs": -33.5917,
+      "peak_dbfs": -20.9125,
+      "mono_rms_ratio": 0.963827
+    }
+  ],
+  "audition_archive_sha256": "7dfae3bbf06c0e1492fd16cebf22aa366dd8c52df80275e85e33befebe6be270",
+  "limits": [
+    "Original X02 WAV contained signal but very low RMS; exact user playback chain not inspected",
+    "Comparison uses same note sequence and durations, release tails may differ; optional A/B files level match original by constant gain over common duration",
+    "No independent perceptual quality or owner approval",
+    "Core only; no full SMF adapter or VST3 validation",
+    "No new context mix or modulation alias certification"
+  ]
+}

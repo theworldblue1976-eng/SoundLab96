@@ -1,0 +1,86 @@
+{
+  "schema": "soundlab96.manual-v2.validation.v1",
+  "base_commit": "c3616eb1d62f8de95043d1c26b59f1eba1173cfa",
+  "manual_commit": "edf324a66f7b29c61c4e3a65aef049106fa950d3",
+  "scope": "offline renderer and components; no JUCE/DAW/host validation; no listening approval",
+  "presets": [
+    "ENC96-K01",
+    "ENC96-K02",
+    "ENC96-K03",
+    "ENC96-K04",
+    "ENC96-D01",
+    "ENC96-D02",
+    "ENC96-D03",
+    "ENC96-D04",
+    "ENC96-D07",
+    "V2-D-45",
+    "ENC96-P03",
+    "V2-MK-01",
+    "V2-MK-02",
+    "V2-BP-01"
+  ],
+  "counts": {
+    "new_presets": 14,
+    "new_official_enc96": 10,
+    "official_enc96_covered": 39,
+    "official_enc96_total": 51,
+    "stored_catalog": 224,
+    "active_catalog": 138,
+    "private_sample_required": 30,
+    "owner_approved_new": 0
+  },
+  "recipe_audit": {
+    "approximate": 113,
+    "proposed": 5,
+    "requires-dsp": 12,
+    "requires-asset": 8
+  },
+  "drum_component": {
+    "cases": 90,
+    "sample_rates": [
+      44100,
+      48000,
+      96000
+    ],
+    "velocities": [
+      64,
+      96,
+      120
+    ],
+    "T60": "math envelope endpoint, not actual audio RT60",
+    "phase": "integral check within 1e-4 cycle",
+    "choke_ms": 6,
+    "ordinary_new_allocations_observed": 0
+  },
+  "offline": {
+    "isolated_cases": 56,
+    "matched_ab_pairs": 14,
+    "contexts": 2,
+    "kit_renders": 9,
+    "regression_bit_identical": 16,
+    "regression_bank_unique_wavs": 335,
+    "approved_render_hashes": 84,
+    "peak_match_dbfs": -9,
+    "phase_cases": 288,
+    "rate_diagnostic_cases": 18,
+    "sample_transform_unit_tests": 7,
+    "negative_kit_profile": "rejected unknown; explicit pad mapping override checked",
+    "peaks": "4x interpolation estimate, not certified true peak"
+  },
+  "limitations": [
+    "No full nonlinear/FX alias certification; high-rate diagnostic residual includes filter and discretization differences",
+    "Four kit configurations omit unsupported requested voice; ordinary unspecified pads retain old defaults",
+    "No new samples; no redistribution or authorization of external audio",
+    "No host VST3 testing or perceptual approval",
+    "No full CTest rerun; standalone g++ C++17 -O3 -DNDEBUG compiled renderer and fixtures"
+  ],
+  "metrics": {
+    "Tests/v2_context_metrics.csv": "7ac29de8d7f732e0e1095e87c5be46cb1cf3abed6bd745a8ca1a4016b918b8ab",
+    "Tests/v2_drum_metrics.csv": "f025a7443080fcac0a1e68a9914c078126ecece48a4665c0ba999d2cbd43a2f9",
+    "Tests/v2_isolated_metrics.csv": "279ceaf6637951ffac1326f03c1a655a1fd7df1c3091ab7d80cce62095bcaf1d",
+    "Tests/v2_kit_metrics.csv": "a539dd448f284ecba69b79818e181ec8abdbddf13d7f3039512691216fcfd995",
+    "Tests/v2_phase_metrics.csv": "991c5bc560561b324caf7078f98036b72951f277e95016a9bbaa7441bd0611f2",
+    "Tests/v2_rate_diagnostic.csv": "daec624dda1391ab2fc3ff07a1deb7490209210d1cbf3876407daf73400600b2",
+    "Tests/v2_regression.csv": "0781c4c7c751f890543482ea637e66f8362f63895c2baa67907077f12cac1367"
+  }
+}
