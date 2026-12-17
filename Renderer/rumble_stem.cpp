@@ -1,6 +1,8 @@
 #include "KickRumble.hpp"
 #include <fstream>
 #include <iostream>
+#include <string>
+#include <exception>
 #include <limits>
 #include <cstdint>
 int main(int argc,char** argv){
