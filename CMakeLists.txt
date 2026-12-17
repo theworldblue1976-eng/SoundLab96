@@ -108,8 +108,12 @@ add_test(NAME production_engine COMMAND sl96-production-engine-test)
 add_executable(sl96-catalog-bank-test Tests/catalog_bank.cpp)
 target_link_libraries(sl96-catalog-bank-test PRIVATE soundlab)
 
+add_executable(sl96-bank-edit-test Tests/bank_edit.cpp)
+target_link_libraries(sl96-bank-edit-test PRIVATE soundlab)
+add_test(NAME bank_edit COMMAND sl96-bank-edit-test)
+
 # Preserve regression assertions in Windows Release builds.
-foreach(target sl96-test sl96-drumtest sl96-drum-sample-test sl96-layer-test sl96-transitions-test sl96-automation-test sl96-expression-test sl96-eq-macros-test sl96-tape-test sl96-gate-test sl96-voice-extension-test sl96-audition-p0-drive sl96-kick-rumble-test sl96-production-engine-test)
+foreach(target sl96-bank-edit-test sl96-test sl96-drumtest sl96-drum-sample-test sl96-layer-test sl96-transitions-test sl96-automation-test sl96-expression-test sl96-eq-macros-test sl96-tape-test sl96-gate-test sl96-voice-extension-test sl96-audition-p0-drive sl96-kick-rumble-test sl96-production-engine-test)
   if(MSVC)
     target_compile_options(${target} PRIVATE /UNDEBUG)
   else()
