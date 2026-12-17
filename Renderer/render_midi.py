@@ -15,6 +15,7 @@ def catalog(include_enc96=False):
     out={}
     for filename,typ in (("trance100_melodic.tsv","melodic"),("trance100_drums.tsv","drum"),("trance_transitions.tsv","drum"),("clean_melodic.tsv","melodic"),("clean_drums.tsv","drum")):
         for line in (ROOT/"Presets"/filename).read_text().splitlines():
+            if not line.strip():continue
             role,name,params,extra=line.split("|")
             ident=role+"-"+name.lower().replace(" ","-")
             nums=[float(x) for x in params.split()]
@@ -104,7 +105,7 @@ def load_assets(manifest,approvals):
         if s["role_candidate"].startswith("tonal") and (not isinstance(root,int) or not 0<=root<=127):raise ValueError("approved tonal asset needs MIDI root")
         out[digest]={"path":p,"role":s["role_candidate"],"root":root,"loop":a.get("loop"),"sha256":digest}
     return out
-def make_bank(config,assets,profile=None,audit=None):
+def make_bank(config,assets,profile=None,audit=None,*,melodic_only=False):
     profile=profile or {}
     c=catalog(True); lines=[]; opts=[]; fxs=[]; used=[]
     policy=config.get("preset_policy",CURATED)
@@ -188,7 +189,12 @@ def make_bank(config,assets,profile=None,audit=None):
         if audit is not None:audit["parts"][str(i-1)]={"presetId":p["id"],"role":p["role"],"sourceRecord":p,"resolvedSpec":spec,"nativeParameters":lines[-1],"nativeFX":fxs[-1],"nativeOptions":opts[start:],"assetHashes":used[asset_start:]}
     lines.append(" ".join(map(str,[0,1,0,0,0,1000,0,1,.005,.1,0,.1,0,0,0,.5,0,.02])))
     fxs.append("0 0")
-    opts+=["fx "+" ".join(fxs),"kit"]
+    opts+=["fx "+" ".join(fxs)]
+    if melodic_only:
+        # Keep the exact seven resolved presets while leaving drums to RhythmLab.
+        if config.get("drums") or config.get("kit_profile"):raise ValueError("melodic bank cannot bind a drum kit")
+        return "\n".join(lines+opts)+"\n",used
+    opts.append("kit")
     kit_overrides={}
     if "kit_profile" in config:
         kits=v2_kit_catalog(c)
@@ -267,3 +273,4 @@ def main():
         bundle=Path(a.bundle);a.manifest=bundle/"Bank"/"sample_bank.json";a.approvals=bundle/"approvals.json";a.profile=bundle/"hybrid100.json"
     print(json.dumps(render(a.binary,a.midi,json.loads(Path(a.config).read_text()) if a.config else {},a.out,a.rate,a.manifest,a.approvals,a.stems,json.loads(a.channel_map) if a.channel_map else None,json.loads(Path(a.profile).read_text()) if a.profile else None,json.loads(Path(a.trace_context).read_text()) if a.trace_context else None,a.trace_out,a.pcm_bits),indent=2))
 if __name__=="__main__":main()
+
