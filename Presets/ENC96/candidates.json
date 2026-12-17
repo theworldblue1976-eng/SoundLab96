@@ -1973,6 +1973,202 @@
       ],
       "origin": "Original parameter candidate; no external assets",
       "validation_ref": "Integration/enc96_validation.json"
+    },
+    {
+      "id": "ENC96-SUB-A",
+      "name": "Pure Pulse",
+      "role": "bass",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        16000,
+        0,
+        1,
+        0.001,
+        0.32,
+        0,
+        0.026,
+        0,
+        0,
+        0.95,
+        0.5,
+        1,
+        0.005
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.1,
+        0,
+        0.025,
+        0,
+        0.1,
+        0,
+        2,
+        0.105,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "owner-selected-reference-native-audition-pending",
+      "register_midi": [
+        28,
+        40
+      ],
+      "articulation": "short separated hits",
+      "mono": true,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.001,
+        "decay": 0.32,
+        "sustain": 0,
+        "release": 0.026
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.1,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "fx_policy": "dry-first; optional existing effects not calibrated",
+      "test_clip": {
+        "bpm": 148,
+        "notes": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "velocity": 127,
+        "gate_beats": 0.4144
+      },
+      "limitations": [
+        "Native filter, DC removal and note release differ from the offline reference",
+        "Use separated notes for phase reset"
+      ],
+      "origin": "Lab96 Contra ABCD A (2026-12-17), original synthesis",
+      "validation_ref": "Docs/ContraAC.md",
+      "owner_feedback": "reference favorite"
+    },
+    {
+      "id": "ENC96-SUB-C",
+      "name": "Hollow PM",
+      "role": "bass",
+      "type": "melodic",
+      "version": 1,
+      "parameters": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        16000,
+        0,
+        1,
+        0.001,
+        0.32,
+        0,
+        0.026,
+        0,
+        0,
+        0.831,
+        0.5,
+        1,
+        0.005
+      ],
+      "voice_extension": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0.001,
+        0.1,
+        0,
+        0.025,
+        0,
+        0.1,
+        2,
+        2,
+        0.105,
+        0,
+        0.4,
+        0,
+        5,
+        0.15,
+        0,
+        1600
+      ],
+      "fx": [
+        0,
+        0
+      ],
+      "sample_role": null,
+      "clean": false,
+      "status": "owner-selected-reference-native-audition-pending",
+      "register_midi": [
+        28,
+        40
+      ],
+      "articulation": "short separated hits",
+      "mono": true,
+      "unison": 1,
+      "amp_seconds": {
+        "attack": 0.001,
+        "decay": 0.32,
+        "sustain": 0,
+        "release": 0.026
+      },
+      "filter_seconds": {
+        "attack": 0.001,
+        "decay": 0.1,
+        "sustain": 0,
+        "release": 0.025
+      },
+      "pitch_semitones": 0,
+      "macros_contract": "0.6.0-existing",
+      "fx_policy": "dry-first; optional existing effects not calibrated",
+      "test_clip": {
+        "bpm": 148,
+        "notes": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "velocity": 127,
+        "gate_beats": 0.4144
+      },
+      "limitations": [
+        "Native filter, DC removal and note release differ from the offline reference",
+        "Use separated notes for phase reset"
+      ],
+      "origin": "Lab96 Contra ABCD C (2026-12-17), original synthesis",
+      "validation_ref": "Docs/ContraAC.md",
+      "owner_feedback": "retain reference, refine separately"
     }
   ]
 }
