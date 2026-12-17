@@ -3,6 +3,7 @@
 #include <cmath>
 #include <cstdint>
 #include <fstream>
+#include <filesystem>
 #include <stdexcept>
 #include <vector>
 #include <string>
@@ -19,7 +20,7 @@ inline uint32_t le(const std::vector<unsigned char>& b,size_t at,unsigned n){
 }
 inline Sample loadPCM(const std::string& path,int rootNote=60){
     if(rootNote<0||rootNote>127)throw std::invalid_argument("Invalid root note");
-    std::ifstream in(path,std::ios::binary|std::ios::ate);
+    std::ifstream in(std::filesystem::u8path(path),std::ios::binary|std::ios::ate);
     if(!in)throw std::runtime_error("WAV not found");
     auto sz=in.tellg();if(sz<44||sz>64*1024*1024)throw std::runtime_error("Invalid WAV size");
     std::vector<unsigned char> b(static_cast<size_t>(sz));
@@ -75,3 +76,4 @@ struct Voice {
 private:bool ignoreOff=false;
 };
 } // namespace soundlab96
+
