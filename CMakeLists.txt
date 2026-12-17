@@ -91,3 +91,12 @@ add_test(NAME kick_rumble COMMAND sl96-kick-rumble-test)
 
 add_executable(sl96-rumble-stem Renderer/rumble_stem.cpp)
 target_link_libraries(sl96-rumble-stem PRIVATE soundlab)
+
+add_executable(sl96-wav-pcm-test Tests/wav_pcm.cpp)
+target_link_libraries(sl96-wav-pcm-test PRIVATE soundlab)
+if(MSVC)
+  target_compile_options(sl96-wav-pcm-test PRIVATE /UNDEBUG)
+else()
+  target_compile_options(sl96-wav-pcm-test PRIVATE -UNDEBUG)
+endif()
+add_test(NAME wav_pcm COMMAND sl96-wav-pcm-test)
