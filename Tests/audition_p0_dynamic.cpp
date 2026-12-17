@@ -17,7 +17,7 @@ int main(int argc,char** argv){
  sl96::ExtensionState e;e.reset(p,96);sl96::CleanDrive drive;
  if(mode=="pwm")sl96::prepareBandlimitedWaves();
  double phase=0;
- auto sine=[](int,double ph,double,double){return std::sin(tau*ph);};
+ auto sine=[tau](int,double ph,double,double){return std::sin(tau*ph);};
  for(int n=0;n<sr*2;++n){
   const double t=double(n)/sr;double y=0;
   if(mode=="pwm"){
