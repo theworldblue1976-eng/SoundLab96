@@ -214,7 +214,8 @@ def make_bank(config,assets,profile=None,audit=None):
             opts.append(" ".join(map(str,["drumcal",note,*p["drum_calibration"]])))
         if audit is not None:audit["drums"][str(note)]={"presetId":p["id"],"role":p["role"],"sourceRecord":p,"resolvedSpec":spec,"nativeOptions":opts[start:],"assetHashes":used[asset_start:]}
     return "\n".join(lines+opts)+"\n",used
-def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=None,channel_map=None,profile=None,trace_context=None,trace_out=None):
+def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=None,channel_map=None,profile=None,trace_context=None,trace_out=None,pcm_bits=16):
+    if pcm_bits not in (16,24):raise ValueError("unsupported PCM depth")
     if rate not in (44100,48000,96000):raise ValueError("tested rates only")
     if bool(manifest)!=bool(approvals):raise ValueError("manifest and approvals required together")
     if (trace_context is None)!=(trace_out is None):raise ValueError("trace_context and trace_out required together")
@@ -237,7 +238,7 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
     with tempfile.TemporaryDirectory() as td:
         p=Path(td);(p/"bank.txt").write_bytes(bank.encode("utf-8"));(p/"events.txt").write_bytes(("\n".join(" ".join(map(str,e)) for e in events)+"\n").encode("utf-8"))
         cmd=[str(Path(binary).resolve()),str(rate),str(p/"bank.txt"),str(p/"events.txt")]
-        r=render_and_publish(cmd,out,stems)
+        r=render_and_publish(cmd,out,stems,pcm_bits=pcm_bits)
     if audit is not None:finish_trace(trace,trace_out,out,stems,r.stdout)
     melodic_cc={1,7,10,12,13,*range(20,30),70,71,72,73,74,75,76,77,80,91,93,94,123}
     drum_cc={12,13,20,21,23,24,25,27,28,29,71,74,80,91,93,94}
@@ -247,11 +248,12 @@ def render(binary,midi,config,out,rate=44100,manifest=None,approvals=None,stems=
     for _,ch,typ,a,_ in events:
         if typ==11 and not supported(ch,a):
             key=f"{ch+1}:{a}";unsupported[key]=unsupported.get(key,0)+1
-    return {"render":r.stdout.splitlines()[0].strip(),"used_samples":used,"output":str(out),"automation_counts":counts,"unsupported_automation":unsupported}
+    return {"render":r.stdout.splitlines()[0].strip(),"used_samples":used,"output":str(out),"pcm_bits":pcm_bits,"automation_counts":counts,"unsupported_automation":unsupported}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--list",action="store_true");p.add_argument("--list-enc96",action="store_true");p.add_argument("--list-percussion",action="store_true");p.add_argument("--list-active",action="store_true");p.add_argument("--list-gates",action="store_true");p.add_argument("--list-v2-kits",action="store_true");p.add_argument("--binary");p.add_argument("--midi");p.add_argument("--config");p.add_argument("--out");p.add_argument("--rate",type=int,default=44100);p.add_argument("--manifest");p.add_argument("--approvals");p.add_argument("--stems");p.add_argument("--channel-map");p.add_argument("--profile",help="local hybrid factory preset mapping JSON");p.add_argument("--bundle",help="local factory bundle root with Bank/, approvals.json, hybrid100.json")
     p.add_argument("--trace-context",help="private JSON: trackId, style, seed, optional derived seeds")
     p.add_argument("--trace-out",help="private effective bank and exact usage trace JSON")
+    p.add_argument("--pcm-bits",type=int,choices=(16,24),default=16,help="24 for production stems; 16 preserves historical auditions")
     a=p.parse_args()
     if a.list_gates:print(json.dumps(gate_catalog(),indent=2));return
     if a.list_v2_kits:print(json.dumps(list(v2_kit_catalog().values()),indent=2));return
@@ -263,5 +265,5 @@ def main():
     if a.bundle:
         if a.manifest or a.approvals or a.profile:p.error("--bundle cannot be combined with --manifest, --approvals or --profile")
         bundle=Path(a.bundle);a.manifest=bundle/"Bank"/"sample_bank.json";a.approvals=bundle/"approvals.json";a.profile=bundle/"hybrid100.json"
-    print(json.dumps(render(a.binary,a.midi,json.loads(Path(a.config).read_text()) if a.config else {},a.out,a.rate,a.manifest,a.approvals,a.stems,json.loads(a.channel_map) if a.channel_map else None,json.loads(Path(a.profile).read_text()) if a.profile else None,json.loads(Path(a.trace_context).read_text()) if a.trace_context else None,a.trace_out),indent=2))
+    print(json.dumps(render(a.binary,a.midi,json.loads(Path(a.config).read_text()) if a.config else {},a.out,a.rate,a.manifest,a.approvals,a.stems,json.loads(a.channel_map) if a.channel_map else None,json.loads(Path(a.profile).read_text()) if a.profile else None,json.loads(Path(a.trace_context).read_text()) if a.trace_context else None,a.trace_out,a.pcm_bits),indent=2))
 if __name__=="__main__":main()
