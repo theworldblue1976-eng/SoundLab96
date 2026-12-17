@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.wav
+*.mp3
+*.pyc
+Examples/private-trance/

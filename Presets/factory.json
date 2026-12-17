@@ -1,0 +1,692 @@
+[
+  {
+    "id": "sl96-classic_saw",
+    "name": "Classic Saw",
+    "category": "lead",
+    "style": "trance remember",
+    "character": "classic_saw",
+    "profile": "Digital Analog",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.25,
+    "modulation": {
+      "filter_env_octaves": 0.2,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "lead",
+      "classic_saw",
+      "original"
+    ],
+    "parameters": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      5500,
+      0.12,
+      1,
+      0.012,
+      0.3,
+      0.85,
+      0.18,
+      0.2,
+      0,
+      0.25,
+      0.5,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-warm_saw",
+    "name": "Warm Saw",
+    "category": "lead",
+    "style": "trance remember",
+    "character": "warm_saw",
+    "profile": "Vintage Poly",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.24,
+    "modulation": {
+      "filter_env_octaves": 0.8,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "lead",
+      "warm_saw",
+      "original"
+    ],
+    "parameters": [
+      0,
+      2,
+      3,
+      7,
+      0.14,
+      3100,
+      0.18,
+      1.3,
+      0.018,
+      0.4,
+      0.78,
+      0.28,
+      0.8,
+      0.55,
+      0.24,
+      0.5,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-supersaw",
+    "name": "Supersaw",
+    "category": "lead",
+    "style": "trance remember",
+    "character": "supersaw",
+    "profile": "Classic Supersaw",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.2,
+    "modulation": {
+      "filter_env_octaves": 0.4,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "lead",
+      "supersaw",
+      "original"
+    ],
+    "parameters": [
+      0,
+      7,
+      0,
+      19,
+      0.08,
+      4200,
+      0.15,
+      1,
+      0.035,
+      0.45,
+      0.82,
+      0.4,
+      0.4,
+      0.9,
+      0.2,
+      0.5,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-rolling",
+    "name": "Rolling",
+    "category": "bass",
+    "style": "trance remember",
+    "character": "rolling",
+    "profile": "Analog Mono",
+    "recommended_notes": [
+      28,
+      55
+    ],
+    "output_gain": 0.27,
+    "modulation": {
+      "filter_env_octaves": 2.1,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "bass",
+      "rolling",
+      "original"
+    ],
+    "parameters": [
+      0,
+      1,
+      3,
+      0,
+      0.4,
+      900,
+      0.28,
+      1.4,
+      0.004,
+      0.13,
+      0.28,
+      0.07,
+      2.1,
+      0,
+      0.27,
+      0.5,
+      1,
+      0.025
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-deep",
+    "name": "Deep",
+    "category": "bass",
+    "style": "trance remember",
+    "character": "deep",
+    "profile": "Analog Mono",
+    "recommended_notes": [
+      28,
+      55
+    ],
+    "output_gain": 0.3,
+    "modulation": {
+      "filter_env_octaves": 0.3,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "bass",
+      "deep",
+      "original"
+    ],
+    "parameters": [
+      2,
+      1,
+      0,
+      0,
+      0.45,
+      550,
+      0.12,
+      1.1,
+      0.008,
+      0.2,
+      0.7,
+      0.12,
+      0.3,
+      0,
+      0.3,
+      0.5,
+      1,
+      0.025
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-offbeat",
+    "name": "Offbeat",
+    "category": "bass",
+    "style": "trance remember",
+    "character": "offbeat",
+    "profile": "Analog Mono",
+    "recommended_notes": [
+      28,
+      55
+    ],
+    "output_gain": 0.24,
+    "modulation": {
+      "filter_env_octaves": 1.5,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "bass",
+      "offbeat",
+      "original"
+    ],
+    "parameters": [
+      1,
+      1,
+      3,
+      0,
+      0.45,
+      800,
+      0.15,
+      1.5,
+      0.004,
+      0.18,
+      0.5,
+      0.09,
+      1.5,
+      0,
+      0.24,
+      0.38,
+      1,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-acid",
+    "name": "Acid",
+    "category": "acid",
+    "style": "trance remember",
+    "character": "acid",
+    "profile": "Acid approximation",
+    "recommended_notes": [
+      28,
+      55
+    ],
+    "output_gain": 0.19,
+    "modulation": {
+      "filter_env_octaves": 3.8,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "acid",
+      "acid",
+      "original"
+    ],
+    "parameters": [
+      0,
+      1,
+      3,
+      0,
+      0.03,
+      490,
+      0.92,
+      2,
+      0.003,
+      0.16,
+      0.3,
+      0.08,
+      3.8,
+      0,
+      0.19,
+      0.5,
+      1,
+      0.075
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-pad",
+    "name": "Pad",
+    "category": "pad",
+    "style": "trance remember",
+    "character": "pad",
+    "profile": "Warm Poly",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.13,
+    "modulation": {
+      "filter_env_octaves": 0.7,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "pad",
+      "pad",
+      "original"
+    ],
+    "parameters": [
+      0,
+      3,
+      3,
+      13,
+      0.1,
+      1100,
+      0.22,
+      1,
+      0.6,
+      1.1,
+      0.83,
+      1.6,
+      0.7,
+      0.85,
+      0.13,
+      0.5,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-strings",
+    "name": "Strings",
+    "category": "pad",
+    "style": "trance remember",
+    "character": "strings",
+    "profile": "Warm Poly",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.13,
+    "modulation": {
+      "filter_env_octaves": 0.3,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "pad",
+      "strings",
+      "original"
+    ],
+    "parameters": [
+      1,
+      3,
+      0,
+      11,
+      0.05,
+      2600,
+      0.12,
+      1,
+      0.42,
+      0.8,
+      0.9,
+      1.3,
+      0.3,
+      0.85,
+      0.13,
+      0.42,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-dutch",
+    "name": "Dutch",
+    "category": "lead",
+    "style": "trance remember",
+    "character": "dutch",
+    "profile": "Classic Supersaw",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.22,
+    "modulation": {
+      "filter_env_octaves": 0.7,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "lead",
+      "dutch",
+      "original"
+    ],
+    "parameters": [
+      0,
+      3,
+      0,
+      9,
+      0.12,
+      3400,
+      0.25,
+      1.15,
+      0.016,
+      0.28,
+      0.78,
+      0.32,
+      0.7,
+      0.75,
+      0.22,
+      0.5,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-dark",
+    "name": "Dark",
+    "category": "lead",
+    "style": "trance remember",
+    "character": "dark",
+    "profile": "Dark Virtual Analog",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.21,
+    "modulation": {
+      "filter_env_octaves": 1.2,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "lead",
+      "dark",
+      "original"
+    ],
+    "parameters": [
+      1,
+      2,
+      3,
+      10,
+      0.15,
+      1900,
+      0.48,
+      1.5,
+      0.018,
+      0.24,
+      0.75,
+      0.24,
+      1.2,
+      0.6,
+      0.21,
+      0.33,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-arp",
+    "name": "Arp",
+    "category": "arpeggio",
+    "style": "trance remember",
+    "character": "arp",
+    "profile": "Digital Analog",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.16,
+    "modulation": {
+      "filter_env_octaves": 1.6,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "arpeggio",
+      "arp",
+      "original"
+    ],
+    "parameters": [
+      0,
+      2,
+      0,
+      5,
+      0.05,
+      2200,
+      0.3,
+      1,
+      0.005,
+      0.14,
+      0.3,
+      0.14,
+      1.6,
+      0.55,
+      0.16,
+      0.5,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-pluck",
+    "name": "Pluck",
+    "category": "details",
+    "style": "trance remember",
+    "character": "pluck",
+    "profile": "Digital Analog",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.19,
+    "modulation": {
+      "filter_env_octaves": 1.5,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "details",
+      "pluck",
+      "original"
+    ],
+    "parameters": [
+      3,
+      1,
+      0,
+      0,
+      0,
+      2700,
+      0.35,
+      1,
+      0.003,
+      0.12,
+      0.05,
+      0.18,
+      1.5,
+      0,
+      0.19,
+      0.5,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-hoover_candidate",
+    "name": "Hoover Candidate",
+    "category": "rave",
+    "style": "trance remember",
+    "character": "hoover_candidate",
+    "profile": "Rave approximation",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.19,
+    "modulation": {
+      "filter_env_octaves": 1.4,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "rave",
+      "hoover_candidate",
+      "original"
+    ],
+    "parameters": [
+      1,
+      7,
+      0,
+      28,
+      0.15,
+      2900,
+      0.5,
+      1.9,
+      0.018,
+      0.35,
+      0.7,
+      0.26,
+      1.4,
+      0.9,
+      0.19,
+      0.25,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  },
+  {
+    "id": "sl96-stab",
+    "name": "Stab",
+    "category": "chords",
+    "style": "trance remember",
+    "character": "stab",
+    "profile": "Vintage Poly",
+    "recommended_notes": [
+      45,
+      76
+    ],
+    "output_gain": 0.16,
+    "modulation": {
+      "filter_env_octaves": 1.8,
+      "velocity": true,
+      "modwheel": true
+    },
+    "tags": [
+      "chords",
+      "stab",
+      "original"
+    ],
+    "parameters": [
+      0,
+      2,
+      3,
+      12,
+      0.1,
+      1600,
+      0.38,
+      1.5,
+      0.006,
+      0.17,
+      0.18,
+      0.18,
+      1.8,
+      0.7,
+      0.16,
+      0.5,
+      0,
+      0.02
+    ],
+    "version": "0.1.0",
+    "provenance": "original manual candidate",
+    "validation": "numerical only; listening pending"
+  }
+]
