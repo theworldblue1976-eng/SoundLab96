@@ -1,3 +1,4 @@
+#include "PackageImport.h"
 // Optional JUCE 8 adapter. Not compiled in the current environment.
 #include <juce_audio_processors/juce_audio_processors.h>
 #include <juce_gui_basics/juce_gui_basics.h>
@@ -6,6 +7,9 @@
 #include "ProductionEngine.hpp"
 #include <filesystem>
 #include <cstdlib>
+#include "BankEdit.hpp"
+#include "ProductionLatency.hpp"
+#include <mutex>
 #include <memory>
 class SoundLabProcessor final : public juce::AudioProcessor {
 public:
@@ -15,6 +19,7 @@ public:
   for(int ch=0;ch<8;++ch)for(int k=0;k<4;++k)tapeValues[ch][k]=state.getRawParameterValue(tapeId(ch,k));
   for(int ch=0;ch<8;++ch){for(int k=0;k<2;++k)eqRateValues[ch][k]=state.getRawParameterValue(eqRateId(ch,k));for(int m=0;m<8;++m)phraseValues[ch][m]=state.getRawParameterValue(phraseId(ch,m));for(int b=0;b<5;++b)for(int k=0;k<8;++k)eqValues[ch][b][k]=state.getRawParameterValue(eqId(ch,b,k));}
  }
+ ~SoundLabProcessor()override{++editSerial;bankJobs.removeAllJobs(true,-1);}
  static std::string bankEnvironment(){const auto* p=std::getenv("LAB96_SOUND_PRESET_BANK");return p?p:"";}
  const juce::String getName()const override{return "Sound Lab 96";}
  bool acceptsMidi()const override{return true;} bool producesMidi()const override{return false;} bool isMidiEffect()const override{return false;}
@@ -22,23 +27,29 @@ public:
  int getNumPrograms()override{return 1;} int getCurrentProgram()override{return 0;} void setCurrentProgram(int)override{} const juce::String getProgramName(int)override{return "Default";} void changeProgramName(int,const juce::String&)override{}
  bool isBusesLayoutSupported(const BusesLayout& l)const override{return l.getMainOutputChannelSet()==juce::AudioChannelSet::stereo();}
  void prepareToPlay(double rate,int)override{
-  production.reset();productionReady=false;productionFrame=0;lastTempo=0;
-  if(!productionBank.empty()){
+  ++editSerial;editStage=0;currentRate=rate;production.reset();productionReady=false;productionFrame=0;lastTempo=0;
+  if(exact.load()){
    engine.reset();fx.clear();
    try{
     auto next=std::make_unique<sl96::ProductionEngine>(rate);
-    std::ifstream input(std::filesystem::u8path(productionBank));
+    auto text=bankCopy();
+    if(text.empty()){
+     std::ifstream source(std::filesystem::u8path(productionBank));
+     std::ostringstream data;data<<source.rdbuf();text=data.str();
+    }
+    std::istringstream input(text);
     if(!input||!next->load(input)||next->drumMode)throw std::runtime_error("Invalid melodic bank");
-    setLatencySamples(next->tapeActive?sl96::Tape::latency:0);
+    setLatencySamples(sl96::Tape::latency);productionDelay={};
+    {std::lock_guard lock(bankMutex);bankText=text;}
     production=std::move(next);productionReady=true;
-   }catch(const std::exception& e){juce::Logger::writeToLog("SoundLab production bank: "+juce::String(e.what()));setLatencySamples(0);}
+   }catch(const std::exception& e){juce::Logger::writeToLog("SoundLab production bank: "+juce::String(e.what()));setLatencySamples(sl96::Tape::latency);}
    return;
   }
   engine=std::make_unique<sl96::Engine>(rate);fx.clear();for(int i=0;i<8;++i){fx.emplace_back(rate);auto& t=fx.back().tape;t.set(tapeValues[i][0]->load(),tapeValues[i][1]->load(),tapeValues[i][2]->load(),tapeValues[i][3]->load(),true);}setLatencySamples(sl96::Tape::latency);for(auto& x:lastGate)x.fill(-1.f);for(size_t i=0;i<smooth.size();++i){smooth[i].reset(rate,.025);smooth[i].setCurrentAndTargetValue(values[i]->load());}for(auto& channel:lastPhrase)channel.fill(-1.f);for(auto& channel:lastEQ)for(auto& band:channel)band.fill(-999.f);activeMulti=false;}
- void releaseResources()override{production.reset();productionReady=false;engine.reset();fx.clear();}
+ void releaseResources()override{++editSerial;currentRate=0;production.reset();productionReady=false;engine.reset();fx.clear();}
  void processBlock(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi)override{
   juce::ScopedNoDenormals noDenormals;audio.clear();
-  if(!productionBank.empty()){processProduction(audio,midi);return;}
+  if(exact.load()){processProduction(audio,midi);return;}
   if(!engine||audio.getNumChannels()<2)return;
   bool multi=values[7]->load()>.5f;
   if(multi!=activeMulti){for(int ch=0;ch<8;++ch)engine->event(ch,11,123,0);activeMulti=multi;}
@@ -66,24 +77,169 @@ public:
    double a=0,b=0;for(int c=0;c<(multi?8:1);++c){double x=0,y=0;engine->parts[c].sample(x,y);fx[c].controlled(x,y,engine->parts[c].automation);a+=x;b+=y;}l[n]=float(sl96::clamp(a*.5,-1.,1.));r[n]=float(sl96::clamp(b*.5,-1.,1.));
   }midi.clear();
  }
- bool hasEditor()const override{return true;} juce::AudioProcessorEditor* createEditor()override{
-  if(productionBank.empty())return new juce::GenericAudioProcessorEditor(*this);
-  class BankEditor final:public juce::AudioProcessorEditor,private juce::Timer{
-   public:BankEditor(SoundLabProcessor& p):AudioProcessorEditor(p),processor(p){
-    setSize(440,160);addAndMakeVisible(info);info.setJustificationType(juce::Justification::centred);info.setColour(juce::Label::textColourId,juce::Colours::white);startTimerHz(8);
-   }
-   void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff21180b));g.setColour(juce::Colour(0xffffad27));g.fillRect(12,12,getWidth()-24,3);}
-   void resized()override{info.setBounds(getLocalBounds().reduced(22));}
-   private:void timerCallback()override{info.setText(processor.productionReady.load()?"SOUND LAB 96 — Effective production bank\nMIDI channels 1–8 · native preset / MIDI CC\nLegacy macro panel is not applied in exact mode":"SOUND LAB 96 — Bank unavailable\nCheck LAB96_SOUND_PRESET_BANK and restart host",juce::dontSendNotification);}
-   SoundLabProcessor& processor;juce::Label info;
-  };return new BankEditor(*this);
+ bool hasEditor()const override{return true;}
+ juce::AudioProcessorEditor* createEditor()override{
+  class HostEditor final:public juce::AudioProcessorEditor,private juce::Timer{
+   public:
+    HostEditor(SoundLabProcessor& p):AudioProcessorEditor(p),processor(p){
+     addAndMakeVisible(open);open.setButtonText("Open LAB96");
+     open.onClick=[this]{
+      chooser=std::make_unique<juce::FileChooser>("Open LAB96",juce::File{},"*.lab96");
+      juce::Component::SafePointer<HostEditor> safe(this);
+      chooser->launchAsync(juce::FileBrowserComponent::openMode|juce::FileBrowserComponent::canSelectFiles,
+        [safe](const juce::FileChooser& f){
+         if(safe!=nullptr&&f.getResult().existsAsFile())safe->processor.importPackage(f.getResult());
+        });
+     };
+     rebuild();startTimerHz(5);
+    }
+    void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff12180d));g.setColour(juce::Colour(0xffdaff00));
+     g.drawText("SOUND LAB 96",18,0,180,40,juce::Justification::centredLeft);}
+    void resized()override{open.setBounds(getWidth()-185,4,175,32);if(body)body->setBounds(getLocalBounds().withTrimmedTop(40));}
+   private:
+    void rebuild(){
+     generation=processor.imported.load();body.reset(processor.createBody());
+     addAndMakeVisible(*body);setSize(juce::jmax(400,body->getWidth()),body->getHeight()+40);resized();
+    }
+    void timerCallback()override{
+     if(generation!=processor.imported.load())rebuild();
+     const auto stage=processor.editStage.load();open.setEnabled(stage!=1);
+     open.setButtonText(stage==1?"Working...":stage==2?"Retry LAB96":"Open LAB96");
+    }
+    SoundLabProcessor& processor;juce::TextButton open;int generation=-1;
+    std::unique_ptr<juce::AudioProcessorEditor> body;std::unique_ptr<juce::FileChooser> chooser;
+  };
+  return new HostEditor(*this);
  }
- void getStateInformation(juce::MemoryBlock& dst)override{if(auto xml=state.copyState().createXml())copyXmlToBinary(*xml,dst);}
- void setStateInformation(const void* data,int size)override{if(auto xml=getXmlFromBinary(data,size))if(xml->hasTagName(state.state.getType()))state.replaceState(juce::ValueTree::fromXml(*xml));}
+ void importPackage(juce::File f){
+  const auto serial=++editSerial;editStage=1;
+  bankJobs.addJob([this,f,serial]{
+   try{
+    auto file=lab96::exchange::open(f,true,[this,serial]{return editSerial.load()!=serial;});
+    auto text=file.loadFileAsString().toStdString();
+    sl96::BankEdit check(text);
+    if(editSerial.load()==serial)submit(std::move(text),true);
+   }catch(const std::exception&){if(editSerial.load()==serial)editStage=2;}
+  });
+ }
+ juce::AudioProcessorEditor* createBody(){
+  if(!exact.load())return new juce::GenericAudioProcessorEditor(*this);
+  class BankEditor final:public juce::AudioProcessorEditor,private juce::Timer{
+   public:
+    BankEditor(SoundLabProcessor& p):AudioProcessorEditor(p),processor(p){
+     addAndMakeVisible(info);addAndMakeVisible(role);addAndMakeVisible(revert);addAndMakeVisible(apply);
+     info.setColour(juce::Label::textColourId,juce::Colour(0xffdaff00));
+     role.addItemList(juce::StringArray{"1 Bass","2 Chords","3 Lead","4 Arpeggio","5 Pad","6 Acid","7 Details","8 Aux"},1);
+     role.setSelectedId(1,juce::dontSendNotification);
+     for(size_t i=0;i<42;++i){
+      auto& f=fields[i];auto& l=labels[i];
+      addAndMakeVisible(f);addAndMakeVisible(l);
+      l.setText(sl96::BankEdit::labels[i],juce::dontSendNotification);
+      l.setColour(juce::Label::textColourId,juce::Colours::white);
+      f.setInputRestrictions(32,"0123456789.-+eE");
+     }
+     revert.setButtonText("Revert");apply.setButtonText("Apply bank");
+     role.onChange=[this]{if(!store()){role.setSelectedId(part+1,juce::dontSendNotification);return;}
+        part=role.getSelectedId()-1;showPart();};
+     revert.onClick=[this]{reload();};
+     apply.onClick=[this]{if(store())processor.submit(model->text());};
+     setSize(870,600);reload();startTimerHz(6);
+    }
+    void paint(juce::Graphics& g)override{g.fillAll(juce::Colour(0xff12180d));g.setColour(juce::Colour(0xffdaff00));g.fillRect(18,57,getWidth()-36,2);}
+    void resized()override{
+     auto box=getLocalBounds().reduced(18);auto top=box.removeFromTop(34);
+     role.setBounds(top.removeFromLeft(155));apply.setBounds(top.removeFromRight(125));revert.setBounds(top.removeFromRight(98));info.setBounds(top);
+     box.removeFromTop(20);const int w=box.getWidth()/3,h=box.getHeight()/14;
+     for(int i=0;i<42;++i){
+      auto row=juce::Rectangle<int>(box.getX()+w*(i/14),box.getY()+h*(i%14),w,h).reduced(3);
+      labels[size_t(i)].setBounds(row.removeFromLeft(113));fields[size_t(i)].setBounds(row);
+     }
+    }
+   private:
+    void reload(){
+     try{model=std::make_unique<sl96::BankEdit>(processor.bankCopy());showPart();}
+     catch(const std::exception&){model.reset();info.setText("Waiting for valid bank",juce::dontSendNotification);}
+    }
+    void showPart(){
+     if(!model)return;
+     for(size_t i=0;i<42;++i){
+      auto value=model->fields.at(size_t(part))[i].value;
+      fields[i].setText(juce::String(value),false);fields[i].setEnabled(!value.empty());
+     }
+     invalid=false;
+    }
+    bool store(){
+     if(!model)return false;
+     auto copy=*model;
+     for(size_t i=0;i<42;++i)if(fields[i].isEnabled()){
+      auto v=fields[i].getText().toStdString();
+      if(v!=copy.fields[size_t(part)][i].value)try{copy.set(size_t(part),i,v);}
+      catch(const std::exception&){invalid=true;info.setText("Invalid "+labels[i].getText(),juce::dontSendNotification);return false;}
+     }
+     *model=std::move(copy);invalid=false;return true;
+    }
+    void timerCallback()override{
+     if(!model&&processor.productionReady.load())reload();
+     int stage=processor.editStage.load();apply.setEnabled(model!=nullptr&&stage!=1);
+     if(!invalid&&model)info.setText(stage==1?"Loading...":stage==2?"Bank rejected. Previous sound retained.":"SOUND LAB 96   /   Effective bank",juce::dontSendNotification);
+    }
+    SoundLabProcessor& processor;juce::Label info;juce::ComboBox role;juce::TextButton apply,revert;
+    std::array<juce::TextEditor,42> fields;std::array<juce::Label,42> labels;
+    std::unique_ptr<sl96::BankEdit> model;int part=0;bool invalid=false;
+  };
+  return new BankEditor(*this);
+ }
+ std::string bankCopy(){std::lock_guard lock(bankMutex);return bankText;}
+ void submit(std::string text,bool refresh=false){
+  const auto serial=++editSerial;
+  const auto rate=currentRate.load();
+  if(rate<=0){std::lock_guard lock(bankMutex);bankText=std::move(text);exact=true;editStage=0;if(refresh)++imported;return;}
+  editStage=1;
+  bankJobs.addJob([this,serial,rate,refresh,text=std::move(text)]{
+   try{
+    if(serial!=editSerial.load())return;
+    std::istringstream input(text);auto next=std::make_unique<sl96::ProductionEngine>(rate);
+    if(!next->load(input)||next->drumMode)throw std::runtime_error("Invalid bank");
+    {
+     const juce::CriticalSection::ScopedTryLockType guard(getCallbackLock());
+     if(!guard.isLocked())throw std::runtime_error("Audio device busy");
+     if(serial!=editSerial.load()||rate!=currentRate.load())return;
+     productionDelay={};
+     production.swap(next);productionFrame=0;lastTempo=0;exact=true;productionReady=true;
+    }
+    std::lock_guard lock(bankMutex);
+    if(serial==editSerial.load()){bankText=text;editStage=0;if(refresh)++imported;}
+   }catch(const std::exception&){if(serial==editSerial.load())editStage=2;}
+  });
+ }
+ void getStateInformation(juce::MemoryBlock& dst)override{
+  if(auto xml=state.copyState().createXml()){
+   const auto text=bankCopy();
+   if(!text.empty())xml->setAttribute("lab96BankV1",juce::Base64::toBase64(text.data(),text.size()));
+   copyXmlToBinary(*xml,dst);
+  }
+ }
+ void setStateInformation(const void* data,int size)override{
+  if(auto xml=getXmlFromBinary(data,size))if(xml->hasTagName(state.state.getType())){
+   if(xml->hasAttribute("lab96BankV1")){
+    auto encoded=xml->getStringAttribute("lab96BankV1");juce::MemoryOutputStream out;
+    if(encoded.length()>1400000||!juce::Base64::convertFromBase64(out,encoded))return;
+    std::string text(static_cast<const char*>(out.getData()),out.getDataSize());
+    try{sl96::BankEdit check(text);}catch(const std::exception&){return;}
+    xml->removeAttribute("lab96BankV1");submit(std::move(text),true);
+   }
+   state.replaceState(juce::ValueTree::fromXml(*xml));
+  }
+ }
 private:
  const std::string productionBank=bankEnvironment();
+ std::atomic<bool> exact{!productionBank.empty()};
+ std::atomic<double> currentRate{0};std::atomic<int> editStage{0},imported{0};
+ std::atomic<uint64_t> editSerial{0};std::mutex bankMutex;std::string bankText;
+ sl96::ProductionLatency productionDelay;
  std::unique_ptr<sl96::ProductionEngine> production;
  std::atomic<bool> productionReady{false};
+ juce::ThreadPool bankJobs{1};
  uint64_t productionFrame=0;int lastTempo=0;
  void processProduction(juce::AudioBuffer<float>& audio,juce::MidiBuffer& midi){
   if(!production||audio.getNumChannels()<2){midi.clear();return;}
@@ -99,6 +255,7 @@ private:
     if(ch<8&&(type==8||type==9||type==11||type==14))production->dispatch({productionFrame,ch,type,m.data[1],m.data[2]},productionFrame);
    }
    double a=0,b=0;for(int ch=0;ch<8;++ch){double x,y;production->samplePart(ch,x,y);a+=x;b+=y;}
+   productionDelay.process(a,b,production->tapeActive);
    l[n]=std::isfinite(a)?float(sl96::clamp(a,-1.,1.)):0.f;r[n]=std::isfinite(b)?float(sl96::clamp(b,-1.,1.)):0.f;
   }
   midi.clear();

@@ -32,7 +32,7 @@ def catalog(include_enc96=False):
             out[ident]={"id":ident,"role":role,"name":name,"type":typ,"parameters":nums,"fx":extra if typ=="melodic" else None,"sample_role":candidate,"status":"candidate","clean":filename.startswith("clean_")}
     if len(out)!=124: raise ValueError("expected 124 presets")
     if include_enc96:
-        for name,schema in (("candidates.json","soundlab96.enc96.candidates.v1"),("acid_details.json","soundlab96.enc96.acid-details.v1"),("donk_bass.json","soundlab96.enc96.donk-bass.v1"),("v2_tonal.json","soundlab96.v2-tonal.v1")):
+        for name,schema in (("video01.json","soundlab96.enc96.candidates.v1"),("candidates.json","soundlab96.enc96.candidates.v1"),("acid_details.json","soundlab96.enc96.acid-details.v1"),("donk_bass.json","soundlab96.enc96.donk-bass.v1"),("v2_tonal.json","soundlab96.v2-tonal.v1")):
             enc=json.loads((ROOT/"Presets"/"ENC96"/name).read_text())
             if enc.get("schema")!=schema:raise ValueError("unsupported ENC96 catalog")
             for p in enc["presets"]:
