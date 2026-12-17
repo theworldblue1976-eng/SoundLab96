@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(SoundLab96 VERSION 0.1.0 LANGUAGES CXX)
+project(SoundLab96 VERSION 0.1.0 LANGUAGES C CXX)
 add_library(soundlab INTERFACE)
 target_include_directories(soundlab INTERFACE DSP)
 target_compile_features(soundlab INTERFACE cxx_std_17)
