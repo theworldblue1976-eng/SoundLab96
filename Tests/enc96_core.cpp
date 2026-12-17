@@ -25,4 +25,5 @@ int main(int argc,char** argv){if(argc!=3)return 1;prepareBandlimitedWaves();aut
  for(int rate:{44100,48000,96000})for(int w:{0,1,2})for(int k:{261,869,4097,8193,12801}){
   Part p;p.sr=rate;p.p.wave=w;p.p.extension.enabled=true;p.p.extension.phase=0;p.p.sub=0;p.p.env=0;p.p.cut=rate*.4;p.p.res=0;p.p.sustain=1;p.p.gain=.2;p.p.attack=.001;p.on(69,127);double hz=double(k)*rate/65536.;p.voices[0].f=p.voices[0].target=hz;std::ofstream f(dest+"/alias-"+std::to_string(rate)+"-"+std::to_string(w)+"-"+std::to_string(k)+".f32",std::ios::binary);for(int n=0;n<131072;++n){double l=0,r=0;p.sample(l,r);if(n>=65536)raw(f,l,r);}
  }
+ return 0;
 }
