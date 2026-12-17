@@ -101,9 +101,10 @@
       96000
     ],
     "stems": 8,
-    "format": "PCM16 stereo WAV",
+    "format": "PCM16 stereo WAV (legacy default); optional PCM24 stereo WAV",
     "automationCounts": true,
-    "unsupportedAutomationByChannel": true
+    "unsupportedAutomationByChannel": true,
+    "pcm24Status": "portable PCM encoding component tested; full renderer and VST host pending"
   },
   "limitations": [
     "no IPC or host integration",
